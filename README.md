@@ -1,1 +1,42 @@
-# Diamantes-New
+# Mis Diamantes PRO
+
+App para llevar las ventas de recargas, los cobros y el historial de cada cliente. Se abre desde el navegador, se instala en el teléfono y funciona sin internet.
+
+**Versión 14**
+
+## Publicarla (una sola vez)
+
+1. Creá un repositorio **público** en GitHub, por ejemplo `Diamantes`.
+2. Tocá **Add file → Upload files** y subí todos los archivos de esta carpeta, sueltos (no el zip).
+3. Tocá **Commit changes**.
+4. Entrá a **Settings → Pages**. En *Branch* escogé `main`, carpeta `/ (root)`, y tocá **Save**.
+5. Esperá un par de minutos. La dirección queda así: `https://TU-USUARIO.github.io/Diamantes/`
+
+## Instalarla en el teléfono
+
+- **Android:** abrí la dirección en Chrome, tocá ⋮ y después **Instalar app**.
+- **iPhone:** abrila en Safari, tocá Compartir y después **Agregar a inicio**.
+
+## Traer tus datos
+
+1. En la app que usás ahora: **Ajustes → Compartir** (o Exportar).
+2. En la nueva: **Importar mi respaldo**.
+
+Vuelve todo: ventas, clientes, abonos, tarjeta, catálogo y fotos de comprobantes.
+
+## Subir una versión nueva
+
+Subí los archivos nuevos encima de los viejos y tocá **Commit changes**. Cuando abrás la app te avisa que hay versión nueva. Tus datos no se tocan.
+
+## Dónde están tus datos
+
+Solo en tu teléfono. **No van a GitHub ni a ningún otro lado.** Por eso conviene sacar un respaldo cada semana. No subás tus respaldos a este repositorio: es público.
+
+## Archivos
+
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | La app completa |
+| `sw.js` | Hace que abra sin internet y avisa cuando hay versión nueva |
+| `manifest.json` | Nombre, ícono, atajos y recibir comprobantes compartidos |
+| `icono-*.png` | Íconos de la app |
