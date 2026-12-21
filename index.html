@@ -11,7 +11,7 @@
 <title>Mis Diamantes PRO</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%230A1B42%22%2F%3E%3Cpath%20d%3D%22M0%2060%2040%20100H22A22%2022%200%200%201%200%2078Z%22%20fill%3D%22%230E2A5E%22%2F%3E%3Cpath%20d%3D%22M100%2046V22A22%2022%200%200%200%2078%200H54Z%22%20fill%3D%22%23123A85%22%2F%3E%3Cg%20transform%3D%22translate%2814%2012.9%29%20scale%282.25%29%22%3E%3Cpath%20d%3D%22M3%2012L9%205L12%2012Z%22%20fill%3D%22%238FD3FF%22%20stroke%3D%22%238FD3FF%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%205L16%205L12%2012Z%22%20fill%3D%22%235BB8FF%22%20stroke%3D%22%235BB8FF%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%205L20%2012L12%2012Z%22%20fill%3D%22%23C9EAFF%22%20stroke%3D%22%23C9EAFF%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%205L23%205L20%2012Z%22%20fill%3D%22%234AA8F5%22%20stroke%3D%22%234AA8F5%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%205L29%2012L20%2012Z%22%20fill%3D%22%232F86E0%22%20stroke%3D%22%232F86E0%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3%2012L12%2012L16%2028Z%22%20fill%3D%22%232B7FDB%22%20stroke%3D%22%232B7FDB%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2012L20%2012L16%2028Z%22%20fill%3D%22%2358B1FA%22%20stroke%3D%22%2358B1FA%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2012L29%2012L16%2028Z%22%20fill%3D%22%231B5FBA%22%20stroke%3D%22%231B5FBA%22%20stroke-width%3D%22.4%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="app-id" content="mis-diamantes-pro">
-<meta name="app-sello" content="20261217-103443-0ef2f718">
+<meta name="app-sello" content="20261220-190557-663fb9c0">
 <meta name="description" content="Ventas de recargas, cobros y clientes. Los datos viven solo en tu teléfono.">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
@@ -536,6 +536,15 @@ label.chk{display:flex;align-items:center;gap:11px;font-size:13.5px;color:var(--
 
 /* Nombres larguísimos o sin espacios: se parten en vez de empujar la pantalla */
 body{overflow-wrap:break-word;} .spread>span:first-child,.spread>div:first-child{min-width:0;} .alerta{overflow-wrap:anywhere;} .alerta b,.fila .ft b{overflow-wrap:anywhere;}
+/* v15 · selector de moneda */
+.monrow{flex-wrap:nowrap !important;gap:8px;}
+.monrow input{flex:1;min-width:0;}
+.seg.mon{margin:0;flex:none;padding:3px;}
+.seg.mon button{flex:none;min-width:46px;padding:6px 10px;min-height:40px;font-size:13px;}
+.monfila{margin-top:12px;align-items:center;gap:10px;flex-wrap:nowrap;}
+.monfila>span{font-size:12.5px;font-weight:600;color:var(--txt2);}
+.monfila .seg.mon button{min-height:34px;padding:5px 9px;font-size:12px;}
+@media (max-width:359px){.monfila .ml{display:none;}.monfila .seg.mon button{min-width:44px;}}
 </style>
 </head>
 <body>
@@ -570,13 +579,18 @@ body{overflow-wrap:break-word;} .spread>span:first-child,.spread>div:first-child
 const store=(()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return localStorage;}catch(e){document.getElementById('banner').hidden=false;const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}};}})();
 const DB_DEF={clientes:[],ventas:[],gastos:[],papelera:[],catalogo:[],gestiones:[],
   tarjeta:{nombre:'Tarjeta de crédito',banco:'',limite:0,monedaLim:'US$',corte:25,pago:15,saldoIni:0,monedaIni:'US$',desde:'',movs:[]},
-  config:{negocio:'Mis Diamantes',tc:36.8,next:1,metaMes:0,margenSug:20,gananciaFija:1,ultPagoCompra:'Tarjeta de crédito',ultExport:''}};
+  config:{negocio:'Mis Diamantes',tc:36.8,tcCol:445,next:1,metaMes:0,margenSug:20,gananciaFija:1,ultPagoCompra:'Tarjeta de crédito',ultExport:''}};
 let DB;
 try{DB=JSON.parse(store.getItem('diamDB'))||null;}catch(e){DB=null;}
 if(!DB)DB=JSON.parse(JSON.stringify(DB_DEF));
 function normalizar(){
   DB.clientes=DB.clientes||[];DB.ventas=DB.ventas||[];DB.gastos=DB.gastos||[];DB.papelera=DB.papelera||[];
   DB.config=Object.assign({},DB_DEF.config,DB.config||{});
+  _monCache=null;
+  /* v15: cambio del colón, moneda para cobrar a los nuevos y la de los ocasionales */
+  DB.config.tcCol=(+DB.config.tcCol>0)?+DB.config.tcCol:DB_DEF.config.tcCol;
+  if(DB.config.monCobro!=='₡')delete DB.config.monCobro;
+  {const o=DB.config.monOcas,n={};if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(o[k]==='C$'||o[k]==='₡')n[String(k).slice(0,120)]=o[k];});if(Object.keys(n).length)DB.config.monOcas=n;else delete DB.config.monOcas;}
   DB.config.plant=Object.assign({},(DB.config.plant&&typeof DB.config.plant==='object')?DB.config.plant:{});
   if(typeof DB.config.firma!=='string')DB.config.firma='';
   DB.gestiones=gesLimpia(DB.gestiones);DB.clientes.forEach(cliLimpio);
@@ -604,7 +618,9 @@ function normalizar(){
     if(!v.juego)v.juego='Otro';
     if(!v.pagoCompra)v.pagoCompra='No indicado';
     v.abonos=v.abonos||[];v.dolares=v.dolares||0;
-    v.abonos.forEach(a=>{if(a&&a.foto!==undefined&&!fotoIdOk(a.foto))delete a.foto;});
+    v.abonos.forEach(a=>{if(!a)return;if(a.foto!==undefined&&!fotoIdOk(a.foto))delete a.foto;
+      if(a.mon!==undefined&&a.mon!=='C$'&&a.mon!=='₡')delete a.mon;
+      ['bruto','tcm'].forEach(k=>{if(a[k]!==undefined){if(+a[k]>0)a[k]=+a[k];else delete a[k];}});});
   });
   /* Si dos ventas quedaron con el mismo código interno (datos de ejemplo viejos), se le da uno nuevo a la repetida */
   {const todos=new Set(DB.ventas.map(v=>v.id));const vistos=new Set();
@@ -613,7 +629,7 @@ function normalizar(){
 }
 function fotoIdOk(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(id);}
 normalizar();
-function save(){_tjCache=null;try{bitRegistrar();}catch(e){}guardarDatos(JSON.stringify(DB));}
+function save(){_tjCache=null;_monCache=null;try{bitRegistrar();}catch(e){}guardarDatos(JSON.stringify(DB));}
 
 /* ============ UTILIDADES ============ */
 const $=id=>document.getElementById(id);
@@ -638,8 +654,160 @@ const _nf2=new Intl.NumberFormat('es-NI',{minimumFractionDigits:2,maximumFractio
 function U(n){return 'US$ '+_nf2.format(+n);}
 function Uk(n){n=+n||0;const a=Math.abs(n),s=(n<0&&a>=0.005)?'-':'';if(a>=1000)return s+'$'+(a/1000).toFixed(1)+'k';if(a>=100)return s+'$'+a.toFixed(0);return s+'$'+a.toFixed(2);}
 function aCS(n){return n*DB.config.tc;}
-const CS=n=>'C$ '+_nf0.format(Math.round(n));
+const CS=n=>'C$ '+_nf0.format(Math.round(n)||0);
 function refC(n){return '≈ '+CS(aCS(n));}
+
+/* ============ 💱 TRES MONEDAS: dólares, córdobas y colones (versión 15) ============
+   Todo se sigue guardando en dólares, como siempre: los respaldos de antes entran igual.
+   Los córdobas y los colones se pasan con el tipo de cambio de Ajustes y se muestran sin decimales.
+   Cada cliente tiene la moneda en que se le cobra (C$ o ₡): la que escogiste, o la del último abono que te hizo así. */
+const MONEDAS=['US$','C$','₡'];
+const CR=n=>'₡ '+_nf0.format(Math.round(n)||0);
+function tcDe(mo){return mo==='C$'?(+DB.config.tc||36.8):mo==='₡'?(+DB.config.tcCol||DB_DEF.config.tcCol):1;}
+function _nfTC(mo){return (+tcDe(mo)).toLocaleString('es-NI',{maximumFractionDigits:4});}
+function aMon(us,mo){return (+us||0)*tcDe(mo);}
+/* n ya está en esa moneda; C$ y ₡ sin decimales */
+function fMon(n,mo){return mo==='C$'?CS(n):mo==='₡'?CR(n):U(n);}
+/* redondeo a entero de lo que se cobra en C$ o ₡: lo que se debe nunca sale «C$ 0» (un centavo de dólar es C$ 1) */
+function _r0(n){return Math.round(Math.round(n*1e6)/1e6)||0;}   /* 4.10×445 da 1824.4999… en la compu: se redondea a 1825 */
+function locRed(us,mo){const n=aMon(us,mo);return us>0.004?Math.max(1,_r0(n)):_r0(n);}
+/* un monto en dólares, mostrado en esa moneda */
+function enMon(us,mo){return mo==='US$'?U(us):fMon(locRed(us,mo),mo);}
+function refM(us,mo){return '≈ '+enMon(us,mo);}
+/* lo que escribiste, tal cual (con centavos solo si los pusiste) */
+function fMonX(n,mo){return mo==='US$'?U(n):mo+' '+(+n||0).toLocaleString('es-NI',{maximumFractionDigits:2});}
+function montoEn(us,mo){return mo==='US$'?(+us||0).toFixed(2):String(locRed(us,mo));}
+/* Moneda y lo que de verdad te entregó en un pago (los de antes solo traen «orig», en C$) */
+function monAb(a){if(!a)return 'US$';if(a.mon==='C$'||a.mon==='₡')return a.mon;const o=String(a.orig||'').trim();return o.indexOf('C$')===0?'C$':o.indexOf('₡')===0?'₡':'US$';}
+function brutoAb(a){const mo=monAb(a);if(mo==='US$')return +a.monto||0;if(+a.bruto>0)return +a.bruto;const n=parseFloat(String(a.orig||'').replace(/[^\d.]/g,''));return n>0?n:aMon(a.monto,mo);}
+/* el cambio con que se registró ese pago (para corregirlo sin que se mueva el saldo) */
+function tcAb(a){if(+a.tcm>0)return +a.tcm;const b=brutoAb(a);return (b>0&&+a.monto>0)?b/a.monto:tcDe(monAb(a));}
+/* un pago visto en la moneda mo: si fue en esa misma moneda, lo que entregó; si no, convertido */
+function abEn(a,mo){return monAb(a)===mo?brutoAb(a):aMon(a.monto,mo);}
+/* lo que entregó en varios pagos juntos (un abono general), si fueron todos en la misma moneda local */
+function origDe(as){if(!as||!as.length)return '';const mo=monAb(as[0]);if(mo==='US$'||!as.every(a=>monAb(a)===mo))return '';return fMonX(Math.round(as.reduce((s,a)=>s+brutoAb(a),0)*100)/100,mo);}
+/* el pago en la moneda en que te lo hicieron: «₡ 5,459» o «US$ 12.35» */
+function pagadoEn(as){return origDe(as)||U((as||[]).reduce((s,a)=>s+(+a.monto||0),0));}
+/* lo que entró en cada moneda: «US$ 20.00 · C$ 1,200 · ₡ 15,000» (vacío si todo fue en dólares) */
+function entroPorMon(as){
+  const s={};as.forEach(a=>{const mo=monAb(a);s[mo]=(s[mo]||0)+brutoAb(a);});
+  if(!s['C$']&&!s['₡'])return '';
+  return MONEDAS.filter(m=>s[m]>0.004).map(m=>fMon(s[m],m)).join(' · ');
+}
+/* Lo que debe en C$ o ₡ es la suma de lo que sale en cada venta, ya redondeado: así el total siempre cuadra con el detalle */
+function locVs(vs,mo){return (vs||[]).reduce((a,v)=>a+locRed(saldoV(v),mo),0);}
+function debeEn(vs,mo){return mo==='US$'?U((vs||[]).reduce((a,v)=>a+saldoV(v),0)):fMon(locVs(vs,mo),mo);}
+/* lo que hay que cobrar en cada moneda: «C$ 3,200 + ₡ 25,000» (L: [monto ya en C$ o ₡, moneda]) */
+function porMonLoc(L){
+  const s={};L.forEach(([n,mo])=>{if(n>0)s[mo]=(s[mo]||0)+n;});
+  return ['C$','₡'].filter(m=>s[m]).map(m=>fMon(s[m],m)).join(' + ');
+}
+function porMonVentas(vs){return porMonLoc(vs.map(v=>{const mo=monV(v);return [locRed(saldoV(v),mo),mo];}));}
+function monDef(){return DB.config.monCobro==='₡'?'₡':'C$';}
+var _monCache=null;
+function _monMapa(){
+  if(_monCache)return _monCache;
+  const m=new Map();
+  DB.ventas.forEach(v=>{let k=null;(v.abonos||[]).forEach(a=>{
+    const mo=monAb(a);if(mo==='US$')return;
+    k=k||claveDe(v.clienteId,nomCliente(v));
+    const t=+a.t||+a.ag||0,u=m.get(k);
+    if(!u||a.fecha>u.f||(a.fecha===u.f&&t>=u.t))m.set(k,{mon:mo,f:a.fecha,t});
+  });});
+  return _monCache=m;
+}
+/* La moneda en que se le cobra (c: el cliente, si ya lo tenés a mano) */
+function monCli(cid,ocas,c){
+  if(cid&&!c)c=cliente(cid);
+  if(c&&(c.mon==='C$'||c.mon==='₡'))return c.mon;
+  if(!cid){const o=DB.config.monOcas;if(o&&(o[ocas]==='C$'||o[ocas]==='₡'))return o[ocas];}
+  const u=_monMapa().get(claveDe(cid||null,ocas));
+  return u?u.mon:monDef();
+}
+function monV(v){return v?monCli(v.clienteId||null,v.clienteId?null:nomCliente(v)):monDef();}
+function refV(us,v){return refM(us,monV(v));}
+function usaColones(){
+  if(monDef()==='₡'||DB.clientes.some(c=>c.mon==='₡'))return true;
+  const o=DB.config.monOcas;if(o&&Object.keys(o).some(k=>o[k]==='₡'))return true;
+  for(const u of _monMapa().values())if(u.mon==='₡')return true;
+  return false;
+}
+/* Cuando te paga en C$ o ₡, desde ese momento se le cobra en esa moneda. El que llama guarda. */
+function anotaMonCli(cid,ocas,mo){
+  if(mo!=='C$'&&mo!=='₡')return;
+  const c=cid?cliente(cid):null;
+  if(c){c.mon=mo;return;}
+  const o=DB.config.monOcas;if(!cid&&o&&o[ocas]&&o[ocas]!==mo)o[ocas]=mo;
+}
+function setMonCli(cid,ocas,mo){
+  if(mo!=='C$'&&mo!=='₡')return false;
+  const c=cid?cliente(cid):null;if(cid&&!c)return false;
+  if(monCli(cid,ocas,c)===mo)return false;
+  const nom=c?c.nombre:(ocas||'Ocasional');
+  snap('la moneda de '+nom);
+  if(c)c.mon=mo;else{DB.config.monOcas=Object.assign({},DB.config.monOcas||{});DB.config.monOcas[ocas]=mo;}
+  save();
+  toast('💱 A '+esc(nom)+' le cobrás en '+(mo==='₡'?'colones':'córdobas'),true);
+  return true;
+}
+/* Botones de un toque para escoger la moneda. El valor queda en el campo oculto con ese id */
+function monSelHTML(id,mo,onch,lista,cls){
+  return '<div class="seg '+(cls==null?'mon':cls)+'" role="group" aria-label="Moneda" id="'+id+'_g">'+(lista||MONEDAS).map(m=>'<button type="button" data-m="'+m+'" class="'+(m===mo?'on':'')+'" aria-pressed="'+(m===mo?'true':'false')+'" onclick="monPick(\''+id+'\',this.dataset.m);'+(onch||'')+'">'+m+'</button>').join('')+'</div><input type="hidden" id="'+id+'" value="'+mo+'">';
+}
+function monPick(id,m){
+  const h=$(id);if(h){if(h.value!==m)h.dataset.prev=h.value;h.value=m;}
+  const g=$(id+'_g');if(g)g.querySelectorAll('button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+}
+/* «Le cobrás en C$ · ₡» de un cliente (i: su referencia; d: qué volver a pintar) */
+function monCliHTML(i,mo,d){
+  return '<div class="seg mon" role="group" aria-label="Moneda para cobrarle">'+['C$','₡'].map(m=>'<button type="button" class="'+(m===mo?'on':'')+'" aria-pressed="'+(m===mo?'true':'false')+'" onclick="setMonRef('+i+',\''+m+'\',\''+(d||'')+'\')">'+(m==='C$'?'C$<span class="ml"> córdobas</span>':'₡<span class="ml"> colones</span>')+'</button>').join('')+'</div>';
+}
+function setMonRef(i,mo,d){
+  const r=_ref(i);
+  if(!setMonCli(r.cid,r.ocas,mo))return;
+  render();
+  if(d==='cobro')fCobro(r.cid||0,r.ocas);else if(d==='fila')pintaFila();
+}
+/* Los pagos en C$ o ₡ se guardan en dólares con 4 decimales: así lo que queda cuadra en córdobas o colones */
+function r4(n){return Math.round(n*1e4)/1e4;}
+/* Lo que te pagaron, pasado a dólares. Si es justo lo que salía en C$ o ₡ (ya redondeado), la venta queda exacta en cero.
+   s: lo que debe (o null). tc: un cambio distinto al de hoy (al corregir un pago viejo). */
+function pagoUS(bruto,mo,s,tc){
+  tc=+tc>0?+tc:tcDe(mo);const b=+bruto||0;
+  if(mo==='US$'){
+    let m=b;
+    if(s!=null){if(m>s+0.01+1e-9)return{m:r2(m),pasa:true};if(m>s)m=s;}
+    return{m:r2(m),pasa:false};
+  }
+  if(s==null)return{m:r4(b/tc),pasa:false};
+  if(!(s>0.004))return{m:r4(b/tc),pasa:b>=0.5};
+  /* sl: lo que salía en C$ o ₡. Si pagó eso, queda en cero; si pagó menos, le queda justo la diferencia */
+  const sl=Math.max(1,_r0(s*tc));
+  if(b>sl+0.5)return{m:r4(b/tc),pasa:true};
+  if(b>=sl-0.5)return{m:r4(s),pasa:false};
+  return{m:Math.max(0,r4(s-(sl-b)/tc)),pasa:false};
+}
+/* El renglón debajo del monto: cuánto es en dólares y cómo queda la cuenta */
+function pagoHint(bruto,mo,s,moL,okTxt,tc){
+  if(!(bruto>0))return mo==='US$'?'Si te paga en córdobas o colones, tocá C$ o ₡ y la app convierte sola.':'';
+  const p=pagoUS(bruto,mo,s,tc);
+  let t=mo==='US$'?refM(p.m,moL||monDef()):fMonX(bruto,mo)+' = <b style="color:var(--txt);">'+U(p.m)+'</b> (cambio '+(+tc>0?(+tc).toLocaleString('es-NI',{maximumFractionDigits:4}):_nfTC(mo))+')';
+  if(s!=null)t+=p.pasa?'. <b style="color:var(--rojo);">Es más de lo que debe.</b>':(s-p.m<=0.004?'. '+(okTxt||'Queda cancelada ✅'):'. Le queda debiendo '+enMon(s-p.m,mo==='US$'?(moL||monDef()):mo)+'.');
+  return t;
+}
+/* El abono general en C$ o ₡ se reparte con lo que sale en cada venta (ya redondeado), de la más vieja a la más nueva:
+   cada venta a la que le alcanza queda exacta en cero, y lo que sobra va a la siguiente. sobra va en C$ o ₡. */
+function agRepartoLoc(bruto,mo){
+  const vs=ventasPendCli(AG.cid,AG.ocas),tc=tcDe(mo);
+  let rest=+bruto||0;const out=[],loc=[];
+  vs.forEach(v=>{
+    if(rest<0.5)return;
+    const s=saldoV(v),sl=locRed(s,mo);
+    if(rest>=sl-0.5){const pag=Math.min(rest,sl);out.push({v,ap:r4(s),cancela:true});loc.push(r2(pag));rest=r2(rest-pag);}
+    else{const ap=Math.max(0,r4(s-(sl-rest)/tc));if(ap<=0)return;out.push({v,ap,cancela:false});loc.push(r2(rest));rest=0;}
+  });
+  return{out,loc,sobra:rest,m:r4(out.reduce((a,x)=>a+x.ap,0))};
+}
 function delta(cur,prev){
   if(prev<=0)return '';
   const p=(cur-prev)/prev*100;if(!isFinite(p))return '';
@@ -663,7 +831,7 @@ function copiarTxt(t){
 /* ============ 🎨 INTERFAZ (íconos, tema, gema) ============
    Solo cambia cómo se ve la app. Los datos se guardan igual que antes (misma llave «diamDB»,
    mismas fotos, mismo PIN), así que los respaldos de versiones anteriores siguen sirviendo. */
-const APP_VER='14';
+const APP_VER='15';
 function ic(n,c){return '<svg class="ic'+(c?' '+c:'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
 function icd(n,c){return '<svg class="ic'+(c?' '+c:'')+'" aria-hidden="true"><use href="#d-'+n+'"/></svg>';}
 function icf(n,c){return '<svg class="ic'+(c?' '+c:'')+'" aria-hidden="true"><use href="#f-'+n+'"/></svg>';}
@@ -748,17 +916,17 @@ function _icNodo(n){
 let oculto=false;try{oculto=store.getItem('diamOculto')==='1';}catch(e){}
 /* los cuadros y botones para escribir o elegir en un formulario no se tapan: hay que poder seguir vendiendo */
 const OC_NO='textarea,option,select,script,style,[data-nomask],#lock,.clichip';
-const _monRe=/((?:US\$|C\$|\$)\s?)-?\d[\d.,]*k?/g;
+const _monRe=/((?:US\$|C\$|\$|₡)\s?)-?\d[\d.,]*k?/g;
 function _ocNodo(n){
   const t=n.nodeValue;if(!t)return;
   const p=n.parentNode;if(!p||p.nodeType!==1)return;
   let r;
-  if(t.indexOf('$')>=0){if(p.closest(OC_NO))return;r=t.replace(_monRe,'$1•••');}
+  if(t.indexOf('$')>=0||t.indexOf('₡')>=0){if(p.closest(OC_NO))return;r=t.replace(_monRe,'$1•••');}
   else if(/\d/.test(t)&&p.closest('[data-monto]')){if(p.closest(OC_NO))return;r=t.replace(/-?\d[\d.,]*k?/g,'•••');}
   else return;
   if(r!==t)n.nodeValue=r;
 }
-function _nbNodo(n){const t=n.nodeValue;if(!t||t.indexOf('$ ')<0||!n.parentNode||n.parentNode.nodeName==='TEXTAREA')return;const r=t.replace(/((?:US|C)\$) (?=[-\d•])/g,'$1\u00a0');if(r!==t)n.nodeValue=r;}
+function _nbNodo(n){const t=n.nodeValue;if(!t||(t.indexOf('$ ')<0&&t.indexOf('₡ ')<0)||!n.parentNode||n.parentNode.nodeName==='TEXTAREA')return;const r=t.replace(/((?:US|C)\$|₡) (?=[-\d•])/g,'$1\u00a0');if(r!==t)n.nodeValue=r;}
 function iconizar(root){
   if(!root)return;
   if(root.nodeType===3){_nbNodo(root);if(oculto)_ocNodo(root);_icNodo(root);return;}
@@ -808,9 +976,9 @@ const PLANT_INFO=[
     pre:[['🙂 Amable',null],['🎁 Con promo','Hola {nombre}! 🎁 Esta semana tengo precio especial en recargas de {juego}. ¿Te aparto una? {firma}'],['⚡ Corto','{nombre}, ¿recargamos {juego} hoy? 💎 {firma}']]},
   {k:'pie',t:'🖼 Pie de los recibos en imagen',d:'La frase de abajo en los recibos y estados de cuenta en imagen. Va en una sola línea.',vars:['negocio'],corto:true}
 ];
-const VAR_DESC={nombre:'primer nombre',cliente:'nombre completo',saldo:'lo que debe de la venta',saldoCS:'lo mismo en C$',juego:'juego y paquete',venta:'número de venta',vence:'cuándo vence',negocio:'tu negocio',firma:'tu firma',
-  total:'total que debe',totalCS:'total en C$',lista:'sus ventas pendientes',nVentas:'cuántas debe',fecha:'fecha',recarga:'lo que costó',pagado:'lo pagado',estado:'saldo o CANCELADO',
-  monto:'monto del abono',orig:'monto en C$ si pagó así',metodo:'cómo pagó',reparto:'cómo se repartió',periodo:'qué periodo',detalle:'ventas o movimientos',resumen:'total final',pagar:'dónde pagarte'};
+const VAR_DESC={nombre:'primer nombre',cliente:'nombre completo',saldo:'lo que debe de la venta',saldoCS:'lo mismo en córdobas o colones, según el cliente',juego:'juego y paquete',venta:'número de venta',vence:'cuándo vence',negocio:'tu negocio',firma:'tu firma',
+  total:'total que debe',totalCS:'el total en córdobas o colones',lista:'sus ventas pendientes',nVentas:'cuántas debe',fecha:'fecha',recarga:'lo que costó',pagado:'lo pagado',estado:'saldo o CANCELADO',
+  monto:'monto del abono',orig:'lo que entregó, si pagó en C$ o ₡',metodo:'cómo pagó',reparto:'cómo se repartió',periodo:'qué periodo',detalle:'ventas o movimientos',resumen:'total final',pagar:'dónde pagarte'};
 function plantTxt(k){const c=DB.config.plant&&DB.config.plant[k];return (typeof c==='string'&&c.trim())?c:PLANT_DEF[k];}
 function firmaTxt(){const f=String(DB.config.firma||'').trim();const n=DB.config.negocio||'Mis Diamantes';return f?f.replace(/\{negocio\}/g,n):('— '+n);}
 /* Dónde te pagan (cuenta, transferencia…): sale en la imagen de cobro y en los mensajes con {pagar} */
@@ -996,7 +1164,7 @@ function aging(){
 function waNum(c){if(!c||!c.tel)return null;let d=c.tel.replace(/\D/g,'');if(d.length===8)d='505'+d;return d;}
 function waLink(v){
   const c=cliente(v.clienteId);const d=waNum(c);if(!d)return null;
-  const msg=llenar('recordatorio',{nombre:primerNombre(c.nombre),cliente:c.nombre,saldo:U(saldoV(v)),saldoCS:refC(saldoV(v)),juego:jP(v),venta:v.num,vence:venceTxt(v)});
+  const msg=llenar('recordatorio',{nombre:primerNombre(c.nombre),cliente:c.nombre,saldo:U(saldoV(v)),saldoCS:refV(saldoV(v),v),juego:jP(v),venta:v.num,vence:venceTxt(v)});
   return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg);
 }
 function waCobroTotal(cid){
@@ -1004,7 +1172,7 @@ function waCobroTotal(cid){
   const vs=ventasPend().filter(v=>v.clienteId===cid);
   const tot=vs.reduce((a,v)=>a+saldoV(v),0);
   const lista=vs.map(v=>v.num+' ('+jP(v)+' · '+U(saldoV(v))+')').join(', ');
-  const msg=llenar('cobroTotal',{nombre:primerNombre(c.nombre),cliente:c.nombre,total:U(tot),totalCS:refC(tot),lista,nVentas:String(vs.length)});
+  const msg=llenar('cobroTotal',{nombre:primerNombre(c.nombre),cliente:c.nombre,total:U(tot),totalCS:'≈ '+debeEn(vs,monCli(cid,null,c)),lista,nVentas:String(vs.length)});
   return 'https://wa.me/'+d+'?text='+encodeURIComponent(msg);
 }
 /* ============ 🖼 RECIBO EN IMAGEN (PNG) ============ */
@@ -1163,7 +1331,7 @@ function reciboVentaIMG(id){
   const cv=reciboCanvas({
     tipo:'Recibo de venta',num:v.num,fecha:Fy(v.fecha),cliente:nomCliente(v),filas,
     totalL:s>0.009?'Saldo pendiente':'Total pagado',total:s>0.009?U(s):U(v.cobro),
-    refCS:'≈ '+CS(aCS(s>0.009?s:v.cobro))+' (tc '+DB.config.tc+')',
+    refCS:refV(s>0.009?s:v.cobro,v)+' (tc '+_nfTC(monV(v))+')',
     totalColor:s>0.009?'#b45309':'#047857',totalBg:s>0.009?'#fffbeb':'#ecfdf5',
     estado:s>0.009?{t:'PENDIENTE',c:'#b45309',bg:'#fef3c7'}:{t:'CANCELADO',c:'#047857',bg:'#d1fae5'},
     nota:v.nota||''
@@ -1189,7 +1357,7 @@ function reciboAbonoIMG(vid,i){
 function reciboTexto(v){
   const s=saldoV(v);
   return llenar('recibo',{venta:v.num,fecha:Fy(v.fecha),cliente:nomCliente(v),juego:jP(v),recarga:'US$ '+(+v.dolares).toFixed(2),
-    total:U(v.cobro),totalCS:refC(v.cobro),pagado:U(pagadoV(v)),
+    total:U(v.cobro),totalCS:refV(v.cobro,v),pagado:U(pagadoV(v)),
     estado:s>0.009?'Saldo: *'+U(s)+'*'+(v.venc?' (vence '+F(v.venc)+')':''):'✅ *CANCELADO*'});
 }
 function reciboLink(v){const d=waNum(cliente(v.clienteId));return 'https://wa.me/'+(d||'')+'?text='+encodeURIComponent(reciboTexto(v));}
@@ -1272,7 +1440,7 @@ function pintaMarco(){
   const sec={inicio:'inicio',ventas:'ventas',cobros:'cobros',agenda:'cobros',pagos:'cobros',clientes:'clientes',ficha:'clientes',historial:['clientes','ficha','cierre','analisis'].indexOf(hst.volver)>=0?'clientes':'cobros'}[vista]||'';
   document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===sec));
   $('htitle').textContent=DB.config.negocio||'Mis Diamantes';
-  const hs=$('hsub');if(hs)hs.textContent='US$ 1 = C$ '+(+DB.config.tc||0).toLocaleString('es-NI',{maximumFractionDigits:2});
+  const hs=$('hsub');if(hs)hs.textContent='US$ 1 = C$ '+(+DB.config.tc||0).toLocaleString('es-NI',{maximumFractionDigits:2})+(usaColones()?' · ₡ '+(+tcDe('₡')).toLocaleString('es-NI',{maximumFractionDigits:2}):'');
   const bl=$('btnLock');if(bl)bl.hidden=!pinActivo();
   const bm=$('btnMas');if(bm)bm.classList.toggle('on',!sec);
   const bo=$('btnOjo');if(bo){bo.classList.toggle('on',oculto);bo.setAttribute('aria-pressed',oculto?'true':'false');bo.setAttribute('aria-label',oculto?'Mostrar montos':'Ocultar montos');
@@ -1695,7 +1863,7 @@ function dVenta(id){
     +'<div class="fecha-linea" style="margin-top:10px;">🎮 <b style="color:var(--txt);">'+esc(jP(v))+'</b> · recarga de <b style="color:var(--txt);">US$ '+(+v.dolares).toFixed(2)+'</b> · '+Fy(v.fecha)
     +'<br>'+(PC_EMOJI[v.pagoCompra]||'❔')+' Recarga pagada con: <b style="color:var(--txt);">'+esc(v.pagoCompra||'No indicado')+'</b>'
     +(v.venc?'<br>Vence: <b style="color:var(--txt);">'+Fy(v.venc)+'</b>':'')+(v.promesa?'<br>🤝 Prometió pagar: <b style="color:var(--txt);">'+Fy(v.promesa)+'</b>':'')+(v.pid?'<br>'+ic('identification-card')+' ID: <b style="color:var(--txt);" data-crudo data-nomask>'+esc(v.pid)+'</b> <button class="lk" onclick="copiarTxt(DB.ventas.find(x=>x.id==='+v.id+').pid)">Copiar</button>':'')+(v.nota?'<br>📝 <span data-crudo>'+esc(v.nota)+'</span>':'')+'</div>'
-    +'<div class="grid3" style="margin-top:12px;"><div class="kpi"><div class="l">Cobro</div><div class="n" style="font-size:13px;">'+U(totalV(v))+'</div><div class="s">'+refC(totalV(v))+'</div></div><div class="kpi"><div class="l">Pagado</div><div class="n" style="font-size:13px;color:var(--verde);">'+U(pagadoV(v))+'</div></div><div class="kpi"><div class="l">Saldo</div><div class="n" style="font-size:13px;color:'+(saldoV(v)>0?'var(--ambar)':'var(--txt)')+';">'+U(saldoV(v))+'</div><div class="s">'+(saldoV(v)>0?refC(saldoV(v)):'')+'</div></div></div>'
+    +'<div class="grid3" style="margin-top:12px;"><div class="kpi"><div class="l">Cobro</div><div class="n" style="font-size:13px;">'+U(totalV(v))+'</div><div class="s">'+refV(totalV(v),v)+'</div></div><div class="kpi"><div class="l">Pagado</div><div class="n" style="font-size:13px;color:var(--verde);">'+U(pagadoV(v))+'</div></div><div class="kpi"><div class="l">Saldo</div><div class="n" style="font-size:13px;color:'+(saldoV(v)>0?'var(--ambar)':'var(--txt)')+';">'+U(saldoV(v))+'</div><div class="s">'+(saldoV(v)>0?refV(saldoV(v),v):'')+'</div></div></div>'
     +'<p class="hint" style="margin-top:6px;">Utilidad: <b style="color:var(--verde);">'+U(utilV(v))+'</b> · '+refC(utilV(v))+(v.dolares>0?' · +'+Math.round(utilV(v)/v.dolares*100)+'% sobre la recarga':'')+'</p>';
   if((v.abonos||[]).length){h+='<h3 style="margin-top:12px;">Pagos recibidos</h3>'+v.abonos.map((a,i)=>'<div class="spread" style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--linea);cursor:pointer;" onclick="fEditAbono('+v.id+','+i+')"><span>'+F(a.fecha)+' · '+esc(a.metodo||'')+(a.orig?' · '+esc(a.orig):'')+(a.ag?' · 🧩 general':'')+'</span><span class="row">'+(a.foto?fthHTML(a.foto,'mini'):'')+'<b>'+U(a.monto)+'</b><span style="color:var(--cian);font-size:13px;">✏️</span><button class="btn warn mini" onclick="event.stopPropagation();delAbono('+v.id+','+i+')">🗑</button></span></div>').join('')
     +'<p class="hint" style="margin-top:4px;">Tocá un pago para corregirlo, sacarle el recibo, guardarle la foto del comprobante 📎 o borrarlo. Todos tus pagos juntos: <b style="color:var(--cian);cursor:pointer;" onclick="cerrar();go(\'pagos\')">Historial de pagos →</b></p>';}
@@ -1713,43 +1881,42 @@ function dVenta(id){
   modal(h);
 }
 function fAbono(id){
-  const v=DB.ventas.find(x=>x.id===id);
+  const v=DB.ventas.find(x=>x.id===id);if(!v)return;
+  const s=saldoV(v),mo=monV(v);
   modal(mh('＋ Abono · '+esc(v.num))
-    +'<p class="hint">Saldo actual: <b style="color:var(--txt);">'+U(saldoV(v))+'</b> · '+refC(saldoV(v))+'</p>'
-    +'<label>Monto *</label><div class="row"><input type="number" id="f_monto" inputmode="decimal" style="flex:1;" oninput="pintaAmon()" value="'+saldoV(v).toFixed(2)+'"><select id="f_amon" style="width:90px;flex:none;" onchange="cambiaAmon('+id+')"><option>US$</option><option>C$</option></select></div>'
-    +'<p class="hint" id="amonhint" style="margin-top:4px;">'+refC(saldoV(v))+' · si te pagan en córdobas, elegí C$ y la app convierte sola (tc '+DB.config.tc+').</p>'
+    +'<p class="hint">Saldo actual: <b style="color:var(--txt);">'+enMon(s,mo)+'</b> · '+U(s)+'</p>'
+    +'<label>Monto *</label><div class="row monrow"><input type="number" id="f_monto" inputmode="decimal" oninput="pintaAmon()" value="'+montoEn(s,mo)+'">'+monSelHTML('f_amon',mo,'cambiaAmon('+id+')')+'</div>'
+    +'<p class="hint" id="amonhint" style="margin-top:4px;"></p>'
     +'<label>Método</label><select id="f_metodo">'+metOps()+'</select>'
     +fotoCampoHTML(null)
     +'<label>Fecha</label><input type="date" id="f_fecha" value="'+hoy()+'"><input type="hidden" id="f_vid" value="'+id+'">'
     +'<button class="btn p full" style="margin-top:14px;" onclick="gAbono('+id+')">💾 Registrar abono</button>');
+  pintaAmon();
 }
 function cambiaAmon(id){
   const v=DB.ventas.find(x=>x.id===id);if(!v)return;
-  const mo=val('f_amon');const el=$('f_monto');
-  if(el)el.value=mo==='C$'?Math.round(aCS(saldoV(v))):saldoV(v).toFixed(2);
+  const el=$('f_monto');if(el)el.value=montoEn(saldoV(v),val('f_amon')||'US$');
   pintaAmon();
 }
 function pintaAmon(){
   const el=$('amonhint');if(!el)return;
-  const mo=val('f_amon')||'US$';const m=num('f_monto');
-  el.innerHTML=mo==='C$'
-    ?('C$ '+m.toLocaleString('es-NI')+' ≈ <b style="color:var(--txt);">'+U(m/DB.config.tc)+'</b> (tc '+DB.config.tc+') — se registra en dólares.')
-    :refC(m)+' · si te pagan en córdobas, elegí C$ y la app convierte sola.';
+  const v=DB.ventas.find(x=>String(x.id)===val('f_vid'));
+  el.innerHTML=pagoHint(num('f_monto'),val('f_amon')||'US$',v?saldoV(v):null,monV(v));
 }
 function gAbono(id){
-  const v=DB.ventas.find(x=>x.id===id);
+  const v=DB.ventas.find(x=>x.id===id);if(!v)return;
   const mo=val('f_amon')||'US$';const bruto=num('f_monto');
   if(bruto<=0)return alert('Indica el monto.');
-  const m=mo==='C$'?bruto/DB.config.tc:bruto;
-  if(m>saldoV(v)+0.01)return alert('El abono ('+U(m)+(mo==='C$'?' = C$ '+bruto.toLocaleString('es-NI'):'')+') supera el saldo ('+U(saldoV(v))+').');
+  const s=saldoV(v),p=pagoUS(bruto,mo,s);
+  if(p.pasa)return alert('El abono ('+fMonX(bruto,mo)+(mo!=='US$'?' = '+U(p.m):'')+') supera el saldo ('+(mo!=='US$'?enMon(s,mo)+' = ':'')+U(s)+').');
   if(FF.cargando)return toast('⏳ Esperá un toque, todavía estoy preparando la foto…');
-  snap('el abono de '+U(m));
-  const a={fecha:val('f_fecha')||hoy(),monto:Math.round(m*100)/100,metodo:val('f_metodo'),t:Date.now()};usoMetodo(a.metodo);
-  if(mo==='C$')a.orig='C$ '+bruto.toLocaleString('es-NI');
+  snap('el abono de '+U(p.m));
+  const a={fecha:val('f_fecha')||hoy(),monto:p.m,metodo:val('f_metodo'),t:Date.now()};usoMetodo(a.metodo);
+  if(mo!=='US$'){a.mon=mo;a.bruto=bruto;a.tcm=tcDe(mo);a.orig=fMonX(bruto,mo);anotaMonCli(v.clienteId||null,v.clienteId?null:nomCliente(v),mo);}
   const fid=fotoFinal();if(fid)a.foto=fid;
   v.abonos.push(a);
   save();render();dVenta(id);
-  toast((saldoV(v)<=0.009?'✅ Abono registrado · ¡'+esc(v.num)+' quedó CANCELADA!':'💰 Abono de '+U(a.monto)+(a.orig?' ('+a.orig+')':'')+' registrado · queda '+U(saldoV(v)))+(fid?' · 📎 con foto':''),true);
+  toast((saldoV(v)<=0.009?'✅ Abono registrado · ¡'+esc(v.num)+' quedó CANCELADA!':'💰 Abono de '+(a.orig?esc(a.orig)+' ('+U(a.monto)+')':U(a.monto))+' registrado · queda '+enMon(saldoV(v),monV(v)))+(fid?' · 📎 con foto':''),true);
 }
 function delAbono(vid,i,vol){
   if(!confirm('¿Eliminar este pago? El saldo de la venta se recalcula solo.'))return;
@@ -1768,7 +1935,7 @@ function fEditAbono(vid,i,vol){
   const q="'"+(vol||'')+"'";
   modal(mh('✏️ Corregir pago · '+esc(v.num))
     +'<p class="hint">'+esc(nomCliente(v))+' · 🎮 '+esc(v.juego)+' · venta de <b style="color:var(--txt);">'+U(v.cobro)+'</b>'+(a.orig?' · este pago fue '+esc(a.orig):'')+(a.ag?' · 🧩 vino de un abono general':'')+'. Corregí lo que haga falta: el saldo se recalcula solo.</p>'
-    +'<label>Monto *</label><div class="row"><input type="number" id="e_monto" inputmode="decimal" style="flex:1;" value="'+a.monto+'"><select id="e_amon" style="width:90px;flex:none;"><option>US$</option><option>C$</option></select></div>'
+    +'<label>Monto *</label><div class="row monrow"><input type="number" id="e_monto" inputmode="decimal" oninput="pintaEmon()" value="'+fmtD(monAb(a)==='US$'?a.monto:r2(brutoAb(a)))+'">'+monSelHTML('e_amon',monAb(a),'cambiaEmon()')+'</div><p class="hint" id="emonhint" style="margin-top:4px;"></p>'
     +'<label>Método</label><select id="e_metodo">'+mets.map(mm=>'<option'+(mm===(a.metodo||'')?' selected':'')+'>'+esc(mm)+'</option>').join('')+'</select>'
     +fotoCampoHTML(a.foto||null)
     +(a.ag?'<p class="hint" style="margin-top:4px;">🧩 La foto queda para todo el abono general, no solo para esta parte.</p>':'')
@@ -1776,30 +1943,50 @@ function fEditAbono(vid,i,vol){
     +'<div class="grid2" style="margin-top:14px;"><button class="btn p" onclick="gEditAbono('+vid+','+i+','+q+')">💾 Guardar corrección</button><button class="btn warn" onclick="delAbono('+vid+','+i+','+q+')">🗑 Eliminar pago</button>'
     +'<button class="btn v" onclick="reciboAbonoIMG('+vid+','+i+')">🖼 Recibo</button><button class="btn g" onclick="dVenta('+vid+')">💎 Ver la venta</button></div>'
     +(a.ag?'<p class="hint" style="margin-top:8px;">🧩 Este pago es parte de un abono general. Si querés revertir <b>todo</b> el abono de una vez, andá a <b style="color:var(--cian);">Menú → Historial de pagos</b> y tocá «Anular».</p>':''));
+  _eAb={vid,i};pintaEmon();
+}
+let _eAb=null;
+/* Al cambiar de moneda, el monto que ya estaba escrito se pasa a la nueva */
+function cambiaEmon(){
+  const h=$('e_amon'),el=$('e_monto');if(!h||!el)return;
+  const de=h.dataset.prev||'US$',a=h.value,n=parseFloat(el.value)||0;
+  if(n>0&&de!==a){const us=n/tcDe(de);el.value=a==='US$'?us.toFixed(2):String(Math.round(us*tcDe(a)));}
+  pintaEmon();
+}
+/* el cambio que vale para este pago: si sigue en su misma moneda, el del día que te pagó */
+function _eTC(a,mo){return (mo!=='US$'&&mo===monAb(a))?tcAb(a):undefined;}
+function pintaEmon(){
+  const el=$('emonhint');if(!el||!_eAb)return;
+  const v=DB.ventas.find(x=>x.id===_eAb.vid);if(!v||!v.abonos[_eAb.i])return;
+  const otros=v.abonos.reduce((s,x,k)=>k===_eAb.i?s:s+x.monto,0),mo=val('e_amon')||'US$';
+  el.innerHTML=pagoHint(num('e_monto'),mo,Math.max(0,r2(v.cobro-otros)),monV(v),null,_eTC(v.abonos[_eAb.i],mo));
 }
 function gEditAbono(vid,i,vol){
   const v=DB.ventas.find(x=>x.id===vid);if(!v||!v.abonos[i])return;
   const mo=val('e_amon')||'US$';const bruto=num('e_monto');
   if(bruto<=0)return alert('Indica el monto.');
-  const m=Math.round((mo==='C$'?bruto/DB.config.tc:bruto)*100)/100;
+  const a=v.abonos[i];
   const otros=v.abonos.reduce((s,x,k)=>k===i?s:s+x.monto,0);
-  if(otros+m>v.cobro+0.01)return alert('Con este cambio, los pagos sumarían '+U(otros+m)+' y la venta es de '+U(v.cobro)+'. Bajale al monto.');
+  /* si no tocaste el monto ni la moneda, el pago queda igual en dólares */
+  const igual=mo===monAb(a)&&Math.abs(bruto-(mo==='US$'?a.monto:brutoAb(a)))<0.005;
+  const p=igual?{m:a.monto,pasa:false}:pagoUS(bruto,mo,Math.max(0,r2(v.cobro-otros)),_eTC(a,mo));const m=p.m;
+  if(p.pasa||otros+m>v.cobro+0.011)return alert('Con este cambio, los pagos sumarían '+U(otros+m)+' y la venta es de '+U(v.cobro)+'. Bajale al monto.');
   if(FF.cargando)return toast('⏳ Esperá un toque, todavía estoy preparando la foto…');
   snap('la corrección del pago');
-  const a=v.abonos[i];
   a.monto=m;a.fecha=val('e_fecha')||a.fecha;a.metodo=val('e_metodo');
-  if(mo==='C$')a.orig='C$ '+bruto.toLocaleString('es-NI');else delete a.orig;
+  if(mo!=='US$'){if(!igual){a.tcm=+_eTC(a,mo)||tcDe(mo);a.bruto=bruto;a.orig=fMonX(bruto,mo);}a.mon=mo;}
+  else{delete a.mon;delete a.bruto;delete a.tcm;delete a.orig;}
   const fid=fotoFinal();
   (a.ag?abonosDeGrupo(a.ag).map(x=>x.a):[a]).forEach(x=>{if(fid)x.foto=fid;else delete x.foto;});
   save();render();
   if(vol==='pagos'||vol==='ficha')cerrar();else dVenta(vid);
-  toast('✏️ Pago corregido · saldo de '+esc(v.num)+': '+U(saldoV(v)),true);
+  toast('✏️ Pago corregido · saldo de '+esc(v.num)+': '+enMon(saldoV(v),monV(v)),true);
 }
 /* 🤝 Promesa de pago */
 function fPromesa(id){
   const v=DB.ventas.find(x=>x.id===id);if(!v)return;
   modal(mh('🤝 Promesa de pago · '+esc(v.num))
-    +'<p class="hint"><b style="color:var(--txt);">'+esc(nomCliente(v))+'</b> debe <b style="color:var(--txt);">'+U(saldoV(v))+'</b> ('+refC(saldoV(v))+'). ¿Para cuándo quedó de pagar? El día de la promesa te sale una alerta en Inicio.</p>'
+    +'<p class="hint"><b style="color:var(--txt);">'+esc(nomCliente(v))+'</b> debe <b style="color:var(--txt);">'+enMon(saldoV(v),monV(v))+'</b> ('+U(saldoV(v))+'). ¿Para cuándo quedó de pagar? El día de la promesa te sale una alerta en Inicio.</p>'
     +promChips('pr_f')
     +'<label>Fecha prometida</label><input type="date" id="pr_f" value="'+(v.promesa||addD(hoy(),1))+'">'
     +'<div class="grid2" style="margin-top:14px;"><button class="btn p" onclick="gPromesa('+id+')">💾 Guardar</button>'+(v.promesa?'<button class="btn g" onclick="delPromesa('+id+')">Quitar promesa</button>':'')+'</div>');
@@ -1808,7 +1995,7 @@ function gPromesa(id){
   const v=DB.ventas.find(x=>x.id===id);const f=val('pr_f');
   if(!f)return alert('Poné la fecha prometida.');
   if(f===v.promesa){cerrar();return;}
-  snap('la promesa de pago');v.promesa=f;anotaPromesa([v],f);save();cerrar();render();promesaLista(nomCliente(v),f,saldoV(v));
+  snap('la promesa de pago');v.promesa=f;anotaPromesa([v],f);save();cerrar();render();promesaLista(nomCliente(v),f,saldoV(v),monV(v));
 }
 function delPromesa(id){
   const v=DB.ventas.find(x=>x.id===id);
@@ -1836,10 +2023,10 @@ function agDesdeGrupo(i){const g=agGruposTmp[i];if(!g)return;fAbonoGeneral(g.cid
 function fAbonoGeneral(cid,ocas){
   AG={cid:cid||null,ocas:ocas||null};
   const vs=ventasPendCli(AG.cid,AG.ocas);if(!vs.length)return;
-  const tot=agTotal();
+  const tot=agTotal(),mo=monCli(AG.cid,AG.ocas);
   modal(mh('💰 Abono general · '+esc(agNombre()))
-    +'<p class="hint">Debe <b style="color:var(--txt);">'+U(tot)+'</b> ('+refC(tot)+') en <b>'+vs.length+' venta'+(vs.length>1?'s':'')+'</b>. El abono se reparte solo: primero se paga la deuda <b>más vieja</b> y lo que sobre va a la siguiente.</p>'
-    +'<label>Monto que te pagó *</label><div class="row"><input type="number" id="ag_monto" inputmode="decimal" style="flex:1;" oninput="pintaAG()" value="'+tot.toFixed(2)+'"><select id="ag_mon" style="width:90px;flex:none;" onchange="agCambiaMon()"><option>US$</option><option>C$</option></select></div>'
+    +'<p class="hint">Debe <b style="color:var(--txt);">'+debeEn(vs,mo)+'</b> ('+U(tot)+') en <b>'+vs.length+' venta'+(vs.length>1?'s':'')+'</b>. El abono se reparte solo: primero se paga la deuda <b>más vieja</b> y lo que sobre va a la siguiente.</p>'
+    +'<label>Monto que te pagó *</label><div class="row monrow"><input type="number" id="ag_monto" inputmode="decimal" oninput="pintaAG()" value="'+agSugerido(mo)+'">'+monSelHTML('ag_mon',mo,'agCambiaMon()')+'</div>'
     +'<p class="hint" id="ag_conv" style="margin-top:4px;"></p>'
     +'<div id="ag_prev" style="margin-top:6px;"></div>'
     +'<label>Método</label><select id="ag_metodo">'+metOps()+'</select>'
@@ -1848,9 +2035,10 @@ function fAbonoGeneral(cid,ocas){
     +'<button class="btn p full" style="margin-top:14px;" onclick="gAbonoGeneral()">💾 Aplicar abono</button>');
   pintaAG();
 }
+/* lo que se sugiere: toda la deuda en esa moneda (en C$ o ₡, la suma de lo que sale en cada venta) */
+function agSugerido(mo){return mo==='US$'?agTotal().toFixed(2):String(locVs(ventasPendCli(AG.cid,AG.ocas),mo));}
 function agCambiaMon(){
-  const tot=agTotal();const el=$('ag_monto');
-  if(el)el.value=(val('ag_mon')==='C$')?Math.round(aCS(tot)):tot.toFixed(2);
+  const el=$('ag_monto');if(el)el.value=agSugerido(val('ag_mon')||'US$');
   pintaAG();
 }
 function agReparto(m){
@@ -1865,23 +2053,37 @@ function agReparto(m){
   });
   return{out,sobra:Math.max(0,rest)};
 }
+/* Cómo se reparte lo que escribiste: en dólares, como siempre; en C$ o ₡, con lo que sale en cada venta */
+function agPlan(mo,bruto){
+  if(mo==='US$'){const p=pagoUS(bruto,'US$',agTotal());const rep=agReparto(p.m);return{m:p.m,pasa:p.pasa,out:rep.out,loc:null,sobra:rep.sobra>0.009?U(rep.sobra):''};}
+  const R=agRepartoLoc(bruto,mo);
+  return{m:R.m,pasa:R.sobra>=0.5,out:R.out,loc:R.loc,sobra:R.sobra>=0.5?fMonX(R.sobra,mo):''};
+}
 function pintaAG(){
   const pv=$('ag_prev');if(!pv)return;
-  const mo=val('ag_mon')||'US$';const bruto=num('ag_monto');
-  const m=Math.round((mo==='C$'?bruto/DB.config.tc:bruto)*100)/100;
+  const mo=val('ag_mon')||'US$',bruto=num('ag_monto'),moL=monCli(AG.cid,AG.ocas);
+  const vs=ventasPendCli(AG.cid,AG.ocas),tot=agTotal(),P=agPlan(mo,bruto);
   const cv=$('ag_conv');
-  if(cv)cv.innerHTML=mo==='C$'
-    ?('C$ '+bruto.toLocaleString('es-NI')+' ≈ <b style="color:var(--txt);">'+U(m)+'</b> (tc '+DB.config.tc+') — se registra en dólares.')
-    :(bruto>0?refC(m)+' · si te pagó en córdobas, elegí C$ y la app convierte sola.':'');
-  if(m<=0){pv.innerHTML='';return;}
-  const rep=agReparto(m);
+  if(cv){
+    let t='';
+    if(!(bruto>0))t=mo==='US$'?'Si te paga en córdobas o colones, tocá C$ o ₡ y la app convierte sola.':'';
+    else{
+      t=mo==='US$'?refM(P.m,moL):fMonX(bruto,mo)+' = <b style="color:var(--txt);">'+U(P.m)+'</b> (cambio '+_nfTC(mo)+')';
+      if(P.pasa)t+='. <b style="color:var(--rojo);">Es más de lo que debe.</b>';
+      else if(P.out.length===vs.length&&P.out.every(x=>x.cancela))t+='. Queda al día ✅';
+      else t+='. Le queda debiendo '+(mo==='US$'?enMon(tot-P.m,moL):fMon(Math.max(0,locVs(vs,mo)-bruto),mo))+'.';
+    }
+    cv.innerHTML=t;
+  }
+  if(!(P.m>0)){pv.innerHTML='';return;}
+  const ver=mo==='US$'?moL:mo;
   let h='<div class="card" style="margin-bottom:0;padding:10px 12px;"><h3>Así se va a repartir</h3><div style="margin-top:5px;">'
-    +rep.out.map(x=>'<div class="spread" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--linea);"><span>'+esc(x.v.num)+' · '+F(x.v.fecha)+' · '+esc(x.v.juego)+'</span><span>'
-      +'<b style="color:var(--verde);">+'+U(x.ap)+'</b> '
-      +(x.cancela?'<span class="chip" style="background:var(--ok-bg);color:var(--ok);">se cancela ✅</span>':'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">queda '+U(saldoV(x.v)-x.ap)+'</span>')
+    +P.out.map((x,i)=>'<div class="spread" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--linea);"><span>'+esc(x.v.num)+' · '+F(x.v.fecha)+' · '+esc(x.v.juego)+'</span><span>'
+      +'<b style="color:var(--verde);">+'+(P.loc?fMonX(P.loc[i],mo):U(x.ap))+'</b> '
+      +(x.cancela?'<span class="chip" style="background:var(--ok-bg);color:var(--ok);">se cancela ✅</span>':'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">queda '+enMon(saldoV(x.v)-x.ap,ver)+'</span>')
       +'</span></div>').join('')
     +'</div>';
-  if(rep.sobra>0.009)h+='<p class="hint" style="color:var(--rojo);margin-top:6px;">⚠️ Sobran '+U(rep.sobra)+': el monto supera la deuda total. Bajale para poder guardar.</p>';
+  if(P.sobra)h+='<p class="hint" style="color:var(--rojo);margin-top:6px;">⚠️ Sobran '+P.sobra+': el monto supera la deuda total. Bajale para poder guardar.</p>';
   h+='</div>';
   pv.innerHTML=h;
 }
@@ -1889,23 +2091,24 @@ function gAbonoGeneral(){
   const vs=ventasPendCli(AG.cid,AG.ocas);if(!vs.length)return cerrar();
   const mo=val('ag_mon')||'US$';const bruto=num('ag_monto');
   if(bruto<=0)return alert('Indica el monto.');
-  const m=Math.round((mo==='C$'?bruto/DB.config.tc:bruto)*100)/100;
-  const tot=agTotal();
-  if(m>tot+0.01)return alert('El abono ('+U(m)+(mo==='C$'?' = C$ '+bruto.toLocaleString('es-NI'):'')+') supera la deuda total ('+U(tot)+'). Bajale al monto.');
+  const P=agPlan(mo,bruto),m=P.m;
+  if(P.pasa)return alert('El abono ('+fMonX(bruto,mo)+(mo!=='US$'?' = '+U(m):'')+') supera la deuda total ('+(mo!=='US$'?debeEn(vs,mo)+' = ':'')+U(agTotal())+'). Bajale al monto.');
+  if(!P.out.length||!(m>0))return alert('Indica el monto.');
   const nombre=agNombre();
   if(FF.cargando)return toast('⏳ Esperá un toque, todavía estoy preparando la foto…');
   snap('el abono general de '+U(m)+' de '+nombre);
   const fecha=val('ag_fecha')||hoy();const metodo=val('ag_metodo')||'Efectivo';
   const gid=uid();const fid=fotoFinal();usoMetodo(metodo);
-  const rep=agReparto(m);
-  rep.out.forEach(x=>{
+  const loc=P.loc;
+  P.out.forEach((x,i)=>{
     const a={fecha,monto:x.ap,metodo,ag:gid};
-    if(mo==='C$')a.orig='C$ '+Math.round(aCS(x.ap)).toLocaleString('es-NI');
+    if(loc){a.mon=mo;a.bruto=loc[i];a.tcm=tcDe(mo);a.orig=fMonX(loc[i],mo);}
     if(fid)a.foto=fid;
     x.v.abonos.push(a);
   });
+  if(loc)anotaMonCli(AG.cid,AG.ocas,mo);
   save();render();
-  agResumen(nombre,m,mo==='C$'?bruto:null,rep,fecha,gid);
+  agResumen(nombre,m,loc?fMonX(bruto,mo):'',{out:P.out},fecha,gid,loc,mo);
 }
 function abonosDeGrupo(gid){
   const out=[];
@@ -1917,7 +2120,9 @@ function reciboAGIMG(gid){
   const tot=items.reduce((a,x)=>a+x.a.monto,0);
   const v0=items[0].v,nombre=nomCliente(v0),fecha=items[0].a.fecha,met=items[0].a.metodo||'—';
   const cid=v0.clienteId;
-  const pend=ventasPend().filter(v=>cid?v.clienteId===cid:(!v.clienteId&&nomCliente(v)===nombre)).reduce((a,v)=>a+saldoV(v),0);
+  const og=origDe(items.map(x=>x.a)),moC=monCli(cid||null,cid?null:nombre);
+  const pendVs=ventasPend().filter(v=>cid?v.clienteId===cid:(!v.clienteId&&nomCliente(v)===nombre));
+  const pend=pendVs.reduce((a,v)=>a+saldoV(v),0);
   const canceladas=items.filter(x=>saldoV(x.v)<=0.009).length;
   const det=items.map(x=>[x.v.num+' · '+jP(x.v)+' · '+F(x.v.fecha),
     '+'+U(x.a.monto)+(saldoV(x.v)<=0.009?'  ✓ cancelada':''),
@@ -1926,14 +2131,14 @@ function reciboAGIMG(gid){
     tipo:'Recibo de abono',num:'ABONO',fecha:Fy(fecha),cliente:nombre,
     filas:[['Método de pago',met],['Ventas abonadas',String(items.length)],['Ventas canceladas',String(canceladas)],['Saldo que queda',pend>0.009?U(pend):'US$ 0.00']],
     totalL:'Abono recibido',total:U(tot),
-    refCS:'≈ '+CS(aCS(tot))+' (tc '+DB.config.tc+')',
+    refCS:og?'Pagó '+og:refM(tot,moC)+' (tc '+_nfTC(moC)+')',
     totalColor:'#047857',totalBg:'#ecfdf5',
     estado:pend>0.009?{t:'ABONO',c:'#0A5CAD',bg:'#DCEBFA'}:{t:'AL DÍA',c:'#047857',bg:'#d1fae5'},
     detTit:'SE APLICÓ ASÍ (DE LO MÁS VIEJO A LO MÁS NUEVO)',detalle:det
   });
   const d=waNum(cliente(cid));
   const rep={out:items.map(x=>({v:x.v,ap:x.a.monto,cancela:saldoV(x.v)<=0.009}))};
-  const txt=reciboAG(nombre,tot,null,rep,fecha,pend);
+  const txt=reciboAG(nombre,tot,og,rep,fecha,pend,'≈ '+debeEn(pendVs,moC));
   verRecibo(cv,'abono-'+nombre.split(' ')[0].toLowerCase()+'-'+fecha,txt,'https://wa.me/'+(d||'')+'?text='+encodeURIComponent(txt));
 }
 function anularAG(gid){
@@ -1950,28 +2155,28 @@ function anularAG(gid){
   save();cerrar();render();
   toast('🗑 Abono general anulado · '+U(tot)+' revertido',true);
 }
-function reciboAG(nombre,m,brutoCS,rep,fecha,pendTot){
-  return llenar('abonoGeneral',{fecha:Fy(fecha),cliente:nombre,monto:U(m),orig:brutoCS?' (C$ '+brutoCS.toLocaleString('es-NI')+')':'',
+function reciboAG(nombre,m,orig,rep,fecha,pendTot,locTxt){
+  return llenar('abonoGeneral',{fecha:Fy(fecha),cliente:nombre,monto:U(m),orig:orig?' ('+orig+')':'',
     reparto:rep.out.map(x=>'• '+x.v.num+' ('+jP(x.v)+'): '+U(x.ap)+(x.cancela?' ✅ cancelada':'')).join('\n'),
-    estado:pendTot>0.009?'Saldo pendiente: *'+U(pendTot)+'* ('+refC(pendTot)+')':'✅ *CUENTA AL DÍA*'});
+    estado:pendTot>0.009?'Saldo pendiente: *'+U(pendTot)+'* ('+(locTxt||refC(pendTot))+')':'✅ *CUENTA AL DÍA*'});
 }
-function agResumen(nombre,m,brutoCS,rep,fecha,gid){
+function agResumen(nombre,m,orig,rep,fecha,gid,loc,mo){
   const c=AG.cid?cliente(AG.cid):null;const d=waNum(c);
-  const pendTot=agTotal();
+  const pendTot=agTotal(),moL=monCli(AG.cid,AG.ocas),pendVs=ventasPendCli(AG.cid,AG.ocas),locTxt='≈ '+debeEn(pendVs,moL);
   let h=mh('✅ Abono aplicado')
-    +'<p class="hint"><b style="color:var(--txt);">'+esc(nombre)+'</b> abonó <b style="color:var(--verde);">'+U(m)+'</b>'+(brutoCS?' (C$ '+brutoCS.toLocaleString('es-NI')+')':'')+' el '+F(fecha)+'. Se repartió así:</p><div style="margin-top:4px;">'
-    +rep.out.map(x=>'<div class="spread" style="font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--linea);"><span>'+esc(x.v.num)+' · '+esc(x.v.juego)+'</span><span class="row"><b style="color:var(--verde);">+'+U(x.ap)+'</b>'
-      +(x.cancela?'<span class="chip" style="background:var(--ok-bg);color:var(--ok);">cancelada ✅</span>':'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">queda '+U(saldoV(x.v))+'</span>')
+    +'<p class="hint"><b style="color:var(--txt);">'+esc(nombre)+'</b> abonó <b style="color:var(--verde);">'+(orig?esc(orig):U(m))+'</b>'+(orig?' ('+U(m)+')':'')+' el '+F(fecha)+'. Se repartió así:</p><div style="margin-top:4px;">'
+    +rep.out.map((x,i)=>'<div class="spread" style="font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--linea);"><span>'+esc(x.v.num)+' · '+esc(x.v.juego)+'</span><span class="row"><b style="color:var(--verde);">+'+(loc?fMonX(loc[i],mo):U(x.ap))+'</b>'
+      +(x.cancela?'<span class="chip" style="background:var(--ok-bg);color:var(--ok);">cancelada ✅</span>':'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">queda '+enMon(saldoV(x.v),moL)+'</span>')
       +'</span></div>').join('')+'</div>'
-    +'<p class="hint" style="margin-top:8px;">'+(pendTot>0.009?'Todavía debe en total: <b style="color:var(--ambar);">'+U(pendTot)+'</b> ('+refC(pendTot)+').':'🎉 ¡Quedó al día! Ya no te debe nada.')+'</p>'
+    +'<p class="hint" style="margin-top:8px;">'+(pendTot>0.009?'Todavía debe en total: <b style="color:var(--ambar);">'+debeEn(pendVs,moL)+'</b> ('+U(pendTot)+').':'🎉 ¡Quedó al día! Ya no te debe nada.')+'</p>'
     +'<div class="grid2" style="margin-top:14px;">'
     +(gid?'<button class="btn p" onclick="reciboAGIMG('+gid+')">🖼 Recibo en imagen</button>':'')
     +(gid?(fotoDeGrupo(gid)?'<button class="btn g" onclick="verFoto(\''+fotoDeGrupo(gid)+'\')">📎 Ver comprobante</button>':'<button class="btn g" onclick="pedirFoto({gid:\''+gid+'\'})">📎 Adjuntar comprobante</button>'):'')
-    +(d?'<a class="btn v" href="https://wa.me/'+d+'?text='+encodeURIComponent(reciboAG(nombre,m,brutoCS,rep,fecha,pendTot))+'" target="_blank">🧾 Recibo texto</a>':'')
+    +(d?'<a class="btn v" href="https://wa.me/'+d+'?text='+encodeURIComponent(reciboAG(nombre,m,orig,rep,fecha,pendTot,locTxt))+'" target="_blank">🧾 Recibo texto</a>':'')
     +'<button class="btn g" onclick="refHist('+refDe(AG.cid,AG.ocas)+')">'+ic('clock-counter-clockwise')+'Ver su historial</button>'
     +'<button class="btn g" onclick="cerrar()">Listo</button></div>';
   modal(h);
-  toast('💰 Abono general de '+U(m)+' aplicado a '+rep.out.length+' venta'+(rep.out.length>1?'s':''),true);
+  toast('💰 Abono general de '+(orig?esc(orig):U(m))+' aplicado a '+rep.out.length+' venta'+(rep.out.length>1?'s':''),true);
 }
 
 /* ============ 💰 COBROS ============ */
@@ -1991,20 +2196,23 @@ function vCobros(){
   const vencido=Object.entries(b).filter(([k])=>k!=='Al día').reduce((a,[,v])=>a+v,0);
   const entro=f=>DB.ventas.reduce((a,v)=>a+(v.abonos||[]).filter(x=>x.fecha>=f&&x.fecha<=H).reduce((s,x)=>s+x.monto,0),0);
   const eHoy=entro(H),eSem=entro(addD(H,-6));
+  /* lo que hay que cobrar en cada moneda, como sale en la tarjeta de cada cliente */
+  const car=cartera(),deb=car.filter(x=>x.tot>0.009);
+  const lT=porMonLoc(deb.map(x=>[x.loc,x.mon])),lV=porMonLoc(deb.map(x=>[x.locV,x.mon]));
   let h='<div class="spread" style="margin:4px 2px 10px;"><h2>💰 Cobros</h2><div class="row"><button class="btn g mini" onclick="go(\'pagos\')">🧾 Pagos</button><button class="btn g mini" onclick="go(\'agenda\')">📅 Agenda</button></div></div>';
-  h+='<section class="card co"><div class="co-k"><div><span>Por cobrar</span><b class="warn">'+U(tot)+'</b><i>'+refC(tot)+'</i></div><div><span>Ya vencido</span><b'+(vencido>0.009?' class="bad"':'')+'>'+U(vencido)+'</b><i>'+refC(vencido)+'</i></div></div>'
+  h+='<section class="card co"><div class="co-k"><div><span>Por cobrar</span><b class="warn">'+U(tot)+'</b><i>'+(lT||refC(tot))+'</i></div><div><span>Ya vencido</span><b'+(vencido>0.009?' class="bad"':'')+'>'+U(vencido)+'</b><i>'+(lV||refC(vencido))+'</i></div></div>'
     +(tot>0.009?edadHTML(b,tot):'')
     +(eSem>0.009?'<p class="hint">'+(eHoy>0.009?'Hoy te pagaron <b class="ok">'+U(eHoy)+'</b>. ':'')+'En 7 días te han pagado <b class="ok">'+U(eSem)+'</b>.</p>':'')+filaBotonHTML()+'</section>';
   h+='<div class="seg"><button class="'+(modoCobros==='cliente'?'on':'')+'" onclick="setModoCobros(\'cliente\')">Por cliente</button><button class="'+(modoCobros==='venta'?'on':'')+'" onclick="setModoCobros(\'venta\')">Por venta</button></div>';
-  return h+(modoCobros==='venta'?cobrosPorVenta():cobrosPorCliente());
+  return h+(modoCobros==='venta'?cobrosPorVenta():cobrosPorCliente(car));
 }
 function cobrosBusca(ph,extra){
   return '<div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:nowrap;"><div class="busca">'+ic('magnifying-glass')+'<input id="bCo" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="'+ph+'" value="'+esc(buscaCo)+'" oninput="buscaCo=this.value;limCo=30;renderSuave()"></div>'+(extra||'')+'</div><!--din-->';
 }
 
 /* ---- Por cliente: cada uno con su cuenta, y su historial a un toque ---- */
-function cobrosPorCliente(){
-  const H=hoy();const todos=cartera();
+function cobrosPorCliente(car){
+  const H=hoy();const todos=car||cartera();
   const q=buscaCo.trim().toLowerCase();
   const pasaQ=x=>{if(!q)return true;const c=x.cid?cliente(x.cid):null;
     return (x.nombre+' '+((c&&c.tel)||'')+' '+((c&&c.tel)||'').replace(/\D/g,'')+' '+x.vs.map(v=>v.num+' '+jP(v)).join(' ')).toLowerCase().includes(q);};
@@ -2030,7 +2238,7 @@ function cobroCard(x,H){
   const i=refDe(x.cid,x.nombre),rg=x.cid?riesgoCliente(x.cid):null,ab=abiertosCo.has(x.k);const debe=x.tot>0.009;
   const datos=[];
   if(debe&&x.promesa){const d=dias(x.promesa,H);datos.push(['handshake',d>0?'bad':d===0?'warn':'',d>0?'Quedó de pagar el '+F(x.promesa)+' y no ha pagado':'Prometió pagar '+(d===0?'hoy':'el '+F(x.promesa))]);}
-  if(x.ultPago)datos.push(['coins','','Último pago '+haceDias(x.ultPago.fecha)+', '+U(x.ultPago.monto)]);
+  if(x.ultPago)datos.push(['coins','','Último pago '+haceDias(x.ultPago.fecha)+', '+(x.ultPago.as?pagadoEn(x.ultPago.as):U(x.ultPago.monto))]);
   else if(debe)datos.push(['coins','','Nunca te ha hecho un pago']);
   if(debe&&x.ultCobro)datos.push(['paper-plane-tilt','','Le cobraste '+haceDias(bitDia(x.ultCobro.t))]);
   if(!debe&&x.ultCompra)datos.push(['sketch-logo','','Última compra '+haceDias(x.ultCompra)]);
@@ -2038,8 +2246,8 @@ function cobroCard(x,H){
     :x.n+' venta'+(x.n===1?'':'s')+' pendiente'+(x.n===1?'':'s')+(x.peor>0?'. <b class="bad">Vencido hace '+nDias(x.peor)+'</b>':x.prox?'. Vence '+(x.prox===H?'<b class="warn">hoy</b>':'el '+F(x.prox)):'');
   return '<article class="cc'+(ab?' ab':'')+'">'
     +'<button class="cc-h" onclick="refHist('+i+')" aria-label="Ver el historial de '+esc(x.nombre)+'"><span class="avi">'+esc(inic(x.nombre))+'</span><span class="cc-n"><b>'+esc(x.nombre)+(rg?' '+rg.e:'')+'</b><span>'+est+'</span></span>'
-      +'<span class="cc-m">'+(debe?'<b>'+U(x.tot)+'</b><span>'+refC(x.tot)+'</span>':'<b class="ok" style="font-size:13px;">Al día</b>')+'</span></button>'
-    +(debe&&x.pagP>0.009?'<div class="cc-p"><div class="progreso"><div style="width:'+Math.min(100,x.pagP/x.eraP*100).toFixed(1)+'%"></div></div><span>Ya abonó '+U(x.pagP)+' de '+U(x.eraP)+'</span></div>':'')
+      +'<span class="cc-m">'+(debe?'<b>'+fMon(x.loc,x.mon)+'</b><span>'+U(x.tot)+'</span>':'<b class="ok" style="font-size:13px;">Al día</b>')+'</span></button>'
+    +(debe&&x.pagP>0.009?'<div class="cc-p"><div class="progreso"><div style="width:'+Math.min(100,x.pagP/x.eraP*100).toFixed(1)+'%"></div></div><span>Ya abonó '+enMon(x.pagP,x.mon)+' de '+enMon(x.eraP,x.mon)+'</span></div>':'')
     +(datos.length?'<div class="cc-d">'+datos.map(d=>'<span'+(d[1]?' class="'+d[1]+'"':'')+'>'+ic(d[0])+d[2]+'</span>').join('')+'</div>':'')
     +'<div class="cc-b"><button class="btn p mini" onclick="refHist('+i+')">'+ic('clock-counter-clockwise')+'Historial</button>'
       +(debe?'<button class="btn v mini" onclick="refCobro('+i+')">📲 Cobrar</button><button class="btn g mini" onclick="refAbono('+i+')">💰 Abono</button>':(x.cid?'<button class="btn g mini" onclick="ventaPara('+x.cid+')">💎 Venderle</button>':''))+'</div>'
@@ -2049,22 +2257,24 @@ function cobroCard(x,H){
 function cobroAbre(i){const k=_refs[i];if(!k)return;if(abiertosCo.has(k))abiertosCo.delete(k);else abiertosCo.add(k);render();}
 /* Al desplegar: cada venta que debe con sus abonos, y lo último que pasó con ese cliente */
 function cobroDetalle(x,i,H){
+  const mo=x.mon||monCli(x.cid,x.cid?null:x.nombre);
   let h='<div class="cc-x">';
   h+=x.vs.map(v=>{
     const s=saldoV(v),d=v.venc?dias(v.venc,H):null,abs=(v.abonos||[]).slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));const wa=waLink(v);
-    return '<div class="dv"><div class="dv-h" onclick="dVenta('+v.id+')" role="button" tabindex="0"><div><b>'+esc(jP(v))+'</b><span>'+esc(v.num)+', '+F(v.fecha)+(abs.length?'. Era de '+U(v.cobro):'')+'</span></div><div class="dv-m"><b>'+U(s)+'</b><span'+(d!==null&&d>0?' class="bad"':d===0?' class="warn"':'')+'>'+(d===null?'sin fecha':d>0?'vencida hace '+nDias(d):d===0?'vence hoy':'vence el '+F(v.venc))+'</span></div></div>'
-      +(abs.length?'<ul>'+abs.map(a=>'<li><span>'+F(a.fecha)+', '+esc(a.metodo||'sin método')+(a.orig?' ('+esc(a.orig)+')':'')+'</span><b class="ok">−'+U(a.monto)+'</b></li>').join('')+'</ul>':'')
+    return '<div class="dv"><div class="dv-h" onclick="dVenta('+v.id+')" role="button" tabindex="0"><div><b>'+esc(jP(v))+'</b><span>'+esc(v.num)+', '+F(v.fecha)+(abs.length?'. Era de '+enMon(v.cobro,mo):'')+'</span></div><div class="dv-m"><b>'+enMon(s,mo)+'</b><span'+(d!==null&&d>0?' class="bad"':d===0?' class="warn"':'')+'>'+(d===null?'sin fecha':d>0?'vencida hace '+nDias(d):d===0?'vence hoy':'vence el '+F(v.venc))+'</span></div></div>'
+      +(abs.length?'<ul>'+abs.map(a=>'<li><span>'+F(a.fecha)+', '+esc(a.metodo||'sin método')+(monAb(a)!==mo?' ('+(a.orig?esc(a.orig):U(a.monto))+')':'')+'</span><b class="ok">−'+fMon(abEn(a,mo),mo)+'</b></li>').join('')+'</ul>':'')
       +(v.promesa?'<p class="dv-p'+(v.promesa<H?' bad':'')+'">'+ic('handshake')+(v.promesa<H?'Quedó de pagarla el '+F(v.promesa):v.promesa===H?'Prometió pagarla hoy':'Prometió pagarla el '+F(v.promesa))+'</p>':'')
       +(x.n>1?'<div class="row" style="margin-top:9px;"><button class="btn g mini" onclick="fAbono('+v.id+')">＋ Abono</button>'+(wa?'<a class="btn g mini" href="'+wa+'" target="_blank" rel="noopener" onclick="regAviso('+v.id+')">📲 Recordar</a>':'')+'<button class="btn g mini" onclick="fPromesa('+v.id+')">🤝 Promesa</button></div>':'')+'</div>';
   }).join('');
   const ev=histEventos(x.cid,x.cid?null:x.nombre);const ult=ev.slice(-4).reverse();
   h+='<h4>Lo último que pasó</h4><div class="ult">'+ult.map(e=>{
-    const t=e.tipo==='venta'?['sketch-logo','Compró '+esc(jP(e.v)),U(e.cargo),'']:e.tipo==='abono'?['coins','Abonó a '+esc(e.v.num),'−'+U(e.abono),'ok']:e.tipo==='ag'?['coins','Abono general','−'+U(e.abono),'ok']
-      :e.tipo==='cobro'?['paper-plane-tilt','Le cobraste',e.g.m?U(e.g.m):'','t2']:e.tipo==='promesa'?['handshake','Prometió pagar el '+F(e.g.p),'','']:e.tipo==='venc'?['calendar-check','Le cambiaste el vencimiento','','']:e.tipo==='nota'?['note-pencil','<span data-crudo>'+esc(e.g.d)+'</span>','','']:['pencil-simple',esc(e.d.split(': ')[0]),'',''];
+    const t=e.tipo==='venta'?['sketch-logo','Compró '+esc(jP(e.v)),enMon(e.cargo,mo),'']:e.tipo==='abono'?['coins','Abonó a '+esc(e.v.num),'−'+fMon(abEn(e.a,mo),mo),'ok']:e.tipo==='ag'?['coins','Abono general','−'+fMon(e.partes.reduce((s2,p)=>s2+abEn(p.a,mo),0),mo),'ok']
+      :e.tipo==='cobro'?['paper-plane-tilt','Le cobraste',e.g.m?enMon(e.g.m,mo):'','t2']:e.tipo==='promesa'?['handshake','Prometió pagar el '+F(e.g.p),'','']:e.tipo==='venc'?['calendar-check','Le cambiaste el vencimiento','','']:e.tipo==='nota'?['note-pencil','<span data-crudo>'+esc(e.g.d)+'</span>','','']:['pencil-simple',esc(e.d.split(': ')[0]),'',''];
     return '<div><span class="u-f">'+F(e.fecha)+'</span>'+ic(t[0])+'<span class="ell">'+t[1]+'</span>'+(t[2]?'<b class="'+t[3]+'">'+t[2]+'</b>':'')+'</div>';}).join('')+'</div>';
   h+='<button class="btn p full" style="margin-top:12px;" onclick="refHist('+i+')">'+ic('clock-counter-clockwise')+'Ver todo su historial ('+ev.length+' movimiento'+(ev.length===1?'':'s')+')</button>'
     +'<div class="row" style="margin-top:8px;"><button class="btn g mini" onclick="refPromesa('+i+')">🤝 Promesa</button><button class="btn g mini" onclick="refNota('+i+')">📝 Nota</button>'
-    +(x.cid?'<button class="btn g mini" onclick="dCliente('+x.cid+')">👤 Ficha</button>':x.nombre!=='Ocasional'?'<button class="btn g mini" onclick="ocasACliente('+i+')">'+ic('user-plus')+'Guardar cliente</button>':'')+'</div>';
+    +(x.cid?'<button class="btn g mini" onclick="dCliente('+x.cid+')">👤 Ficha</button>':x.nombre!=='Ocasional'?'<button class="btn g mini" onclick="ocasACliente('+i+')">'+ic('user-plus')+'Guardar cliente</button>':'')+'</div>'
+    +'<div class="spread monfila"><span>Le cobrás en</span>'+monCliHTML(i,mo)+'</div>';
   return h+'</div>';
 }
 
@@ -2077,7 +2287,7 @@ function cobrosPorVenta(){
   if(!pend.length)return h+'<div class="vacio"><span class="e">🎉</span>'+(q?'Ninguna venta pendiente con esa búsqueda.':'Nadie te debe. Caja limpia.')+'</div>';
   h+=pend.slice(0,limCo).map(v=>{
     const e=estadoV(v);const wa=waLink(v);const rg=v.clienteId?riesgoCliente(v.clienteId):null;
-    return '<div class="item"><div class="spread" onclick="dVenta('+v.id+')" style="cursor:pointer;"><div><b style="font-size:13.5px;">'+esc(nomCliente(v))+'</b> '+(rg?rg.e:'')+' <span class="hint">'+esc(v.num)+'</span><div class="hint">🎮 '+esc(jP(v))+(v.venc?' · '+(v.venc<hoy()?'venció ':'vence ')+F(v.venc):' · sin fecha')+(v.promesa?' · 🤝 promete '+F(v.promesa):'')+'</div></div><div style="text-align:right;"><div class="display" style="font-weight:700;font-size:15px;color:var(--ambar);">'+U(saldoV(v))+'</div><span class="chip" style="background:'+e.bg+';color:'+e.fg+'">'+e.t+'</span></div></div>'
+    return '<div class="item"><div class="spread" onclick="dVenta('+v.id+')" style="cursor:pointer;"><div><b style="font-size:13.5px;">'+esc(nomCliente(v))+'</b> '+(rg?rg.e:'')+' <span class="hint">'+esc(v.num)+'</span><div class="hint">🎮 '+esc(jP(v))+(v.venc?' · '+(v.venc<hoy()?'venció ':'vence ')+F(v.venc):' · sin fecha')+(v.promesa?' · 🤝 promete '+F(v.promesa):'')+'</div></div><div style="text-align:right;"><div class="display" style="font-weight:700;font-size:15px;color:var(--ambar);">'+enMon(saldoV(v),monV(v))+'</div><div class="hint" style="margin:0 0 3px;">'+U(saldoV(v))+'</div><span class="chip" style="background:'+e.bg+';color:'+e.fg+'">'+e.t+'</span></div></div>'
       +'<div class="row" style="margin-top:9px;"><button class="btn p mini" onclick="fAbono('+v.id+')">＋ Abono</button>'+(wa?'<a class="btn g mini" href="'+wa+'" target="_blank" rel="noopener" onclick="regAviso('+v.id+')">📲 Recordar</a>':'')+'<button class="btn g mini" onclick="fPromesa('+v.id+')">🤝 Promesa</button><button class="btn g mini" onclick="histDeVenta('+v.id+')" aria-label="Historial del cliente">'+ic('clock-counter-clockwise')+'</button></div></div>';
   }).join('');
   if(pend.length>limCo)h+='<button class="btn g full" onclick="limCo+=40;render()">Ver más ('+(pend.length-limCo)+')</button>';
@@ -2101,11 +2311,12 @@ function vAgenda(){
     totSem+=arr.reduce((a,v)=>a+saldoV(v),0);
     dias7.push({f,d,arr});
   }
+  const semL=vencidas.concat(...dias7.map(x=>x.arr));
   const luego=pend.filter(v=>fe(v)>addD(H,6)).sort((a,b)=>fe(a).localeCompare(fe(b)));
-  h+='<div class="card verde-card"><div class="l">Si todos cumplen esta semana te entra</div><div class="display" style="font-size:30px;font-weight:700;color:var(--ok);margin-top:2px;">'+U(totSem)+'</div><div class="hint">'+refC(totSem)+' · incluye lo ya vencido</div></div>';
-  const it=v=>{const wa=waLink(v);return '<div class="item"><div class="spread" onclick="dVenta('+v.id+')" style="cursor:pointer;"><div><b style="font-size:13px;">'+esc(nomCliente(v))+'</b> <span class="hint">'+esc(v.num)+' · 🎮 '+esc(v.juego)+'</span>'+(v.promesa?'<div class="hint">🤝 promesa: '+F(v.promesa)+(v.venc?' (vencía '+F(v.venc)+')':'')+'</div>':(v.venc?'<div class="hint">'+(v.venc<H?'venció el ':'vence el ')+F(v.venc)+'</div>':''))+'</div><b class="display" style="color:var(--ambar);font-size:14px;">'+U(saldoV(v))+'</b></div>'
+  h+='<div class="card verde-card"><div class="l">Si todos cumplen esta semana te entra</div><div class="display" style="font-size:30px;font-weight:700;color:var(--ok);margin-top:2px;">'+U(totSem)+'</div><div class="hint">'+(porMonVentas(semL)||refC(totSem))+' · incluye lo ya vencido</div></div>';
+  const it=v=>{const wa=waLink(v);return '<div class="item"><div class="spread" onclick="dVenta('+v.id+')" style="cursor:pointer;"><div><b style="font-size:13px;">'+esc(nomCliente(v))+'</b> <span class="hint">'+esc(v.num)+' · 🎮 '+esc(v.juego)+'</span>'+(v.promesa?'<div class="hint">🤝 promesa: '+F(v.promesa)+(v.venc?' (vencía '+F(v.venc)+')':'')+'</div>':(v.venc?'<div class="hint">'+(v.venc<H?'venció el ':'vence el ')+F(v.venc)+'</div>':''))+'</div><b class="display" style="color:var(--ambar);font-size:14px;">'+enMon(saldoV(v),monV(v))+'</b></div>'
     +'<div class="row" style="margin-top:8px;"><button class="btn p mini" onclick="fAbono('+v.id+')">＋ Abono</button>'+(wa?'<a class="btn g mini" href="'+wa+'" target="_blank" rel="noopener" onclick="regAviso('+v.id+')">📲 Recordar</a>':'')+'<button class="btn g mini" onclick="fPromesa('+v.id+')">🤝</button><button class="btn g mini" onclick="histDeVenta('+v.id+')" aria-label="Historial del cliente">'+ic('clock-counter-clockwise')+'</button></div></div>';};
-  const secc=(tit,arr,col)=>arr.length?'<div class="spread" style="margin:14px 2px 6px;"><h3 style="'+(col?'color:'+col+';':'')+'">'+tit+'</h3><b style="font-size:12.5px;color:'+(col||'var(--txt2)')+';">'+U(arr.reduce((a,v)=>a+saldoV(v),0))+'</b></div>'+arr.map(it).join(''):'';
+  const secc=(tit,arr,col)=>arr.length?'<div class="spread" style="margin:14px 2px 6px;"><h3 style="'+(col?'color:'+col+';':'')+'">'+tit+'</h3><b style="font-size:12.5px;color:'+(col||'var(--txt2)')+';">'+(porMonVentas(arr)||U(arr.reduce((a,v)=>a+saldoV(v),0)))+'</b></div>'+arr.map(it).join(''):'';
   h+=secc('Ya vencidas ('+vencidas.length+')',vencidas,'var(--rojo)');
   dias7.forEach(x=>{
     if(!x.arr.length)return;
@@ -2142,6 +2353,7 @@ function vPagos(){
   if(filtroP==='mes')h+='<div class="spread" style="margin:0 2px 10px;"><span class="hint">Mes</span><div class="mesnav"><button onclick="cambiaMesP(-1)" aria-label="Mes anterior">◀</button><b>'+MESES[m-1]+' '+y+'</b><button onclick="cambiaMesP(1)" aria-label="Mes siguiente">▶</button></div></div>';
   h+='<div class="busca" style="margin-bottom:10px;">'+ic('magnifying-glass')+'<input id="bP" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar por cliente, venta, juego o método" value="'+esc(buscaP)+'" oninput="buscaP=this.value;renderSuave()"></div><!--din-->';
   h+='<div class="grid2" style="margin-bottom:10px;"><div class="kpi"><div class="l">Plata que entró</div><div class="n" style="color:var(--verde);">'+U(tot)+'</div><div class="s">'+refC(tot)+'</div></div><div class="kpi"><div class="l">Pagos</div><div class="n">'+todos.length+'</div><div class="s">'+(todos.length?'promedio '+U(tot/todos.length):'—')+'</div></div></div>';
+  {const pm=entroPorMon(todos.map(x=>x.a));if(pm)h+='<p class="hint" style="margin:-2px 2px 10px;">Te pagaron en: <b style="color:var(--txt);">'+pm+'</b></p>';}
   if(nConFoto||soloFotoP)h+='<div style="margin:0 0 10px;"><button class="fchip'+(soloFotoP?' on':'')+'" onclick="soloFotoP=!soloFotoP;render()">📎 Solo los que tienen foto del comprobante ('+nConFoto+')</button></div>';
   if(metArr.length>1){const mx=Math.max(...metArr.map(([,v2])=>v2),0.01);
     h+='<div class="card"><h3>Por dónde te pagaron</h3><div style="margin-top:8px;">'+metArr.map(([k,v2],i)=>'<div class="barrow"><div class="nm">'+esc(k)+'</div><div class="bartrack"><div class="barfill" style="width:'+(v2/mx*100)+'%;background:'+PALETA[i%PALETA.length]+'"></div></div><div class="barval">'+U(v2)+'</div></div>').join('')+'</div></div>';}
@@ -2160,13 +2372,13 @@ function vPagos(){
       const g=grupos[gid];const tg=g.reduce((a,x)=>a+x.a.monto,0);
       const gf=(g.find(x=>x.a.foto)||{a:{}}).a.foto;
       h+='<div class="item" style="border-color:var(--marca-b);">'
-        +'<div class="spread"><div class="row" style="align-items:flex-start;min-width:0;">'+(gf?fthHTML(gf,'evi'):'')+'<div style="min-width:0;"><b style="font-size:13px;">🧩 Abono general · '+esc(g[0].cli)+'</b><div class="hint">'+g.length+' venta(s) · '+esc(g[0].a.metodo||'')+(g[0].a.orig?' · '+esc(g[0].a.orig):'')+(gf?' · 📎 con foto':'')+'</div></div></div><b class="display" style="color:var(--verde);font-size:15px;">'+U(tg)+'</b></div>'
-        +'<div style="margin-top:7px;">'+g.map(x=>'<div class="spread" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--linea);cursor:pointer;" onclick="fEditAbono('+x.v.id+','+x.i+',\'pagos\')"><span>'+esc(x.v.num)+' · '+esc(x.v.juego)+'</span><span class="row"><b>'+U(x.a.monto)+'</b>'+(saldoV(x.v)<=0.009?'<span class="chip" style="background:var(--ok-bg);color:var(--ok);">✅</span>':'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">debe '+U(saldoV(x.v))+'</span>')+'<span style="color:var(--cian);">✏️</span></span></div>').join('')+'</div>'
+        +'<div class="spread"><div class="row" style="align-items:flex-start;min-width:0;">'+(gf?fthHTML(gf,'evi'):'')+'<div style="min-width:0;"><b style="font-size:13px;">🧩 Abono general · '+esc(g[0].cli)+'</b><div class="hint">'+g.length+' venta(s) · '+esc(g[0].a.metodo||'')+(origDe(g.map(x=>x.a))?' · '+U(tg):'')+(gf?' · 📎 con foto':'')+'</div></div></div><b class="display" style="color:var(--verde);font-size:15px;">'+pagadoEn(g.map(x=>x.a))+'</b></div>'
+        +'<div style="margin-top:7px;">'+g.map(x=>'<div class="spread" style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--linea);cursor:pointer;" onclick="fEditAbono('+x.v.id+','+x.i+',\'pagos\')"><span>'+esc(x.v.num)+' · '+esc(x.v.juego)+'</span><span class="row"><b>'+pagadoEn([x.a])+'</b>'+(saldoV(x.v)<=0.009?'<span class="chip" style="background:var(--ok-bg);color:var(--ok);">✅</span>':'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">debe '+enMon(saldoV(x.v),monV(x.v))+'</span>')+'<span style="color:var(--cian);">✏️</span></span></div>').join('')+'</div>'
         +'<div class="row" style="margin-top:9px;flex-wrap:wrap;"><button class="btn p mini" onclick="reciboAGIMG('+gid+')">🖼 Recibo</button>'+(gf?'':'<button class="btn g mini" onclick="pedirFoto({gid:\''+gid+'\',volver:\'pagos\'})">📎 Adjuntar foto</button>')+'<button class="btn warn mini" onclick="anularAG('+gid+')">↩️ Anular todo</button></div></div>';
     });
     sueltos.forEach(x=>{
       const sal=saldoV(x.v);
-      h+='<div class="item"><div class="spread" onclick="fEditAbono('+x.v.id+','+x.i+',\'pagos\')" style="cursor:pointer;"><div class="row" style="align-items:flex-start;min-width:0;">'+(x.a.foto?fthHTML(x.a.foto,'evi'):'')+'<div style="min-width:0;"><b style="font-size:13px;">'+esc(x.cli)+'</b> <span class="hint">'+esc(x.v.num)+'</span><div class="hint">🎮 '+esc(x.v.juego)+' · '+esc(x.a.metodo||'sin método')+(x.a.orig?' · '+esc(x.a.orig):'')+(x.a.foto?' · 📎 con foto':'')+'</div></div></div><div style="text-align:right;flex-shrink:0;"><b class="display" style="color:var(--verde);font-size:14px;">'+U(x.a.monto)+'</b><div class="hint">'+(sal>0.009?'debe '+U(sal):'✅ cancelada')+'</div></div></div>'
+      h+='<div class="item"><div class="spread" onclick="fEditAbono('+x.v.id+','+x.i+',\'pagos\')" style="cursor:pointer;"><div class="row" style="align-items:flex-start;min-width:0;">'+(x.a.foto?fthHTML(x.a.foto,'evi'):'')+'<div style="min-width:0;"><b style="font-size:13px;">'+esc(x.cli)+'</b> <span class="hint">'+esc(x.v.num)+'</span><div class="hint">🎮 '+esc(x.v.juego)+' · '+esc(x.a.metodo||'sin método')+(monAb(x.a)!=='US$'?' · '+U(x.a.monto):'')+(x.a.foto?' · 📎 con foto':'')+'</div></div></div><div style="text-align:right;flex-shrink:0;"><b class="display" style="color:var(--verde);font-size:14px;">'+pagadoEn([x.a])+'</b><div class="hint">'+(sal>0.009?'debe '+enMon(sal,monV(x.v)):'✅ cancelada')+'</div></div></div>'
         +'<div class="row" style="margin-top:8px;flex-wrap:wrap;"><button class="btn g mini" onclick="fEditAbono('+x.v.id+','+x.i+',\'pagos\')">✏️ Corregir</button><button class="btn g mini" onclick="reciboAbonoIMG('+x.v.id+','+x.i+')">🖼 Recibo</button><button class="btn g mini" onclick="dVenta('+x.v.id+')">💎 Venta</button><button class="btn warn mini" onclick="delAbono('+x.v.id+','+x.i+',\'pagos\')">🗑</button></div></div>';
     });
   });
@@ -2655,6 +2867,7 @@ function cliLimpio(c){
   if(!c||typeof c!=='object')return;
   if(c.limite!==undefined){c.limite=+c.limite||0;if(c.limite<=0)delete c.limite;}
   if(c.nofiar!==undefined&&c.nofiar!==true)delete c.nofiar;
+  if(c.mon!==undefined&&c.mon!=='C$'&&c.mon!=='₡')delete c.mon;
   if(c.ids!==undefined){
     c.ids=(Array.isArray(c.ids)?c.ids:[]).filter(x=>x&&x.j&&x.id).map(x=>({j:String(x.j).slice(0,60),id:String(x.id).slice(0,80)}));
     if(!c.ids.length)delete c.ids;
@@ -2750,8 +2963,8 @@ function cartera(){
     x.compras++;x.comprado+=v.cobro;if(v.fecha>x.ultCompra)x.ultCompra=v.fecha;
     (v.abonos||[]).forEach(a=>{
       const u=x.ultPago;
-      if(!u||a.fecha>u.fecha||(a.fecha===u.fecha&&!a.ag&&u.ag==null&&(a.t||0)>(u.t||0)))x.ultPago={fecha:a.fecha,monto:a.monto,metodo:a.metodo||'',ag:a.ag||null,t:a.t||0};
-      else if(a.ag&&u.ag&&String(a.ag)===String(u.ag))u.monto=r2(u.monto+a.monto);
+      if(!u||a.fecha>u.fecha||(a.fecha===u.fecha&&!a.ag&&u.ag==null&&(a.t||0)>(u.t||0)))x.ultPago={fecha:a.fecha,monto:a.monto,metodo:a.metodo||'',ag:a.ag||null,t:a.t||0,as:[a]};
+      else if(a.ag&&u.ag&&String(a.ag)===String(u.ag)){u.monto=r2(u.monto+a.monto);u.as.push(a);}
     });
     const s=saldoV(v);if(s<=0.009)return;
     x.tot+=s;x.n++;x.vs.push(v);x.eraP+=v.cobro;x.pagP+=pagadoV(v);
@@ -2761,9 +2974,10 @@ function cartera(){
     if(v.promesa&&(!x.promesa||v.promesa<x.promesa))x.promesa=v.promesa;
   });
   (DB.gestiones||[]).forEach(g=>{if(g.k!=='cobro')return;const x=m.get(claveDe(g.c,g.o));if(x&&(!x.ultCobro||g.t>x.ultCobro.t))x.ultCobro=g;});
-  const out=[...m.values()];
-  out.forEach(x=>{x.tot=r2(x.tot);x.venc=r2(x.venc);x.eraP=r2(x.eraP);x.pagP=r2(x.pagP);x.comprado=r2(x.comprado);
-    x.vs.sort((a,b)=>a.fecha.localeCompare(b.fecha)||String(a.num).localeCompare(String(b.num)));});
+  const out=[...m.values()];const cm=new Map(DB.clientes.map(c=>[c.id,c]));
+  out.forEach(x=>{x.mon=monCli(x.cid,x.cid?null:x.nombre,x.cid?cm.get(x.cid):null);x.tot=r2(x.tot);x.venc=r2(x.venc);x.eraP=r2(x.eraP);x.pagP=r2(x.pagP);x.comprado=r2(x.comprado);
+    x.vs.sort((a,b)=>a.fecha.localeCompare(b.fecha)||String(a.num).localeCompare(String(b.num)));
+    x.loc=locVs(x.vs,x.mon);x.locV=locVs(x.vs.filter(v=>v.venc&&dias(v.venc,H)>0),x.mon);});
   return out;
 }
 /* Para abrir el historial desde un botón sin meter nombres en el HTML */
@@ -2822,7 +3036,7 @@ function fPromesaCli(cid,ocas){
   const tot=vs.reduce((a,v)=>a+saldoV(v),0);
   const ya=vs.map(v=>v.promesa).filter(Boolean).sort()[0];
   modal(mh('🤝 Promesa de pago · '+esc(nom))
-    +'<p class="hint">Debe <b style="color:var(--txt);">'+U(tot)+'</b> ('+refC(tot)+') en '+vs.length+' ventas. ¿Para cuándo quedó de pagar todo? Ese día te sale una alerta en Inicio.</p>'
+    +'<p class="hint">Debe <b style="color:var(--txt);">'+debeEn(vs,monCli(cid||null,cid?null:ocas))+'</b> ('+U(tot)+') en '+vs.length+' ventas. ¿Para cuándo quedó de pagar todo? Ese día te sale una alerta en Inicio.</p>'
     +promChips('pc_f')
     +'<label>Fecha prometida</label><input type="date" id="pc_f" value="'+(ya||addD(hoy(),1))+'">'
     +'<button class="btn p full" style="margin-top:14px;" onclick="gPromesaCli()">💾 Guardar promesa</button>');
@@ -2848,7 +3062,7 @@ function gPromesaCli(){
   vs.forEach(v=>{v.promesa=f;});
   anotaPromesa(vs,f);
   const nom=_promDe.cid?((cliente(_promDe.cid)||{}).nombre||''):_promDe.ocas;
-  save();cerrar();render();promesaLista(nom,f,vs.reduce((a,v)=>a+saldoV(v),0));
+  save();cerrar();render();promesaLista(nom,f,vs.reduce((a,v)=>a+saldoV(v),0),monCli(_promDe.cid,_promDe.ocas));
 }
 function anotaPromesa(vs,f){
   regGestion(Object.assign({k:'promesa',vs:vs.map(v=>v.id),p:f,m:r2(vs.reduce((a,v)=>a+saldoV(v),0))},quienDe(vs[0])));
@@ -2858,11 +3072,12 @@ function calLink(tit,f,det){
   const a=f.replace(/-/g,''),b=addD(f,1).replace(/-/g,'');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&dates='+a+'/'+b+'&details='+encodeURIComponent(det||'');
 }
-function promesaLista(nom,f,m){
+function promesaLista(nom,f,m,mo){
+  mo=mo||monDef();
   modal(mh('Promesa anotada')
-    +'<div class="okband"><span class="okic">'+ic('check')+'</span><div style="min-width:0;"><b>'+esc(nom)+'</b><div class="hint">Prometió pagar '+U(m)+' el '+DIAS_L[new Date(f+'T12:00:00').getDay()]+' '+F(f)+'.</div></div></div>'
+    +'<div class="okband"><span class="okic">'+ic('check')+'</span><div style="min-width:0;"><b>'+esc(nom)+'</b><div class="hint">Prometió pagar '+enMon(m,mo)+' el '+DIAS_L[new Date(f+'T12:00:00').getDay()]+' '+F(f)+'.</div></div></div>'
     +'<p class="hint" style="margin-top:12px;">Ese día te sale la alerta en Inicio cuando abrás la app. Si querés que el teléfono te avise aunque no la abrás, ponelo en tu calendario.</p>'
-    +'<div class="grid2" style="margin-top:14px;"><a class="btn v" href="'+calLink('Cobrarle a '+nom+' '+U(m),f,'Prometió pagar '+U(m)+' ('+refC(m)+'). Mis Diamantes PRO')+'" target="_blank" rel="noopener" onclick="setTimeout(cerrar,600)">'+ic('calendar-blank')+'Ponerlo en mi calendario</a><button class="btn p" onclick="cerrar()">Listo</button></div>');
+    +'<div class="grid2" style="margin-top:14px;"><a class="btn v" href="'+calLink('Cobrarle a '+nom+' '+enMon(m,mo),f,'Prometió pagar '+enMon(m,mo)+' ('+U(m)+'). Mis Diamantes PRO')+'" target="_blank" rel="noopener" onclick="setTimeout(cerrar,600)">'+ic('calendar-blank')+'Ponerlo en mi calendario</a><button class="btn p" onclick="cerrar()">Listo</button></div>');
 }
 const DIAS_L=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
@@ -3003,8 +3218,8 @@ function libFila(e,pas){
     L.push(pie(e.antes,e.saldo));
   }else if(e.tipo==='ag'){
     ico='coins';cls='pago';tit='Abono general';monto='−'+U(e.abono);mcol='ok';click='dAG(\''+e.gid+'\')';foto=e.partes.map(x=>x.a.foto).find(Boolean)||'';
-    const csT=e.partes.every(x=>x.a.orig)?e.partes.reduce((s,x)=>s+(+String(x.a.orig).replace(/[^\d.]/g,'')||0),0):0;
-    L.push(esc(e.a.metodo||'Sin método')+(csT?' (C$ '+csT.toLocaleString('es-NI')+')':'')+(hora?', '+hora:''));
+    const og=origDe(e.partes.map(x=>x.a));
+    L.push(esc(e.a.metodo||'Sin método')+(og?' ('+esc(og)+')':'')+(hora?', '+hora:''));
     if(D)L.push('<span class="li-p">'+e.partes.map(x=>{const q=(pas[x.v.id]=pas[x.v.id]||pasosVenta(x.v))[x.i]||{queda:0};
       return '<span><span>'+esc(x.v.num)+' · '+esc(jP(x.v))+'</span><span>'+U(x.a.monto)+(q.queda<=0.009?', cancelada':', le quedan '+U(q.queda))+'</span></span>';}).join('')+'</span>');
     else L.push('En '+e.partes.length+' venta'+(e.partes.length===1?'':'s')+': '+e.partes.map(x=>esc(x.v.num)).join(', '));
@@ -3119,7 +3334,7 @@ function vHistorial(){
     +'<button class="btn g mini" onclick="fHistMandar()">'+ic('share-network')+'Mandar</button></span></div>';
   h+='<section class="hero hh"><div class="row" style="gap:11px;flex-wrap:nowrap;"><span class="avatar">'+esc(inic(nombre))+'</span><div style="min-width:0;flex:1;"><h2 class="hh-n">'+esc(nombre)+'</h2>'
     +'<div class="hint">'+(rk?rk.e+' '+rk.n+(c.tel?', '+esc(c.tel):''):'Sin ficha de cliente')+'</div></div></div>'
-    +'<div class="hh-d"><span>'+(st.debe>0.009?'Te debe':'No te debe nada')+'</span>'+(st.debe>0.009?'<b>'+U(st.debe)+'</b><span>'+refC(st.debe)+(st.vencido>0.009?'. Vencido: '+(st.debe-st.vencido<0.01?'todo':U(st.vencido))+', hace '+nDias(st.maxVencAb):'')+'</span>':'')+'</div>'
+    +'<div class="hh-d"><span>'+(st.debe>0.009?'Te debe':'No te debe nada')+'</span>'+(st.debe>0.009?'<b>'+debeEn(ventasPendCli(hst.cid||null,hst.ocas),monCli(hst.cid,hst.ocas))+'</b><span>'+U(st.debe)+(st.vencido>0.009?'. Vencido: '+(st.debe-st.vencido<0.01?'todo':debeEn(ventasPendCli(hst.cid||null,hst.ocas).filter(v=>v.venc&&dias(v.venc,hoy())>0),monCli(hst.cid,hst.ocas)))+', hace '+nDias(st.maxVencAb):'')+'</span>':'')+'</div>'
     +'<div class="grid4" style="margin-top:13px;">'
     +'<button class="qa"'+(st.debe>0.009?' onclick="refAbono('+ri+')"':' disabled')+'><span class="e">💰</span>Abono</button>'
     +'<button class="qa"'+(st.debe>0.009?' onclick="refCobro('+ri+')"':' disabled')+'><span class="e">📲</span>Cobrar</button>'
@@ -3353,7 +3568,7 @@ function pdfHistorial(cid,ocas,d1,d2,periodo,mio){
   const hT=58+(pls.length?36+pls.length*14:0);
   if(y+14+hT>PIE)cabecera(false);else y+=14;
   const sf=X.saldoFin,hoyEs=d2>=hoy();
-  D.caja(M,y,R-M,46,sf>0.009?'#FFF7E3':'#E8F8F0',10).txt(M+16,y+20,hoyEs?(sf>0.009?'Debe en total':'Cuenta al día'):'Saldo al '+Fy(d2),{s:10.5,c:GR}).txt(M+16,y+35,'Aprox. '+CS(aCS(sf))+' (cambio '+DB.config.tc+')',{s:9.5,c:GR}).txt(R-16,y+30,U(sf),{s:20,b:1,c:sf>0.009?AM:OK,a:'r'});
+  D.caja(M,y,R-M,46,sf>0.009?'#FFF7E3':'#E8F8F0',10).txt(M+16,y+20,hoyEs?(sf>0.009?'Debe en total':'Cuenta al día'):'Saldo al '+Fy(d2),{s:10.5,c:GR}).txt(M+16,y+35,'Aprox. '+enMon(sf,monCli(cid,ocas))+' (cambio '+_nfTC(monCli(cid,ocas))+')',{s:9.5,c:GR}).txt(R-16,y+30,U(sf),{s:20,b:1,c:sf>0.009?AM:OK,a:'r'});
   y+=58;
   if(pls.length){D.caja(M,y,R-M,26+pls.length*14,'#EAF2FC',10).txt(M+16,y+18,'Para pagar',{s:10,b:1,c:AZ});pls.forEach((l,i)=>D.txt(M+16,y+34+i*14,l,{s:10.5}));y+=36+pls.length*14;}
   const N=D.n();for(let i=0;i<N;i++){D.en(i);D.raya(M,D.H-34,R,D.H-34,'#D3DBE4');D.txt(M,D.H-20,pdfCorta(mio?neg+' · uso interno':llenar('pie',{}),380,8.6),{s:8.6,c:GR}).txt(R,D.H-20,'Página '+(i+1)+' de '+N,{s:8.6,c:GR,a:'r'});}
@@ -3464,7 +3679,8 @@ function fCliente(id){
   const mas=c&&(c.limite||c.nofiar||_idsTmp.length);
   modal(mh(c?'Editar cliente':'Nuevo cliente')
     +'<label>Nombre *</label><input id="f_nom" autocomplete="off" value="'+esc(c?c.nombre:'')+'">'
-    +'<label>WhatsApp</label><input id="f_tel" inputmode="tel" autocomplete="off" value="'+esc(c?c.tel:'')+'" placeholder="Ej. 8888 8888"><p class="hint" style="margin-top:3px;">Con 8 dígitos se agrega +505 solo.</p>'
+    +'<label>WhatsApp</label><input id="f_tel" inputmode="tel" autocomplete="off" value="'+esc(c?c.tel:'')+'" placeholder="Ej. 8888 8888"><p class="hint" style="margin-top:3px;">Con 8 dígitos se agrega +505 solo. Si es de Costa Rica, ponele +506 adelante.</p>'
+    +'<label>Le cobrás en</label>'+monSelHTML('f_cmon',monCli(id||null,null,c),'',['C$','₡'],'')
     +'<label>Nota</label><input id="f_nota" value="'+esc(c?c.nota:'')+'" placeholder="Ej. paga los viernes">'
     +'<details style="margin-top:14px;"'+(mas?' open':'')+'><summary>Fiado e ID de jugador</summary>'
     +'<label>Límite de fiado (US$)</label><input type="number" id="f_lim" inputmode="decimal" min="0" value="'+(c&&c.limite?c.limite:'')+'" placeholder="'+(+DB.config.limFiado>0?'Usa el general: '+DB.config.limFiado:'Sin límite')+'"><p class="hint" style="margin-top:3px;">Si una venta al crédito lo pasa, la app te avisa antes de guardarla.</p>'
@@ -3487,7 +3703,9 @@ function gCliente(id){
   snap(id?'los cambios del cliente':'el cliente nuevo');
   const d={nombre:val('f_nom'),tel:val('f_tel'),nota:val('f_nota')};
   let c;if(id){c=cliente(id);Object.assign(c,d);}else{c=Object.assign({id:uid()},d);DB.clientes.push(c);}
-  c.limite=num('f_lim');c.nofiar=!!($('f_nofiar')&&$('f_nofiar').checked);c.ids=_idsTmp.filter(x=>x.j&&x.id);cliLimpio(c);
+  c.limite=num('f_lim');c.nofiar=!!($('f_nofiar')&&$('f_nofiar').checked);c.ids=_idsTmp.filter(x=>x.j&&x.id);
+  {const mc=val('f_cmon');if((mc==='C$'||mc==='₡')&&(c.mon||mc!==monCli(c.id,null,c)||!id))c.mon=mc;}
+  cliLimpio(c);
   save();cerrar();render();toast('👤 '+esc(d.nombre)+' guardado',true);
 }
 function idsHTML(c){
@@ -3612,7 +3830,7 @@ function vFicha(){
   const c=cliente(fichaId);
   if(!c)return '<div class="vacio"><span class="e">👤</span>No se encontró ese cliente.<br><button class="btn g mini" style="margin-top:12px;" onclick="go(\'clientes\')">← Clientes</button></div>';
   const H=hoy();const st=statsCliente(c.id);const abc=clasifABC();const rg=riesgoCliente(c.id);
-  const wa=waNum(c);
+  const wa=waNum(c);const moF=monCli(c.id,null,c);
   const NOMV={clientes:'Clientes',cobros:'Cobros',cierre:'Cierre',analisis:'Análisis',inicio:'Inicio',ventas:'Ventas',pagos:'Pagos',agenda:'Agenda',tarjeta:'Tarjeta',historial:'Historial'};
   const volv=NOMV[fichaVolver]?fichaVolver:'clientes';
   const mk=mesKey(H),d1=mk+'-01',d2=mk+'-31';
@@ -3635,11 +3853,11 @@ function vFicha(){
     +(st.debe>0.009?'<button class="qa" onclick="fCobro('+c.id+')"><span class="e">📲</span>Cobrar</button>':wa?'<a class="qa" href="https://wa.me/'+wa+'" target="_blank"><span class="e">💬</span>WhatsApp</a>':'<button class="qa" onclick="fCliente('+c.id+')"><span class="e">📱</span>+ Número</button>')
     +'</div></div>';
   h+='<div class="grid2" style="margin-bottom:10px;">'
-    +'<div class="kpi"><div class="l">Debe hoy</div><div class="n" style="font-size:20px;color:'+(st.debe>0.009?(st.vencido>0.009?'var(--rojo)':'var(--ambar)'):'var(--verde)')+';">'+U(st.debe)+'</div><div class="s">'+(st.debe>0.009?refC(st.debe)+(st.vencido>0.009?' · <b style="color:var(--rojo);">vencido '+U(st.vencido)+'</b>':''):'al día ✅')+'</div></div>'
-    +'<div class="kpi"><div class="l">Te ha pagado</div><div class="n" style="font-size:20px;color:var(--verde);">'+U(st.pagado)+'</div><div class="s">'+refC(st.pagado)+' · '+st.nPagos+' pago'+(st.nPagos===1?'':'s')+'</div></div></div>';
+    +'<div class="kpi"><div class="l">Debe hoy</div><div class="n" style="font-size:20px;color:'+(st.debe>0.009?(st.vencido>0.009?'var(--rojo)':'var(--ambar)'):'var(--verde)')+';">'+U(st.debe)+'</div><div class="s">'+(st.debe>0.009?refM(st.debe,moF)+(st.vencido>0.009?' · <b style="color:var(--rojo);">vencido '+U(st.vencido)+'</b>':''):'al día ✅')+'</div></div>'
+    +'<div class="kpi"><div class="l">Te ha pagado</div><div class="n" style="font-size:20px;color:var(--verde);">'+U(st.pagado)+'</div><div class="s">'+refM(st.pagado,moF)+' · '+st.nPagos+' pago'+(st.nPagos===1?'':'s')+'</div></div></div>';
   h+='<div class="grid4 kp" style="margin-bottom:12px;">'
     +'<div class="kpi"><div class="l">Compras</div><div class="n">'+st.n+'</div><div class="s">'+(st.n?(st.nCred?st.nCred+' al crédito':'todas contado'):'—')+'</div></div>'
-    +'<div class="kpi"><div class="l">Comprado</div><div class="n" style="font-size:14px;">'+Uk(st.comprado)+'</div><div class="s">'+refC(st.comprado)+'</div></div>'
+    +'<div class="kpi"><div class="l">Comprado</div><div class="n" style="font-size:14px;">'+Uk(st.comprado)+'</div><div class="s">'+refM(st.comprado,moF)+'</div></div>'
     +'<div class="kpi"><div class="l">Ganancia</div><div class="n" style="font-size:14px;color:var(--cian);">'+Uk(st.ganancia)+'</div><div class="s">margen '+Math.round(st.margen)+'%</div></div>'
     +'<div class="kpi"><div class="l">Ticket</div><div class="n" style="font-size:14px;">'+Uk(st.ticket)+'</div><div class="s">por compra</div></div></div>';
   const L=[];
@@ -3654,7 +3872,7 @@ function vFicha(){
     else t='<b style="color:'+(p>7?'var(--rojo)':'var(--ambar)')+';">se atrasa ~'+dd(Math.max(1,pr))+'</b> en promedio';
     if(st.nVencAb)t+=' · ahora tiene <b style="color:var(--rojo);">'+U(st.vencido)+' vencido</b>'+(st.nVencAb>1?' en '+st.nVencAb+' ventas, la más vieja':'')+' hace '+dd(st.maxVencAb);
     L.push(['⏱','Puntualidad',t]);}
-  if(st.maxDeuda>0.009)L.push(['📈','La mayor deuda que llegó a tener',U(st.maxDeuda)+' · '+refC(st.maxDeuda)]);
+  if(st.maxDeuda>0.009)L.push(['📈','La mayor deuda que llegó a tener',U(st.maxDeuda)+' · '+refM(st.maxDeuda,monCli(c.id,null,c))]);
   {const lm=limiteDe(c),gs=resumenGestiones(c.id);
    if(lm)L.push(['🏦','Límite de fiado',U(lm)+(st.debe>0.009?' · '+(st.debe>lm+0.009?'<b style="color:var(--rojo);">pasado por '+U(st.debe-lm)+'</b>':'le quedan '+U(lm-st.debe)):'')+(c.limite?'':' (el general)')]);
    if(gs.cerradas)L.push(['🤝','Promesas de pago','cumplió <b>'+gs.cumplidas+' de '+gs.cerradas+'</b>']);
@@ -3700,7 +3918,7 @@ function fichaAbonos(st){
   const porMet={};items.forEach(x=>{const k=x.a.metodo||'Sin método';porMet[k]=(porMet[k]||0)+x.a.monto;});
   const met=Object.entries(porMet).sort((a,b)=>b[1]-a[1]);const mx=Math.max(...met.map(m=>m[1]),0.01);
   let h='<div class="card"><div class="spread"><h3>💰 Te ha pagado en total</h3><b class="display" style="color:var(--verde);font-size:16px;">'+U(tot)+'</b></div>'
-    +'<p class="hint" style="margin-top:3px;">'+items.length+' pago'+(items.length>1?'s':'')+' · '+refC(tot)+' · promedio '+U(tot/items.length)+'</p>'
+    +'<p class="hint" style="margin-top:3px;">'+items.length+' pago'+(items.length>1?'s':'')+' · '+(entroPorMon(items.map(x=>x.a))||refC(tot))+' · promedio '+U(tot/items.length)+'</p>'
     +(met.length>1?'<div style="margin-top:8px;">'+met.map(([k,v],i)=>'<div class="barrow"><div class="nm">'+esc(k)+'</div><div class="bartrack"><div class="barfill" style="width:'+(v/mx*100)+'%;background:'+PALETA[i%PALETA.length]+'"></div></div><div class="barval">'+U(v)+'</div></div>').join('')+'</div>'
       :'<p class="hint" style="margin-top:4px;">Todo por '+esc(met[0][0])+'.</p>')
     +(st.nFotos?'<button class="btn g full" style="margin-top:10px;" onclick="galeriaFotos('+fichaId+')">📎 Ver sus '+st.nFotos+' foto'+(st.nFotos>1?'s':'')+' de comprobantes</button>'
@@ -3718,7 +3936,7 @@ function fichaAbonos(st){
       const gf=f.g.map(y=>y.a.foto).find(Boolean);
       h+='<div class="ev" onclick="dAG(\''+f.ag+'\')" style="border-color:var(--marca-b);">'+(gf?fthHTML(gf,'evi'):'<div class="evi" style="background:var(--ok-bg);">🧩</div>')+'<div class="evb">'
         +'<div class="spread"><b class="ell">Abono general · '+f.g.length+' venta'+(f.g.length>1?'s':'')+'</b><b style="white-space:nowrap;color:var(--verde);">'+U(s)+'</b></div>'
-        +'<div class="spread hint"><span class="ell">'+F(f.fecha)+' · '+esc(a0.metodo||'sin método')+(a0.orig?' · en C$':'')+' · '+f.g.map(y=>esc(y.v.num)).join(', ')+'</span><span style="color:var(--cian);white-space:nowrap;">ver ›</span></div></div></div>';
+        +'<div class="spread hint"><span class="ell">'+F(f.fecha)+' · '+esc(a0.metodo||'sin método')+(origDe(f.g.map(y=>y.a))?' · '+esc(origDe(f.g.map(y=>y.a))):'')+' · '+f.g.map(y=>esc(y.v.num)).join(', ')+'</span><span style="color:var(--cian);white-space:nowrap;">ver ›</span></div></div></div>';
       return;}
     const x=f.x;const contado=!x.v.venc&&x.a.fecha===x.v.fecha&&Math.abs(x.a.monto-x.v.cobro)<0.01;
     h+='<div class="ev" onclick="fEditAbono('+x.v.id+','+x.i+',\'ficha\')">'+(x.a.foto?fthHTML(x.a.foto,'evi'):'<div class="evi" style="background:var(--ok-bg);">💰</div>')+'<div class="evb">'
@@ -3766,7 +3984,7 @@ function dAG(gid){
   modal(mh('🧩 Abono general')
     +'<p class="hint">'+esc(nomCliente(items[0].v))+' · '+Fy(a0.fecha)+' · '+esc(a0.metodo||'sin método')+'</p>'
     +'<div class="display" style="font-size:26px;font-weight:900;color:var(--verde);margin:6px 0 2px;">'+U(tot)+'</div>'
-    +'<p class="hint">'+refC(tot)+' · repartido en '+items.length+' venta'+(items.length>1?'s':'')+', de la más vieja a la más nueva</p>'
+    +'<p class="hint">'+(origDe(items.map(x=>x.a))?'Pagó '+esc(origDe(items.map(x=>x.a))):refV(tot,items[0].v))+' · repartido en '+items.length+' venta'+(items.length>1?'s':'')+', de la más vieja a la más nueva</p>'
     +(()=>{const gf=fotoDeGrupo(gid);const q='\''+String(gid).replace(/[^\w-]/g,'')+'\'';
       return gf?'<div class="fok" style="margin-top:10px;">'+fthHTML(gf)+'<div style="flex:1;min-width:0;"><b>📎 Foto del comprobante</b><div class="hint">Tocá la foto para verla o compartirla</div></div><button class="btn g mini" onclick="pedirFoto({gid:'+q+'})">Cambiar</button><button class="btn warn mini" onclick="quitarFotoGrupo('+q+')" aria-label="Quitar foto">✕</button></div>'
         :'<div class="fcampo"><button type="button" class="fadj" onclick="pedirFoto({gid:'+q+'})">📎 Adjuntar foto del comprobante <span>(opcional)</span></button></div>';})()
@@ -3777,9 +3995,9 @@ function dAG(gid){
 }
 function xlsxCliente(cid,ocas){
   const c=cid?cliente(cid):{nombre:ocas};if(!c||!c.nombre)return;const st=statsCliente(cid,ocas);const H=hoy();
-  const cs=n=>Math.round(aCS(n));const hr=e=>e.t&&bitDia(e.t)===e.fecha?fHora(e.t):'';
-  const resumenH=[['👤 '+c.nombre+' — '+(DB.config.negocio||'Mis Diamantes')],['Generado',H,'Tipo de cambio',DB.config.tc],[],
-    ['Concepto','US$','≈ C$'],
+  const moX=monCli(cid||null,cid?null:ocas);const cs=n=>Math.round(aMon(n,moX));const hr=e=>e.t&&bitDia(e.t)===e.fecha?fHora(e.t):'';
+  const resumenH=[['👤 '+c.nombre+' — '+(DB.config.negocio||'Mis Diamantes')],['Generado',H,'Tipo de cambio',tcDe(moX),'Le cobrás en',moX],[],
+    ['Concepto','US$','≈ '+moX],
     ['Debe hoy',st.debe,cs(st.debe)],['De eso, vencido',st.vencido,cs(st.vencido)],
     ['Total comprado',st.comprado,cs(st.comprado)],['Total pagado',st.pagado,cs(st.pagado)],
     ['Ganancia que te dejó',st.ganancia,cs(st.ganancia)],['Ticket promedio',st.ticket,cs(st.ticket)],
@@ -3917,7 +4135,7 @@ function estadoCanvas(cid,modo,X){
   ctx.fillStyle=debe?'#fffbeb':'#ecfdf5';_rr(ctx,P+6,yTot,W-(P+6)*2,100,16);ctx.fill();
   ctx.textAlign='left';ctx.fillStyle='#64748b';ctx.font='800 12.5px '+FF;
   ctx.fillText(pend?'TOTAL QUE DEBE':'SALDO AL '+Fy(hoy()).toUpperCase(),P+24,yTot+40);
-  ctx.font='600 14px '+FF;ctx.fillText('≈ '+CS(aCS(tot))+' (tc '+DB.config.tc+')',P+24,yTot+72);
+  {const moE=cid?monCli(cid,null):monCli(null,(X&&X.nombre)||'Ocasional');ctx.font='600 14px '+FF;ctx.fillText((pend?'≈ '+debeEn(D.vs,moE):refM(tot,moE))+' (tc '+_nfTC(moE)+')',P+24,yTot+72);}
   ctx.textAlign='right';ctx.fillStyle=debe?'#b45309':'#047857';ctx.font='700 38px '+FD;ctx.fillText(U(tot),W-P-24,yTot+64);
   if(extra){ctx.textAlign='left';ctx.fillStyle='#6b7280';ctx.font='italic 600 13.5px '+FF;
     ctx.fillText(pend?'… y '+(D.vs.length-CAPP)+' venta(s) más, ya sumadas en el total.':'Los '+D.omitidos+' movimientos anteriores ya están sumados en el saldo anterior.',P+6,yTot+100+30);}
@@ -3945,8 +4163,9 @@ function estadoTexto(cid,modo){
     const ln=D.rows.map(e=>'• '+F(e.fecha)+' · '+(e.tipo==='venta'?'Compra '+e.v.num+' '+jP(e.v)+': '+(e.contado?U(e.cargo)+' (pagada al contado)':'+'+U(e.cargo)):e.tipo==='ag'?'Abono general: −'+U(e.abono):'Abono a '+e.v.num+': −'+U(e.abono)));
     det=(D.saldoAnt>0.009||D.omitidos?'Saldo anterior: '+U(D.saldoAnt)+'\n':'')+(ln.length?ln.join('\n'):'Sin movimientos en este periodo.');
   }
-  return llenar('estado',{cliente:c.nombre,nombre:primerNombre(c.nombre),fecha:Fy(hoy()),periodo:D.periodo,detalle:det,saldo:U(saldo),saldoCS:refC(saldo),
-    resumen:saldo>0.009?'Saldo pendiente: *'+U(saldo)+'* ('+refC(saldo)+')':'✅ *CUENTA AL DÍA* — ¡gracias!'});
+  const moE=monCli(cid,null),lt=D.modo==='pend'?'≈ '+debeEn(D.vs,moE):refM(saldo,moE);
+  return llenar('estado',{cliente:c.nombre,nombre:primerNombre(c.nombre),fecha:Fy(hoy()),periodo:D.periodo,detalle:det,saldo:U(saldo),saldoCS:lt,
+    resumen:saldo>0.009?'Saldo pendiente: *'+U(saldo)+'* ('+lt+')':'✅ *CUENTA AL DÍA* — ¡gracias!'});
 }
 function estadoEnviado(cid){
   sinBloqueo(120000);const vs=ventasPendCli(cid);if(!vs.length)return;
@@ -3986,6 +4205,7 @@ function cobroDatos(cid,ocas){
 function cobroDesdeGrupo(i){const g=agGruposTmp[i];if(!g)return;fCobro(g.cid||0,g.cid?null:g.nombre);}
 function fCobro(cid,ocas){
   const D=cobroDatos(cid||null,ocas);if(!D)return;
+  const moC=monCli(cid||null,cid?null:D.nombre),ri=refDe(cid||null,cid?null:D.nombre);
   if(!D.vs.length){toast('🎉 '+esc(D.nombre)+' ya no te debe nada');return;}
   const x={k:cid?('c'+cid):('o'+D.nombre),cid:cid||null,nombre:D.nombre,tot:D.total,vs:D.vs};
   const msg=filaMsg(x);
@@ -3996,7 +4216,8 @@ function fCobro(cid,ocas){
   _reciboCV={cv,nombre:'cobro-'+slug(D.nombre)+'-'+hoy(),txt:msg};_prepBlob(_reciboCV,src);
   const href='https://wa.me/'+(tel||'')+'?text='+encodeURIComponent(msg);
   modal(mh('📲 Cobrar a '+esc(D.nombre))
-    +'<p class="hint" style="margin-bottom:8px;">Debe <b style="color:var(--ambar);">'+U(D.total)+'</b> ('+refC(D.total)+') en '+D.vs.length+' venta'+(D.vs.length===1?'':'s')+(D.venc>0.009?' · vencido <b style="color:var(--rojo);">'+U(D.venc)+'</b>':'')+'.</p>'
+    +'<p class="hint" style="margin-bottom:8px;">Debe <b style="color:var(--ambar);">'+debeEn(D.vs,moC)+'</b> ('+U(D.total)+') en '+D.vs.length+' venta'+(D.vs.length===1?'':'s')+(D.venc>0.009?' · vencido <b style="color:var(--rojo);">'+debeEn(D.vs.filter(v=>v.venc&&dias(v.venc,hoy())>0),moC)+'</b>':'')+'.</p>'
+    +'<div class="spread monfila" style="margin:0 0 12px;"><span>Cobrarle en</span>'+monCliHTML(ri,moC,'cobro')+'</div>'
     +(recHoy().indexOf(x.k)>=0?'<div class="alerta a-verde">✅ Ya le cobraste hoy.</div>':'')
     +(src&&src.length>30?'<img src="'+src+'" alt="Lo que debe '+esc(D.nombre)+'" style="width:100%;border-radius:14px;border:1px solid var(--borde);">':'<p class="hint">No se pudo armar la imagen en este teléfono. Igual le podés mandar el mensaje como texto.</p>')
     +'<button class="btn p full" style="margin-top:14px;" onclick="compartirCobro()">'+ic('whatsapp-logo')+'Mandar imagen por WhatsApp</button>'
@@ -4145,7 +4366,7 @@ function muestraVars(k){
   const b={nombre:'María',cliente:'María López',saldo:U(6),saldoCS:refC(6),juego:'Free Fire · 520 diamantes',venta:'V-0012',vence:'venció el '+F(addD(H,-2)),
     total:U(18),totalCS:refC(18),lista:'V-0012 (Free Fire · 520 diamantes · '+U(6)+'), V-0015 (Roblox · '+U(12)+')',nVentas:'2',
     fecha:Fy(H),recarga:'US$ 5.00',pagado:U(0),estado:'Saldo: *'+U(6)+'* (vence '+F(addD(H,5))+')',
-    monto:U(10),orig:' (C$ '+Math.round(aCS(10)).toLocaleString('es-NI')+')',metodo:'Efectivo',
+    monto:U(10),orig:' ('+(monDef()==='₡'?CR(aMon(10,'₡')):CS(aCS(10)))+')',metodo:'Efectivo',
     reparto:'• V-0012 (Free Fire · 520 diamantes): '+U(6)+' ✅ cancelada\n• V-0015 (Roblox): '+U(4),
     periodo:'Lo pendiente',detalle:'• V-0012 · Free Fire · 520 diamantes ('+F(addD(H,-9))+'): *'+U(6)+'* · venció el '+F(addD(H,-2))+'\n• V-0015 · Roblox ('+F(addD(H,-1))+'): *'+U(12)+'* · vence el '+F(addD(H,6)),
     resumen:'Saldo pendiente: *'+U(18)+'* ('+refC(18)+')',pagar:pagoTxt()||'Transferencia BANPRO 1001… a nombre de tu negocio'};
@@ -4684,7 +4905,11 @@ function vAjustes(){
   return '<h2 style="margin:4px 2px 12px;">⚙️ Ajustes</h2>'
   +'<div class="card"><h3>Negocio</h3>'
   +'<label>Nombre del negocio</label><input id="c_neg" value="'+esc(DB.config.negocio)+'">'
-  +'<label>Tipo de cambio (C$ por 1 US$)</label><input type="number" id="c_tc" inputmode="decimal" value="'+DB.config.tc+'"><p class="hint" style="margin-top:3px;">Solo para el reflejo en córdobas: todo se registra en dólares.</p>'
+  +'<label>Tipo de cambio del córdoba (C$ por 1 US$)</label><input type="number" id="c_tc" inputmode="decimal" value="'+DB.config.tc+'">'
+  +'<label>Tipo de cambio del colón (₡ por 1 US$)</label><div class="row monrow"><input type="number" id="c_tcc" inputmode="decimal" value="'+tcDe('₡')+'"><button type="button" class="btn g" style="flex:none;" onclick="traerColon()">'+ic('arrows-clockwise')+'El de hoy</button></div>'
+  +'<p class="hint" id="c_tcch" style="margin-top:3px;">El colón cambia todos los días: revisalo seguido. Todo se sigue registrando en dólares; los abonos en córdobas o colones se pasan con estos cambios.</p>'
+  +'<label>A los clientes nuevos les cobrás en</label>'+monSelHTML('c_monc',monDef(),'',['C$','₡'],'')
+  +'<p class="hint" style="margin-top:-6px;">Cada cliente queda con la moneda en que te paga. Se la cambiás en Cobros o en su ficha.</p>'
   +'<div class="grid2"><div><label>Ganancia sugerida (%)</label><input type="number" id="c_marg" inputmode="decimal" value="'+DB.config.margenSug+'"></div><div><label>Ganancia fija (US$)</label><input type="number" id="c_gfija" inputmode="decimal" value="'+DB.config.gananciaFija+'"></div></div>'
   +'<label>🎯 Meta de venta mensual (US$) — 0 para ocultar</label><input type="number" id="c_meta" inputmode="decimal" value="'+DB.config.metaMes+'">'
   +'<div class="grid2"><div><label>Días de crédito que das</label><input type="number" id="c_dcred" inputmode="numeric" min="1" value="'+diasCred()+'"></div><div><label>Límite de fiado (US$)</label><input type="number" id="c_lim" inputmode="decimal" min="0" placeholder="Sin límite" value="'+(DB.config.limFiado||'')+'"></div></div>'
@@ -4712,7 +4937,34 @@ function vAjustes(){
   +'<div class="card"><h3>🧪 Otras acciones</h3><div class="grid3" style="margin-top:8px;"><button class="btn g" onclick="vPapelera()">🗑 Papelera'+(DB.papelera.length?' ('+DB.papelera.length+')':'')+'</button><button class="btn g" onclick="demo()">Cargar ejemplo</button><button class="btn warn" onclick="borrarTodo()">Borrar todo</button></div><p class="hint" style="margin-top:8px;">La papelera guarda 30 días lo que borrás (ventas, gastos, clientes, movimientos de tarjeta, paquetes del catálogo) por si te arrepentís.</p></div>'
   +'<p class="pie-v">Mis Diamantes PRO · versión '+APP_VER+'<br>Tus datos se guardan solo en este dispositivo.</p>';
 }
-function gConfig(){snap('la configuración');DB.config.negocio=val('c_neg')||'Mis Diamantes';DB.config.tc=num('c_tc')||36.8;DB.config.margenSug=num('c_marg')||20;DB.config.gananciaFija=num('c_gfija')||1;DB.config.metaMes=num('c_meta');{const l=num('c_lim'),n=Math.round(num('c_dcred'));if(l>0)DB.config.limFiado=l;else delete DB.config.limFiado;if(n>0&&n!==7)DB.config.diasCred=n;else delete DB.config.diasCred;}save();render();toast('✅ Guardado',true);}
+function gConfig(){snap('la configuración');DB.config.negocio=val('c_neg')||'Mis Diamantes';DB.config.tc=num('c_tc')||36.8;{const t=num('c_tcc');if(t>0)DB.config.tcCol=t;if(val('c_monc')==='₡')DB.config.monCobro='₡';else delete DB.config.monCobro;}DB.config.margenSug=num('c_marg')||20;DB.config.gananciaFija=num('c_gfija')||1;DB.config.metaMes=num('c_meta');{const l=num('c_lim'),n=Math.round(num('c_dcred'));if(l>0)DB.config.limFiado=l;else delete DB.config.limFiado;if(n>0&&n!==7)DB.config.diasCred=n;else delete DB.config.diasCred;}save();render();toast('✅ Guardado',true);}
+/* Trae el cambio del colón de internet (las mismas fuentes que tu app Cambio). Solo llena el cuadro: vos decidís si lo guardás */
+let _tcBusca=false;
+async function traerColon(){
+  const el=$('c_tcc'),h=$('c_tcch');if(!el||_tcBusca)return;
+  _tcBusca=true;if(h)h.textContent='Buscando el cambio de hoy…';
+  const FU=[['https://api.coinbase.com/v2/exchange-rates?currency=USD',j=>+j.data.rates.CRC],
+    ['https://open.er-api.com/v6/latest/USD',j=>+j.rates.CRC],
+    ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json',j=>+j.usd.crc]];
+  let r=null,de='';
+  if(navigator.onLine!==false)for(const [u,f] of FU){
+    try{
+      const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),7000);
+      const x=await fetch(u,{cache:'no-store',signal:ctl.signal});clearTimeout(t);
+      if(!x.ok)continue;const n=f(await x.json());
+      if(n>200&&n<2000){r=n;break;}
+    }catch(e){}
+  }
+  if(!r){
+    /* sin internet: el último que trajo tu app Cambio, si la tenés en este mismo teléfono */
+    try{const c=JSON.parse(store.getItem('cambio.tasa.v1')||'null');if(c&&+c.CRC>200&&+c.CRC<2000){r=+c.CRC;de=c.at?' (de tu app Cambio, '+Fy(bitDia(c.at))+')':' (de tu app Cambio)';}}catch(e){}
+  }
+  _tcBusca=false;
+  const el2=$('c_tcc'),h2=$('c_tcch');if(!el2)return;
+  if(!r){if(h2)h2.textContent='No lo pude traer: parece que no hay internet. Escribilo vos, el que te dan donde cambiás.';return;}
+  el2.value=Math.round(r);
+  if(h2)h2.innerHTML='Hoy: <b style="color:var(--txt);">₡ '+_nf0.format(Math.round(r))+'</b> por dólar'+esc(de)+'. Tocá <b>Guardar</b> para usarlo.';
+}
 function descargar(nombre,contenido,tipo){const blob=new Blob([contenido],{type:tipo});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove();}
 function descargarBin(nombre,bytes,tipo){const blob=new Blob([bytes],{type:tipo});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove();}
 /* ============ 📊 MINI GENERADOR XLSX (zip sin compresión, sin librerías) ============ */
@@ -4786,8 +5038,8 @@ function xlsxCompleto(){
   const H=hoy();const abc=clasifABC();
   const ventas=[['Nº','Fecha','Cliente','Juego','Paquete','Recarga US$','Cobro US$','Ganancia US$','Pagado US$','Saldo US$','Estado','Compré con','Vence','Promesa','Nota']];
   DB.ventas.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha)).forEach(v=>ventas.push([v.num,v.fecha,nomCliente(v),v.juego,v.paq||'',v.dolares,v.cobro,utilV(v),pagadoV(v),saldoV(v),saldoV(v)<=0.009?'Pagada':(v.venc&&v.venc<H?'Vencida':'Pendiente'),v.pagoCompra||'',v.venc||'',v.promesa||'',v.nota||'']));
-  const abonos=[['Fecha','Venta','Cliente','Monto US$','≈ C$','Método','Foto del comprobante']];
-  const ab=[];DB.ventas.forEach(v=>(v.abonos||[]).forEach(a=>ab.push([a.fecha,v.num,nomCliente(v),a.monto,Math.round(aCS(a.monto)),(a.metodo||'')+(a.orig?' ('+a.orig+')':''),a.foto?'Sí':''])));
+  const abonos=[['Fecha','Venta','Cliente','Monto US$','≈ C$','Método','Foto del comprobante','Pagó en','Lo que entregó']];
+  const ab=[];DB.ventas.forEach(v=>(v.abonos||[]).forEach(a=>ab.push([a.fecha,v.num,nomCliente(v),a.monto,Math.round(aCS(a.monto)),(a.metodo||'')+(a.orig?' ('+a.orig+')':''),a.foto?'Sí':'',monAb(a),r2(brutoAb(a))])));
   ab.sort((a,b)=>a[0].localeCompare(b[0])).forEach(r=>abonos.push(r));
   const gastos=[['Fecha','Categoría','US$','Original','Pagado con','Nota']];
   const gs=[];
@@ -4815,7 +5067,7 @@ function xlsxCompleto(){
     if(!D.vs.length&&D.tjC<=0.009&&D.tjP<=0.009)continue;
     cierres.push([MESES[D.m-1]+' '+D.y,D.r.n,D.r.vend,D.costo,D.r.bruta,D.r.gastos,D.r.neta,D.r.cobrado,D.pcFin,D.tjC,D.tjP,Math.max(0,D.tjS)]);
   }
-  const resumenH=[['📊 '+DB.config.negocio+' — Reporte completo'],['Generado',H,'Tipo de cambio',DB.config.tc],[],
+  const resumenH=[['📊 '+DB.config.negocio+' — Reporte completo'],['Generado',H,'Tipo de cambio',DB.config.tc,'Colón',tcDe('₡')],[],
     ['Concepto','US$','≈ C$'],
     ['Por cobrar hoy',porCobrar(),Math.round(aCS(porCobrar()))],
     ['Deuda de la tarjeta hoy',Math.max(0,tjSaldo()),Math.round(aCS(Math.max(0,tjSaldo())))],
@@ -4940,7 +5192,7 @@ function vaciarPapelera(){
 }
 function csv(nombre,filas){const e=v=>'"'+String(v??'').replace(/"/g,'""')+'"';descargar(nombre+'-'+hoy()+'.csv','\ufeff'+filas.map(r=>r.map(e).join(',')).join('\n'),'text/csv;charset=utf-8');}
 function csvVentas(){csv('ventas',[['Nº','Fecha','Cliente','Juego','Paquete','Recarga US$','Pago recarga','Cobro US$','Utilidad US$','Ganancia %','Pagado US$','Saldo US$','Cobro C$ (tc '+DB.config.tc+')','Estado','Vence','Nota']].concat(DB.ventas.map(v=>[v.num,v.fecha,nomCliente(v),v.juego,v.paq||'',v.dolares,v.pagoCompra||'',v.cobro,utilV(v).toFixed(2),v.dolares>0?Math.round(utilV(v)/v.dolares*100)+'%':'',pagadoV(v).toFixed(2),saldoV(v).toFixed(2),Math.round(aCS(v.cobro)),estadoV(v).t,v.venc||'',v.nota||''])));}
-function csvAbonos(){const filas=[['Venta','Cliente','Fecha','Monto US$','Método','Foto del comprobante']];DB.ventas.forEach(v=>(v.abonos||[]).forEach(a=>filas.push([v.num,nomCliente(v),a.fecha,a.monto,a.metodo||'',a.foto?'Sí':''])));csv('pagos',filas);}
+function csvAbonos(){const filas=[['Venta','Cliente','Fecha','Monto US$','Método','Foto del comprobante','Pagó en','Lo que entregó']];DB.ventas.forEach(v=>(v.abonos||[]).forEach(a=>filas.push([v.num,nomCliente(v),a.fecha,a.monto,a.metodo||'',a.foto?'Sí':'',monAb(a),r2(brutoAb(a))])));csv('pagos',filas);}
 function csvClientes(){const abc=clasifABC();csv('clientes',[['Nombre','Teléfono','Clase','Riesgo','Compras','Total US$','Debe US$','Nota']].concat(DB.clientes.map(c=>{const vs=DB.ventas.filter(v=>v.clienteId===c.id);return[c.nombre,c.tel,abc[c.id]||'—',riesgoCliente(c.id).n,vs.length,vs.reduce((a,v)=>a+totalV(v),0).toFixed(2),vs.reduce((a,v)=>a+saldoV(v),0).toFixed(2),c.nota];})));}
 function csvGastos(){
   const filas=[['Fecha','Categoría','Monto','Moneda','Pagado con','Nota']];
@@ -5087,10 +5339,10 @@ function _bitDiff(A,B){
     const d=_bitAbonos(a.abonos||[],b.abonos||[]);
     if(d.rem.length===1&&d.add.length===1&&!d.rem[0].ag&&!d.add[0].ag){
       const x=d.rem[0],y=d.add[0];
-      const c2=_bitCampos(x,y,[['monto','monto',U],['fecha','fecha',F],['metodo','método']]);
+      const c2=_bitCampos(x,y,[['monto','monto',U],['orig','pagó en'],['fecha','fecha',F],['metodo','método']]);
       E.push({k:'pago',a:'~',v:id,c:b.clienteId||undefined,d:'Pago corregido en '+ref+': '+(c2.join('; ')||'datos del pago')});
     }else{
-      d.add.forEach(x=>{if(x.ag)anotaAG(x,'+',quien,b.clienteId||undefined);else E.push({k:'pago',a:'+',v:id,c:b.clienteId||undefined,d:'Pago recibido: '+U(x.monto)+' · '+ref+' ('+(x.metodo||'sin método')+(x.fecha!==hoy()?', con fecha '+F(x.fecha):'')+')'});});
+      d.add.forEach(x=>{if(x.ag)anotaAG(x,'+',quien,b.clienteId||undefined);else E.push({k:'pago',a:'+',v:id,c:b.clienteId||undefined,d:'Pago recibido: '+(x.orig?x.orig+' = ':'')+U(x.monto)+' · '+ref+' ('+(x.metodo||'sin método')+(x.fecha!==hoy()?', con fecha '+F(x.fecha):'')+')'});});
       d.rem.forEach(x=>{if(x.ag)anotaAG(x,'-',quien,b.clienteId||undefined);else E.push({k:'pago',a:'-',v:id,c:b.clienteId||undefined,d:'Pago borrado: '+U(x.monto)+' del '+F(x.fecha)+' · '+ref});});
     }
     const fa=(a.abonos||[]).filter(x=>x.foto).length,fb=(b.abonos||[]).filter(x=>x.foto).length;
@@ -5122,7 +5374,7 @@ function _bitDiff(A,B){
   }
   if(A.config!==B.config){
     const ca=JSON.parse(A.config),cb=JSON.parse(B.config);
-    const cs=_bitCampos(ca,cb,[['negocio','nombre del negocio'],['tc','tipo de cambio'],['metaMes','meta del mes',U],['margenSug','ganancia sugerida (%)'],['gananciaFija','ganancia fija',U],['firma','firma de los mensajes cambiada',false],['respDias','recordar el respaldo cada (días)'],['reciboAuto','ofrecer recibo al guardar',z=>z===false?'no':'sí'],['pagoInfo','datos para pagarte cambiados',false],['limFiado','límite de fiado general',U],['diasCred','días de crédito']]);
+    const cs=_bitCampos(ca,cb,[['negocio','nombre del negocio'],['tc','tipo de cambio'],['tcCol','cambio del colón'],['monCobro','a los nuevos les cobrás en',z=>z==='₡'?'colones':'córdobas'],['metaMes','meta del mes',U],['margenSug','ganancia sugerida (%)'],['gananciaFija','ganancia fija',U],['firma','firma de los mensajes cambiada',false],['respDias','recordar el respaldo cada (días)'],['reciboAuto','ofrecer recibo al guardar',z=>z===false?'no':'sí'],['pagoInfo','datos para pagarte cambiados',false],['limFiado','límite de fiado general',U],['diasCred','días de crédito']]);
     const pa=ca.plant||{},pb=cb.plant||{};
     Object.keys(Object.assign({},pa,pb)).forEach(k=>{if((pa[k]||'')!==(pb[k]||''))cs.push('mensaje «'+k+'» cambiado');});
     if(cs.length)E.push({k:'ajuste',a:'~',d:'Ajustes: '+cs.join('; ')});
@@ -5208,7 +5460,7 @@ function ventaGuardada(id){
   const tel=waNum(cliente(v.clienteId));const s=saldoV(v);
   modal(mh('Venta guardada')
     +'<div class="okband"><span class="okic">'+ic('check')+'</span><div style="min-width:0;"><b>'+esc(v.num)+' · '+esc(nomCliente(v))+'</b>'
-    +'<div class="hint">'+esc(jP(v))+' · '+U(v.cobro)+' ('+refC(v.cobro)+')</div>'
+    +'<div class="hint">'+esc(jP(v))+' · '+U(v.cobro)+' ('+refV(v.cobro,v)+')</div>'
     +'<div class="hint">'+(s>0.009?'Al crédito, vence el '+F(v.venc):'Pagada')+'</div></div></div>'
     +'<a class="btn p full" style="margin-top:14px;" href="'+reciboLink(v)+'" target="_blank" rel="noopener" onclick="setTimeout(cerrar,500)">'+ic('whatsapp-logo')+'Mandar recibo por WhatsApp</a>'
     +(tel?'':'<p class="hint" style="margin-top:6px;text-align:center;">No tiene teléfono guardado: WhatsApp te deja elegir a quién mandárselo.</p>')
@@ -5244,12 +5496,12 @@ function filaGrupos(soloVenc){
   return Object.values(g).filter(x=>!soloVenc||x.venc>0.009).sort((a,b)=>b.peor-a.peor||b.tot-a.tot);
 }
 function filaMsg(x){
-  const sinNombre=!x.cid&&x.nombre==='Ocasional';
+  const sinNombre=!x.cid&&x.nombre==='Ocasional';const mo=monCli(x.cid,x.cid?null:x.nombre);
   const nombre=x.nombre;const corto=sinNombre?'':primerNombre(nombre);
   let m;
-  if(x.vs.length===1){const v=x.vs[0];m=llenar('recordatorio',{nombre:corto,cliente:nombre,saldo:U(saldoV(v)),saldoCS:refC(saldoV(v)),juego:jP(v),venta:v.num,vence:venceTxt(v)});}
+  if(x.vs.length===1){const v=x.vs[0];m=llenar('recordatorio',{nombre:corto,cliente:nombre,saldo:U(saldoV(v)),saldoCS:refM(saldoV(v),mo),juego:jP(v),venta:v.num,vence:venceTxt(v)});}
   else{const lista=x.vs.map(v=>v.num+' ('+jP(v)+' · '+U(saldoV(v))+')').join(', ');
-    m=llenar('cobroTotal',{nombre:corto,cliente:nombre,total:U(x.tot),totalCS:refC(x.tot),lista,nVentas:String(x.vs.length)});}
+    m=llenar('cobroTotal',{nombre:corto,cliente:nombre,total:U(x.tot),totalCS:'≈ '+debeEn(x.vs,mo),lista,nVentas:String(x.vs.length)});}
   return sinNombre?m.replace(/^(\s*\S+) ([!,.])/,'$1$2'):m;
 }
 function fFilaCobro(soloVenc){
@@ -5273,14 +5525,15 @@ function pintaFila(){
       +'<div class="grid2" style="margin-top:14px;"><button class="btn g" onclick="filaC.i=0;pintaFila()">Repasar la fila</button><button class="btn p" onclick="cerrar();render()">Listo</button></div>');
     return;
   }
-  const x=Q.items[Q.i];const c=x.cid?cliente(x.cid):null;const tel=waNum(c);const msg=filaMsg(x);
+  const x=Q.items[Q.i];const c=x.cid?cliente(x.cid):null;const tel=waNum(c);const msg=filaMsg(x);const moF=monCli(x.cid,x.cid?null:x.nombre,c);
   const href='https://wa.me/'+(tel||'')+'?text='+encodeURIComponent(msg);
   const yaHoy=recHoy().indexOf(x.k)>=0;
   h+='<div class="spread" style="font-size:12.5px;color:var(--txt2);font-weight:600;margin-bottom:6px;"><span>Cliente '+(Q.i+1)+' de '+N+'</span><span>'+Q.env.size+' enviado'+(Q.env.size===1?'':'s')+'</span></div>'
     +'<div class="progreso" style="margin-bottom:14px;"><div style="width:'+(Q.i/N*100)+'%"></div></div>'
     +'<div class="row" style="gap:12px;align-items:center;"><span class="avi" style="width:48px;height:48px;font-size:17px;">'+esc(inic(x.nombre))+'</span><div style="flex:1;min-width:0;"><b style="font-size:16px;">'+esc(x.nombre)+'</b>'
     +'<div class="hint">'+x.n+' venta'+(x.n===1?'':'s')+' pendiente'+(x.n===1?'':'s')+(x.peor>0?' · lo más viejo lleva <b style="color:var(--bad);">'+x.peor+' día'+(x.peor===1?'':'s')+' vencido</b>':' · todavía al día')+'</div></div>'
-    +'<div style="text-align:right;flex-shrink:0;"><div class="display" style="font-weight:700;font-size:17px;color:var(--warn);">'+U(x.tot)+'</div><div class="hint">'+refC(x.tot)+'</div></div></div>'
+    +'<div style="text-align:right;flex-shrink:0;"><div class="display" style="font-weight:700;font-size:17px;color:var(--warn);">'+debeEn(x.vs,moF)+'</div><div class="hint">'+U(x.tot)+'</div></div></div>'
+    +'<div class="spread monfila"><span>Cobrarle en</span>'+monCliHTML(refDe(x.cid,x.cid?null:x.nombre),moF,'fila')+'</div>'
     +(yaHoy?'<div class="alerta a-verde" style="margin:12px 0 0;">'+ic('check-circle')+' Ya le escribiste hoy.</div>':'')
     +(tel?'':'<div class="alerta a-ambar" style="margin:12px 0 0;">No tiene teléfono guardado. WhatsApp te deja elegir el contacto.</div>')
     +'<div class="wa-prev" style="margin-top:12px;">'+waHTML(msg)+'</div>'
@@ -5539,7 +5792,7 @@ function fComprobante(){
 function pintaComprobante(){
   const el=$('compRes');if(!el)return;const q=sinTilde(_bqC.trim());
   const L=cartera().filter(x=>x.tot>0.009&&(!q||sinTilde(x.nombre).includes(q))).sort((a,b)=>a.nombre.localeCompare(b.nombre));
-  el.innerHTML=L.length?'<div class="grupo">'+L.slice(0,30).map(x=>'<button class="fila" onclick="comprPara('+refDe(x.cid,x.nombre)+')"><span class="fi"><b style="font-family:var(--display);font-size:14px;">'+esc(inic(x.nombre))+'</b></span><span class="ft"><b>'+esc(x.nombre)+'</b><small>'+x.n+' venta'+(x.n===1?'':'s')+' pendiente'+(x.n===1?'':'s')+(x.peor>0?', vencido hace '+nDias(x.peor):'')+'</small></span><b style="color:var(--warn);white-space:nowrap;">'+U(x.tot)+'</b></button>').join('')+'</div>'
+  el.innerHTML=L.length?'<div class="grupo">'+L.slice(0,30).map(x=>'<button class="fila" onclick="comprPara('+refDe(x.cid,x.nombre)+')"><span class="fi"><b style="font-family:var(--display);font-size:14px;">'+esc(inic(x.nombre))+'</b></span><span class="ft"><b>'+esc(x.nombre)+'</b><small>'+x.n+' venta'+(x.n===1?'':'s')+' pendiente'+(x.n===1?'':'s')+(x.peor>0?', vencido hace '+nDias(x.peor):'')+'</small></span><b style="color:var(--warn);white-space:nowrap;">'+fMon(x.loc,x.mon)+'</b></button>').join('')+'</div>'
     :'<p class="hint" style="padding:10px 2px;">'+(q?'Nadie que te deba con ese nombre.':'Ahora nadie te debe. Si es de una venta de contado, tocá «Es de una venta nueva».')+'</p>';
 }
 function _ponFoto(){if(!_compId)return;FF.nueva=_compId;FF.quitar=false;pintaFotoCampo();const m=$('ag_metodo')||$('f_metodo');if(m&&m.value==='Efectivo')m.value=DB.config.ultTransf||'Transferencia LAFISE';_compId=null;}
@@ -5563,14 +5816,14 @@ function alertasCobro(){
     const ver=' <span onclick="refHist('+i+')">Ver su historial</span>',cob=' <span onclick="refCobro('+i+')">Cobrarle</span>';
     const pr=x.vs.filter(v=>v.promesa),hoyP=pr.filter(v=>v.promesa===H),tarde=pr.filter(v=>v.promesa<H);
     const S=L=>L.reduce((a,v)=>a+saldoV(v),0);
-    if(hoyP.length)A.push({o:0,p:S(hoyP),c:'a-ambar',t:'🤝 '+n+' prometió pagar <b>hoy</b> '+U(S(hoyP))+'.'+cob});
-    if(tarde.length)A.push({o:1,p:S(tarde),c:'a-roja',t:'🤝 '+n+' quedó de pagar '+U(S(tarde))+' el '+F(tarde.map(v=>v.promesa).sort()[0])+' y no ha pagado.'+cob});
+    if(hoyP.length)A.push({o:0,p:S(hoyP),c:'a-ambar',t:'🤝 '+n+' prometió pagar <b>hoy</b> '+debeEn(hoyP,x.mon)+'.'+cob});
+    if(tarde.length)A.push({o:1,p:S(tarde),c:'a-roja',t:'🤝 '+n+' quedó de pagar '+debeEn(tarde,x.mon)+' el '+F(tarde.map(v=>v.promesa).sort()[0])+' y no ha pagado.'+cob});
     const ya=new Set(hoyP.concat(tarde));
     const ven=x.vs.filter(v=>!ya.has(v)&&v.venc&&v.venc<H&&!(v.promesa&&v.promesa>H));
     if(ven.length){const p=Math.max(...ven.map(v=>dias(v.venc,H)));
-      A.push({o:2,p,c:'a-roja',t:'🚨 '+n+' tiene '+U(S(ven))+(ven.length>1?' vencidos en '+ven.length+' ventas, la más vieja':' vencido')+' hace '+nDias(p)+'.'+ver});}
+      A.push({o:2,p,c:'a-roja',t:'🚨 '+n+' tiene '+debeEn(ven,x.mon)+(ven.length>1?' vencidos en '+ven.length+' ventas, la más vieja':' vencido')+' hace '+nDias(p)+'.'+ver});}
     const pro=x.vs.filter(v=>!ya.has(v)&&v.venc&&v.venc>=H&&v.venc<=addD(H,2)&&!(v.promesa&&v.promesa>H)).sort((a,b)=>a.venc.localeCompare(b.venc));
-    if(pro.length){const d=dias(H,pro[0].venc);A.push({o:3,p:-d,c:'a-ambar',t:'⏳ A '+n+' se le vence'+(pro.length>1?'n':'')+' '+U(S(pro))+' '+(d===0?'<b>hoy</b>':d===1?'mañana':'en '+d+' días')+'.'+ver});}
+    if(pro.length){const d=dias(H,pro[0].venc);A.push({o:3,p:-d,c:'a-ambar',t:'⏳ A '+n+' se le vence'+(pro.length>1?'n':'')+' '+debeEn(pro,x.mon)+' '+(d===0?'<b>hoy</b>':d===1?'mañana':'en '+d+' días')+'.'+ver});}
   });
   return A.sort((a,b)=>a.o-b.o||b.p-a.p);
 }
