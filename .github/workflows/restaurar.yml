@@ -1,0 +1,21 @@
+name: Restaurar Mis Diamantes PRO
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/restaurar.yml']
+permissions:
+  contents: write
+jobs:
+  restaurar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: |
+          git checkout 2e13eb2e445f85d55d2c1d170e5dad212e6d3472 -- index.html
+          test "$(git hash-object index.html)" = "cc9ba33b15d8696ec905413d046684fd20044499"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restaurar Mis Diamantes PRO (version del 20 dic 2026)"
+          git push
