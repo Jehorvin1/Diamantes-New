@@ -2,7 +2,7 @@
 
 App para llevar las ventas de recargas, los cobros y el historial de cada cliente. Se abre desde el navegador, se instala en el teléfono y funciona sin internet.
 
-**Versión 17**
+**Versión 18**
 
 ## Publicarla (una sola vez)
 
