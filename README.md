@@ -2,7 +2,7 @@
 
 App para llevar las ventas de recargas, los cobros y el historial de cada cliente. Se abre desde el navegador, se instala en el teléfono y funciona sin internet.
 
-**Versión 19**
+**Versión 20**
 
 ## Publicarla (una sola vez)
 
@@ -28,9 +28,9 @@ Vuelve todo: ventas, clientes, abonos, tarjeta, catálogo y fotos de comprobante
 
 Subí los archivos nuevos encima de los viejos y tocá **Commit changes**. Cuando abrás la app te avisa que hay versión nueva. Tus datos no se tocan.
 
-## Volver a la versión 16
+## Volver a una versión anterior
 
-La versión anterior quedó en la carpeta `version-16` y se abre con los mismos datos: en la app, **Ajustes → La app en este teléfono → Volver a la versión 16**. Para dejarla como la principal otra vez, copiá los archivos de esa carpeta encima de los de afuera (también están en la rama `version-16`).
+La versión 19 quedó en la carpeta `version-19` y la 16 en `version-16`. Las dos se abren con los mismos datos: en la app, **Ajustes → La app en este teléfono**. Para dejar una como la principal otra vez, copiá los archivos de su carpeta encima de los de afuera (también están en las ramas `version-19` y `version-16`).
 
 ## Dónde están tus datos
 
@@ -44,4 +44,4 @@ Solo en tu teléfono. **No van a GitHub ni a ningún otro lado.** Por eso convie
 | `sw.js` | Hace que abra sin internet y avisa cuando hay versión nueva |
 | `manifest.json` | Nombre, ícono, atajos y recibir comprobantes compartidos |
 | `icono-*.png` | Íconos de la app |
-| `version-16/` | La versión anterior completa, por si la querés de vuelta |
+| `version-19/` y `version-16/` | Versiones anteriores completas, por si las querés de vuelta |
