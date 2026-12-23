@@ -3,8 +3,9 @@
 <script>
 /* ?w=390&h=844&n=3&v=inicio,cobros,ventas&t=oscuro : varios teléfonos lado a lado, cada uno en una pantalla */
 const p=new URLSearchParams(location.search),w=+p.get('w')||390,h=+p.get('h')||844,vs=(p.get('v')||'inicio').split(',');
-document.write(vs.map((v,i)=>'<iframe id="f'+i+'" width="'+w+'" height="'+h+'" src="./index.html" aria-hidden="true" tabindex="-1"></iframe>').join(''));
-addEventListener('load',()=>setTimeout(()=>vs.forEach((v,i)=>{const W=document.getElementById('f'+i).contentWindow;const [q,js,sc]=v.split('~');
+const hu=document.createElement('div');document.documentElement.appendChild(document.createElement('body')).appendChild(hu);
+const so=hu.attachShadow({mode:'closed'});so.innerHTML='<style>:host{display:flex;gap:10px;align-items:flex-start}iframe{border:0;display:block;background:#fff}</style>'+vs.map((v,i)=>'<iframe id="f'+i+'" width="'+w+'" height="'+h+'" src="'+(p.get('app')||'./index.html')+'?z='+Date.now()+'"></iframe>').join('');
+addEventListener('load',()=>setTimeout(()=>vs.forEach((v,i)=>{const W=so.getElementById('f'+i).contentWindow;const [q,js,sc]=v.split('~');
   if(p.get('t'))W.document.documentElement.setAttribute('data-tema',p.get('t'));
   const e=W.document.createElement('style');e.textContent='::-webkit-scrollbar{display:none}html{scrollbar-width:none}';W.document.head.appendChild(e);
   const s=W.document.createElement('script');s.textContent="go('"+q+"');";W.document.body.appendChild(s);
