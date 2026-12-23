@@ -490,8 +490,8 @@ details[open]>summary::after{transform:rotate(180deg)}
 .tcv .fr1{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .tcv .fr1 .gm{width:32px;height:32px;margin:0;flex:none}
 .tcv .fr2{margin-top:auto}
-.tcv .fr2 span{font-size:13.5px;color:rgba(255,255,255,.84)}
-.tcv .num{display:block;font-size:clamp(32px,10vw,42px);font-weight:560;line-height:1.1;letter-spacing:-.05em}
+.tcv .fr2>span:first-child{font-size:13.5px;color:rgba(255,255,255,.84)}
+.tcv .fr2 .num{display:block;color:#fff;margin-top:1px;font-size:clamp(32px,10vw,42px);font-weight:560;line-height:1.1;letter-spacing:-.05em}
 .tcv .fr3{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px;color:rgba(255,255,255,.88)}
 .tcv .banda{height:34px;margin:0 -20px 12px;background:rgba(5,2,20,.6)}
 .tcv .dt{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;font-size:13px;color:rgba(255,255,255,.76)}
@@ -802,6 +802,8 @@ body:has(#lock:not([hidden])) :is(.top,.sub,#app,.dock){visibility:hidden}
 .seg.mon button{flex:none}
 
 ::selection{background:rgba(110,74,255,.28)}
+
+.gd .spread{align-items:baseline;gap:12px}.gd .spread h3{font-size:17px}.gd .spread .hint{white-space:nowrap;font-size:13px}
 </style>
 </head>
 <body>
