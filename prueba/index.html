@@ -205,7 +205,7 @@ main.entra .hoja>*:nth-child(2){animation-delay:.08s}main.entra .hoja>*:nth-chil
 .btn.alto{min-height:58px;font-size:16.5px}
 /* las dos cosas de todos los días, y el comprobante en medio */
 .acc3{display:grid;grid-template-columns:1fr 56px 1fr;gap:10px;margin-bottom:4px}
-.acc3 .btn{min-height:56px;font-size:16px}
+.acc3 .btn{min-height:56px;font-size:16px;padding:8px 6px;gap:8px;white-space:nowrap;letter-spacing:-.015em}
 .acc3 .btn.r{padding:0;border-radius:50%;width:56px}
 .acc3 .btn.r .ic{width:22px;height:22px}
 
@@ -501,10 +501,10 @@ details[open]>summary::after{transform:rotate(180deg)}
 /* ------- muelle: vidrio con muesca, y la burbuja de anotar en medio ------- */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px calc(12px + var(--safe-b));display:flex;justify-content:center;pointer-events:none;transition:opacity .15s,transform .24s var(--ease)}
 .dock::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(100% + 18px);background:linear-gradient(to top,var(--bg) 26%,transparent);z-index:-1;pointer-events:none}
-.dk{position:relative;pointer-events:auto;flex:1;max-width:460px;min-width:0;height:68px;color:#fff;filter:drop-shadow(0 14px 22px rgba(12,6,40,.34))}
+.dk{position:relative;pointer-events:auto;flex:1;max-width:460px;min-width:0;height:68px;color:#fff}
 .dk-v,.dk-f{position:absolute;inset:0;width:100%;height:100%}
-.dk-v{-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
-.dk-f{overflow:visible;pointer-events:none}
+.dk-v{-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+.dk-f{overflow:visible;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(12,6,40,.30))}
 .dk-t,.dk-acc{position:relative;height:100%;display:grid;grid-template-columns:.88fr 1.12fr 88px 1.12fr .88fr;padding:0 6px}
 .dk-acc{display:none;grid-template-columns:1fr 88px 1fr}
 .dock.acc .dk-t,.dock.acc .dk-luz{display:none}.dock.acc .dk-acc{display:grid}
@@ -819,7 +819,7 @@ body:has(#lock:not([hidden])) :is(.top,.sub,#app,.dock){visibility:hidden}
 <nav class="dock" id="nav" aria-label="Secciones principales">
   <div class="dk" id="dk">
     <div class="dk-v" id="dkV"></div>
-    <svg class="dk-f" aria-hidden="true"><defs><linearGradient id="dkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2160" stop-opacity=".84"/><stop offset="1" stop-color="#120A2C" stop-opacity=".95"/></linearGradient><linearGradient id="dkL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs><path class="f1" fill="url(#dkG)"/><path class="f2" fill="none" stroke="url(#dkL)" stroke-width="1.2"/></svg>
+    <svg class="dk-f" aria-hidden="true"><defs><linearGradient id="dkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2160" stop-opacity=".80"/><stop offset="1" stop-color="#120A2C" stop-opacity=".92"/></linearGradient><linearGradient id="dkL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs><path class="f1" fill="url(#dkG)"/><path class="f2" fill="none" stroke="url(#dkL)" stroke-width="1.2"/></svg>
     <div class="dk-luz" id="dkLuz" aria-hidden="true"></div>
     <div class="dk-t" id="dkT">
       <button class="dk-b" data-e="hoy"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-house"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-house"/></svg></span>Hoy</button>
