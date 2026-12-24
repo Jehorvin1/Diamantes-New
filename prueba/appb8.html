@@ -6399,7 +6399,7 @@ function vTarjeta(){
   if(lim>0){const p=tjUso();h+='<div class="progreso"><div style="width:'+p.toFixed(1)+'%;background:var('+(p>=80?'--c5':p>=50?'--c4':'--c1')+');"></div></div><p class="hint" style="margin:7px 0 0;">Te quedan <b style="color:var(--txt);">'+U(tjDisponible())+'</b> de '+U(lim)+'. Usaste el '+Math.round(p)+'%.</p>';}
   /* el estado de cuenta */
   const meta=ec.aPagar>0.009?ec.aPagar:ec.cicloConsumos,cob=colchonCobrado(ec.corte),pc=meta>0.009?Math.min(100,cob/meta*100):100;
-  h+='<div class="mz '+(ec.aPagar>0.009?'z-tarj':'z-toca')+'" style="margin-top:20px;min-height:0;"><div class="mz-k">'+ic('credit-card')+'<span>'+(ec.aPagar>0.009?(d<0?'Vencida hace '+nDias(-d):d===0?'Se paga hoy':d===1?'Falta 1 día':'Faltan '+d+' días'):'Corte del '+F(ec.corte)+', pagado')+'</span></div>'
+  h+='<div class="mz '+(ec.aPagar>0.009?(d<0?'z-venc':'z-tarj'):'z-toca')+'" style="margin-top:20px;min-height:0;"><div class="mz-k">'+ic('credit-card')+'<span>'+(ec.aPagar>0.009?(d<0?'Vencida hace '+nDias(-d):d===0?'Se paga hoy':d===1?'Falta 1 día':'Faltan '+d+' días'):'Corte del '+F(ec.corte)+', pagado')+'</span></div>'
     +'<div class="mz-q" style="padding-bottom:12px;"><b>'+(ec.aPagar>0.009?'Falta pagar':'No debés nada del corte')+'</b>'+cif(ec.aPagar)+'<em>'+(ec.aPagar>0.009?refC(ec.aPagar)+', hasta el '+Fy(ec.limite):'Lo que gastés ahora se paga hasta el '+F(fechaLimitePago(ec.prox)))+'</em></div>'
     +(ec.aPagar>0.009?'<div class="mz-a"><button class="bt b1" onclick="fPagoTC('+ec.aPagar.toFixed(2)+')">Registrar el pago</button></div>':'')+'</div>';
   h+='<div class="ped" style="margin-top:8px;"><div><span>Saldo al corte del '+F(ec.corte)+'</span><b>'+U(ec.saldoCorte)+'</b></div>'+(ec.pagosDesp>0.009?'<div><span>Pagaste después del corte</span><b class="ok">−'+U(ec.pagosDesp)+'</b></div>':'')+'<div><span>Ciclo nuevo, corta el '+F(ec.prox)+'</span><b>'+U(ec.cicloConsumos)+'</b></div></div>';
@@ -8827,7 +8827,7 @@ function _d3Dibuja(){
 const _PZ='<svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><use href="#piedra"/></svg>';
 /* Cada cliente es una piedra tallada de su color; el puntito dice cómo está su cuenta */
 /* El color de cada quien sale de su nombre, bien repartido entre los ocho */
-function avColor(n){n=sinTilde(n).trim();if(!n||n==='ocasional')return 'g8';let h=7;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;h=Math.imul(h^(h>>>15),0x2c1b3c6d)>>>0;return 'g'+(h>>>21)%8;}
+function avColor(n){n=sinTilde(n).trim();if(!n||n==='ocasional')return 'g8';let h=7;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;h=Math.imul(h^(h>>>15),0x2eb00fcf)>>>0;return 'g'+(h>>>24)%8;}
 function avi(nombre,cls){return '<span class="avi '+avColor(nombre)+(cls?' '+cls:'')+'">'+_PZ+'<b>'+esc(inic(nombre))+'</b></span>';}
 function burHTML(){return '<span class="bur">'+_PZ+ic('plus')+'</span>';}
 
@@ -9158,12 +9158,11 @@ async function listaCanvas(mo){
   _pon(x,'de hoy, '+F(hoy()),P,492,{p:500,s:36,c:'#B5D0D6'});
   const D=_lpDatos().filter(q=>!_lpNo.has(q.k)),n=D.reduce((a,q)=>a+q.ps.length,0),y0=575,y1=H-196;
   /* si no caben, los renglones se juntan; y si son demasiados, se dice cuántos faltan */
-  let fil=92,tit=92;const alto=()=>D.length*tit+n*fil+(D.length-1)*26;let L=[];
-  if(alto()>y1-y0){const k=Math.max(.56,(y1-y0)/alto());fil*=k;tit*=k;}
+  const sep=(D.length-1)*26,k=Math.max(.5,Math.min(1,(y1-y0-sep)/(D.length*92+n*92))),fil=92*k,tit=92*k;
   let y=y0,faltan=0;const s=Math.min(40,fil*.44);
-  D.forEach((q,i)=>{if(y+tit+fil>y1){faltan+=q.ps.length;return;}
+  D.forEach((q,i)=>{if(y+tit+fil>y1+2){faltan+=q.ps.length;return;}
     _gemaPlana(x,P+20,y+tit*.5-2,Math.min(23,tit*.27),colorJuego(q.n,1));_pon(x,q.n,P+58,y+tit*.5+s*.36,{p:700,s:s*1.04,c:'#F2FBFD',w:W-P*2-60});y+=tit;
-    q.ps.forEach(p=>{if(y+fil>y1){faltan++;return;}x.fillStyle='rgba(207,243,250,.15)';x.fillRect(P,y,W-P*2,2);
+    q.ps.forEach(p=>{if(y+fil>y1+2){faltan++;return;}x.fillStyle='rgba(207,243,250,.15)';x.fillRect(P,y,W-P*2,2);
       _pon(x,p.nombre||'Recarga de $'+fmtD(p.dolares),P,y+fil*.5+s*.36,{p:500,s,c:'#D5E8EC',w:W-P*2-330});_pon(x,enMon(p.cobro,mo),W-P,y+fil*.5+s*.4,{p:650,s:s*1.14,c:'#FFFFFF',a:'r',w:320});y+=fil;});y+=26;});
   if(faltan)_pon(x,'Y '+pl(faltan,'recarga')+' más. Preguntame.',P,Math.min(y+40,y1+30),{p:600,s:32,c:'#CFF3FA'});
   x.fillStyle='rgba(207,243,250,.13)';_rr(x,P,H-150,W-P*2,92,28);x.fill();_pon(x,'Respondeme este estado y te recargo',W/2,H-91,{p:650,s:37,c:'#CFF3FA',a:'c',w:W-P*2-40});
