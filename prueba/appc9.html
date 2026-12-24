@@ -110,7 +110,7 @@ b{font-weight:700}
 .num i{font-style:normal;opacity:.55}
 
 /* ------- cabecera: es del mismo petróleo, y se vuelve maciza al bajar ------- */
-#marco{position:relative;min-height:100dvh;background:radial-gradient(130% 92% at 96% -6%,var(--pe0) 0%,var(--pe1) 46%,transparent 78%) 0 0/100% 640px no-repeat,linear-gradient(var(--pe1),var(--pe2) 520px,var(--pe2)) 0 0/100% 100%}
+#marco{position:relative;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(130% 92% at 96% -6%,var(--pe0) 0%,var(--pe1) 46%,transparent 78%) 0 0/100% 640px no-repeat,linear-gradient(var(--pe1),var(--pe2) 520px,var(--pe2)) 0 0/100% 100%}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;max-width:640px;margin:0 auto;padding:calc(8px + var(--safe-t)) 10px 6px 20px;min-height:calc(62px + var(--safe-t))}
 .top::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:0;background:var(--pe1);box-shadow:0 1px 0 rgba(207,243,250,.12);transition:opacity .2s}
 .top.baja::before{opacity:1}
@@ -144,7 +144,8 @@ b{font-weight:700}
 .dk-sub button i{font-style:normal;width:7px;height:7px;border-radius:50%;background:#FF8079}
 
 /* ------- cada pantalla: arriba el petróleo con la cifra, y encima una hoja con el detalle ------- */
-main{min-height:70vh;outline:none}
+main{flex:1 0 auto;display:flex;flex-direction:column;min-width:0;outline:none}
+main>*{flex:none;min-width:0}main>.hoja{flex:1 0 auto}
 .hero{position:relative}
 .hero-in{position:relative;max-width:640px;margin:0 auto;padding:8px 20px 26px}
 .hero.vacia .hero-in{padding:0;height:10px}
@@ -395,7 +396,7 @@ details.ed .edad-l{padding-bottom:16px}.ed .hint{margin:0 0 14px!important}
 
 /* ------- HOY: el diamante, grande y de verdad, alumbrado por tu mes ------- */
 .joya{position:relative;display:block;width:100%;text-align:left;padding:136px 0 0;color:var(--txt)}
-.jy-d{position:absolute;right:-98px;top:-27px;width:min(110%,415px);aspect-ratio:1/.68;touch-action:pan-y;-webkit-mask:linear-gradient(100deg,transparent 2%,#000 40%);mask:linear-gradient(100deg,transparent 2%,#000 40%)}
+.jy-d{position:absolute;right:-98px;top:-27px;width:min(110%,415px);aspect-ratio:1/.68;touch-action:pan-y;-webkit-mask:linear-gradient(98deg,transparent 9%,rgba(0,0,0,.5) 33%,#000 52%);mask:linear-gradient(98deg,transparent 9%,rgba(0,0,0,.5) 33%,#000 52%)}
 .jy-d svg,.jy-d .d3{position:absolute;inset:0;width:100%;height:100%;display:block}
 .jy-d.viva svg{visibility:hidden}
 .jy-t,.joya .num,.jy-s{position:relative;pointer-events:none}
@@ -752,7 +753,7 @@ input.tec-on{border-color:var(--marca)}
 .gran>span{display:block;font-size:14px;color:var(--txt2);font-weight:600}
 .gran>div{display:flex;align-items:baseline;gap:4px}
 .gran>div>i{font-style:normal;font-size:20px;font-weight:600;color:var(--txt2)}
-.gran input{border:0!important;background:none!important;padding:0;min-height:46px;font-family:var(--display);font-size:34px;font-weight:450;letter-spacing:-.05em;border-radius:0}
+.gran input{color:var(--txt);border:0!important;background:none!important;padding:0;min-height:46px;font-family:var(--display);font-size:34px;font-weight:450;letter-spacing:-.05em;border-radius:0}
 .cgr{display:flex;flex-wrap:wrap;margin:10px 0 0}
 .cli-sel{display:flex;align-items:center;gap:12px;background:var(--s2);border-radius:18px;padding:12px 14px}
 .cli-sel .btn.g{background:var(--hoja)}
@@ -7453,11 +7454,11 @@ function _pon(x,t,X,Y,o){o=o||{};_letra(x,o.p||500,o.s||15,o.an);t=String(t==nul
 /* El monto grande: la moneda y los centavos van más chicos, igual que en la app */
 function _ponCifra(x,t,X,Y,tam,col,max){
   const m=String(t).match(/^(\D*?)\s*(-?[\d,]+)(\.\d+)?$/);if(!m){_cabe(x,String(t),max||600,700,tam,1);x.fillStyle=col;x.fillText(String(t),X,Y);return;}
-  let s=tam;const ancho=q=>{let w=0;_letra(x,620,q*.46,0);w+=m[1]?x.measureText(m[1]).width+q*.13:0;_letra(x,650,q,1);w+=x.measureText(m[2]).width;_letra(x,620,q*.5,0);w+=x.measureText(m[3]||'').width-q*.01;return w;};
+  let s=tam;const ancho=q=>{let w=0;_letra(x,620,q*.46,0);w+=m[1]?x.measureText(m[1]).width+q*.13:0;_letra(x,400,q,1);w+=x.measureText(m[2]).width;_letra(x,620,q*.5,0);w+=x.measureText(m[3]||'').width-q*.01;return w;};
   while(max&&ancho(s)>max&&s>24)s-=3;
   let p=X;x.fillStyle=col;x.textAlign='left';
   if(m[1]){x.globalAlpha=.66;_letra(x,620,s*.46,0);x.fillText(m[1],p,Y);p+=x.measureText(m[1]).width+s*.13;x.globalAlpha=1;}
-  _letra(x,650,s,1);x.fillText(m[2],p,Y);p+=x.measureText(m[2]).width-s*.01;
+  _letra(x,400,s,1);x.fillText(m[2],p,Y);p+=x.measureText(m[2]).width-s*.01;
   if(m[3]){x.globalAlpha=.66;_letra(x,620,s*.5,0);x.fillText(m[3],p,Y);x.globalAlpha=1;}
 }
 /* La talla de la gema, en línea fina */
