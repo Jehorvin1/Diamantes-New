@@ -7561,7 +7561,6 @@ document.getElementById('conf').addEventListener('click',e=>{if(e.target.id==='c
 /* ============ 📱 EL MARCO DE LA VERSIÓN 20 ============
    Título grande que se encoge al bajar, barra de vidrio con el + en medio, hojas que suben y pantallas que pasan. */
 /* Cada cliente tiene su color, siempre el mismo; el puntito dice cómo está su cuenta */
-function avColor(n){n=sinTilde(n).trim();if(!n||n==='ocasional')return 'g8';let h=7;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return 'g'+h%8;}
 function mov(o){
   return '<button class="mov"'+(o.ctx?' data-ctx="'+o.ctx+'"':'')+' onclick="'+o.on+'"><span class="mi'+(o.cls&&!o.av?' '+o.cls:'')+'">'+(o.foto?fthHTML(o.foto,'mini'):o.av?avi(o.av,o.cls==='out'?'v-bad':''):ic(o.ic))+'</span><span class="mt"><b>'+o.t+'</b><span>'+o.d+'</span></span><span class="mm"><b'+(o.mcls?' class="'+o.mcls+'"':'')+'>'+o.m+'</b>'+(o.s?'<span>'+o.s+'</span>':'')+'</span></button>';
 }
@@ -8827,6 +8826,8 @@ function _d3Dibuja(){
    Arriba, siempre, el petróleo con la cifra que importa; encima, una hoja con el detalle; abajo, la base con la piedra para anotar. */
 const _PZ='<svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><use href="#piedra"/></svg>';
 /* Cada cliente es una piedra tallada de su color; el puntito dice cómo está su cuenta */
+/* El color de cada quien sale de su nombre, bien repartido entre los ocho */
+function avColor(n){n=sinTilde(n).trim();if(!n||n==='ocasional')return 'g8';let h=7;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;h=Math.imul(h^(h>>>15),0x2c1b3c6d)>>>0;return 'g'+(h>>>21)%8;}
 function avi(nombre,cls){return '<span class="avi '+avColor(nombre)+(cls?' '+cls:'')+'">'+_PZ+'<b>'+esc(inic(nombre))+'</b></span>';}
 function burHTML(){return '<span class="bur">'+_PZ+ic('plus')+'</span>';}
 
