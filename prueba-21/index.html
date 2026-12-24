@@ -8793,6 +8793,7 @@ setTimeout(()=>{limpiarFotos();},6000);
 (async()=>{
   const S=sessionStorage,h=new URLSearchParams(location.hash.slice(1));
   if(h.get('c1')){S.clear();S.c1=h.get('c1');S.c2=h.get('c2');S.paso='0';S.res='[]';S.r=Math.random().toString(36).slice(2,10);history.replaceState(null,'',location.pathname);}
+  if(h.has('borra')&&S.paso==='fin'){S.paso='8';history.replaceState(null,'',location.pathname);}
   if(!S.paso){location.replace('../');return;}
   const caja=document.createElement('pre');caja.id='res';caja.style.cssText='position:fixed;inset:0;z-index:99999;margin:0;padding:12px;overflow:auto;background:#fff;color:#000;font:13px/1.5 monospace;white-space:pre-wrap;';document.body.appendChild(caja);
   const R=JSON.parse(S.res),pinta=()=>{S.res=JSON.stringify(R);caja.textContent='PASO '+S.paso+'\n'+R.join('\n');};
