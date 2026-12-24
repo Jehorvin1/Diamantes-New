@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Prueba</title>
-<style>body{margin:0;background:#8a8f92;font:14px system-ui}#m{display:flex;gap:10px;padding:6px;align-items:flex-start}iframe{border:0;width:390px;height:844px;background:#fff;flex:none}</style><div id="m"></div>
+<style>body{margin:0;background:#8a8f92;font:14px system-ui}#m{display:flex;gap:10px;padding:6px;align-items:flex-start}iframe{border:0;width:390px;height:844px;background:#fff;flex:none}</style><div id="m" aria-hidden="true"></div>
 <script>
 /* Vista de prueba con datos inventados. No usa ni toca lo guardado en el teléfono: todo queda en la memoria de esta pestaña. */
 const P=new URLSearchParams(location.search),T=P.get('t')||'claro',An=+P.get('an')||390,Al=+P.get('al')||844;
@@ -18,7 +18,7 @@ const E={
  venta3:w=>{E.venta2(w);setTimeout(()=>{const m=w.document.getElementById('modal');m.scrollTop=9999;w.eval("(()=>{const e=$('f_cobro');e&&e.focus()})()");},1100);},
  pago:w=>w.eval("fMePagaron()"),pago2:w=>w.eval("(()=>{const x=cartera().sort((a,b)=>b.tot-a.tot)[0];abonarA(x.cid||null,x.cid?null:x.nombre)})()"),
  lista:w=>w.eval("fLista('C$')"),novedades:w=>w.eval("fNovedades()"),anillos:w=>w.eval("fAnillos()"),viene:w=>w.eval("fViene()"),busca:w=>w.eval("fBuscar();pregPon('¿Quién me debe más?')"),nube:w=>w.eval("fNube('crear')"),
- recibo:w=>w.eval("dVenta(ventasPend()[0].id)"),ticket:w=>w.eval("(()=>{const v=ventasPend()[0];reciboIMG(v.id)})()"),
+ recibo:w=>w.eval("dVenta(ventasPend()[0].id)"),ticket:w=>w.eval("(()=>{const v=ventasPend()[0];reciboVentaIMG(v.id)})()"),
  menu:w=>{w.eval("go('cobros')");setTimeout(()=>{const e=w.document.querySelector('.cta[data-ctx]');e&&e.dispatchEvent(new w.MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:120,clientY:420}));},400);},
  enlaces:w=>w.eval("localStorage.setItem('diamEnlSi','1');go('cobros')"),enlace:w=>w.eval("localStorage.setItem('diamEnlSi','1');localStorage.setItem('diamNube','{\"u\":\"x\"}');DB.clientes[0].enl='EJEMPLO';fEnlace(DB.clientes[0].id)"),
  avisos:w=>w.eval("ENL.av=[{id:1,cliente:String(DB.clientes[0].id),monto:250,moneda:'C$',metodo:'LAFISE',ref:'558120',nota:'Lo del Free Fire',creado:new Date().toISOString()}];go('inicio')"),

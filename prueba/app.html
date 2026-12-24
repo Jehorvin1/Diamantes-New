@@ -385,8 +385,8 @@ details.ed .edad-l{padding-bottom:16px}.ed .hint{margin:0 0 14px!important}
 .meta-l p b{color:var(--txt)}
 
 /* ------- HOY: el diamante, grande y de verdad, alumbrado por tu mes ------- */
-.joya{position:relative;display:block;width:100%;text-align:left;padding:112px 0 0;color:var(--txt)}
-.jy-d{position:absolute;right:-92px;top:-62px;width:min(112%,430px);aspect-ratio:1/.68;touch-action:pan-y;-webkit-mask:linear-gradient(100deg,transparent 2%,#000 40%);mask:linear-gradient(100deg,transparent 2%,#000 40%)}
+.joya{position:relative;display:block;width:100%;text-align:left;padding:136px 0 0;color:var(--txt)}
+.jy-d{position:absolute;right:-98px;top:-27px;width:min(110%,415px);aspect-ratio:1/.68;touch-action:pan-y;-webkit-mask:linear-gradient(100deg,transparent 2%,#000 40%);mask:linear-gradient(100deg,transparent 2%,#000 40%)}
 .jy-d svg,.jy-d .d3{position:absolute;inset:0;width:100%;height:100%;display:block}
 .jy-d.viva svg{visibility:hidden}
 .jy-t,.joya .num,.jy-s{position:relative;pointer-events:none}
@@ -658,7 +658,8 @@ details.ed .edad-l{padding-bottom:16px}.ed .hint{margin:0 0 14px!important}
 .dk-mas:focus-visible{outline:none}.dk-mas:focus-visible .bur{outline:2.5px solid var(--hielo);outline-offset:2px;border-radius:22px}
 /* al bajar por una lista se achica para dejar ver más */
 .dock.mini .dk-t{height:50px}
-.dock.mini .dk-t .dk-b{font-size:0;gap:0}
+.dock.mini .dk-t .dk-b{gap:0}
+.dock.mini .dk-t .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .dock.mini .dk-mas .bur{transform:scale(.8);bottom:-2px}
 body.tecla .dock{opacity:0;pointer-events:none;transform:translateY(20px)}
 
@@ -1103,11 +1104,11 @@ html:active-view-transition-type(izq)::view-transition-new(root){animation:vtIzq
   <div class="dk" id="dk">
     <div class="dk-luz" id="dkLuz" aria-hidden="true"></div>
     <div class="dk-t" id="dkT">
-      <button class="dk-b" data-e="hoy"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-house"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-house"/></svg></span>Hoy</button>
-      <button class="dk-b" data-e="cuentas"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-users"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-users"/></svg><span class="navb" id="bC" hidden></span></span>Cuentas</button>
+      <button class="dk-b" data-e="hoy"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-house"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-house"/></svg></span><span class="lb">Hoy</span></button>
+      <button class="dk-b" data-e="cuentas"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-users"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-users"/></svg><span class="navb" id="bC" hidden></span></span><span class="lb">Cuentas</span></button>
       <button class="dk-mas" id="dkMas" aria-label="Anotar una venta o un pago"><span class="bur"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><use href="#piedra"/></svg><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
-      <button class="dk-b" data-e="movs" aria-label="Movimientos"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-movs2"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-movs"/></svg></span>Movimientos</button>
-      <button class="dk-b" data-e="numeros"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-numeros2"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-numeros"/></svg></span>Números</button>
+      <button class="dk-b" data-e="movs" aria-label="Movimientos"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-movs2"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-movs"/></svg></span><span class="lb">Movimientos</span></button>
+      <button class="dk-b" data-e="numeros"><span class="ni"><svg class="ic linea" aria-hidden="true"><use href="#i-numeros2"/></svg><svg class="ic lleno" aria-hidden="true"><use href="#f-numeros"/></svg></span><span class="lb">Números</span></button>
     </div>
     <div class="dk-acc" id="dkAcc"></div>
   </div>
