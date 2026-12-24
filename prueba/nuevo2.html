@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0A3640">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <title>Mis Diamantes PRO</title>
 <link rel="icon" type="image/png" href="icono-192.png">
 <meta name="app-id" content="mis-diamantes-pro">
-<meta name="app-sello" content="20261224-v22b">
+<meta name="app-sello" content="20261224-v22d">
 <meta name="description" content="Ventas de recargas, cobros y clientes. Los datos viven en tu teléfono y, si querés, también en línea con tu clave.">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
@@ -110,7 +110,7 @@ b{font-weight:700}
 .num i{font-style:normal;opacity:.55}
 
 /* ------- cabecera: es del mismo petróleo, y se vuelve maciza al bajar ------- */
-#marco{position:relative;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(130% 92% at 96% -6%,var(--pe0) 0%,var(--pe1) 46%,transparent 78%) 0 0/100% 640px no-repeat,linear-gradient(var(--pe1),var(--pe2) 520px,var(--pe2)) 0 0/100% 100%}
+#marco{position:relative;overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(130% 92% at 96% -6%,var(--pe0) 0%,var(--pe1) 46%,transparent 78%) 0 0/100% 640px no-repeat,linear-gradient(var(--pe1),var(--pe2) 520px,var(--pe2)) 0 0/100% 100%}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;max-width:640px;margin:0 auto;padding:calc(8px + var(--safe-t)) 10px 6px 20px;min-height:calc(62px + var(--safe-t))}
 .top::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:-1;pointer-events:none;opacity:0;background:var(--pe1);box-shadow:0 1px 0 rgba(207,243,250,.12);transition:opacity .2s}
 .top.baja::before{opacity:1}
@@ -243,6 +243,8 @@ main{flex:1 0 auto;display:flex;flex-direction:column;min-width:0;outline:none}
 .fchip.on,.clichip.on,.card .clichip.on{background:var(--sel);color:var(--sel-t)}
 .fchip span{color:var(--txt2);font-variant-numeric:tabular-nums}
 .fchip.on span,.clichip.on span{color:inherit!important;opacity:.76}
+/* un texto largo baja de renglón; nunca se sale por la derecha */
+.clichip,.vchip{max-width:calc(100% - 7px);white-space:normal;text-align:left}
 .vchip{min-height:36px;font-size:13px;margin:0 6px 6px 0;padding:4px 12px}
 .vchip span{color:var(--txt2);font-weight:450;font-size:12px}
 .carril{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px;scroll-snap-type:x proximity;scroll-padding:0 18px}
@@ -373,6 +375,7 @@ details[open]>summary::after{transform:rotate(90deg)}
 details.ed>summary{padding:6px 0 20px;gap:12px}
 details.ed .edad-l{padding-bottom:16px}.ed .hint{margin:0 0 14px!important}
 .mesnav{display:inline-flex;align-items:center;gap:0}
+.spread:has(>.mesnav){flex-wrap:wrap;row-gap:4px}
 .mesnav button{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;color:var(--marca-t);background:var(--lente)}
 .card .mesnav button{background:var(--bg)}
 .mesnav button:active{opacity:.45}
@@ -396,7 +399,10 @@ details.ed .edad-l{padding-bottom:16px}.ed .hint{margin:0 0 14px!important}
 
 /* ------- HOY: el diamante, grande y de verdad, alumbrado por tu mes ------- */
 .joya{position:relative;display:block;width:100%;text-align:left;padding:136px 0 0;color:var(--txt)}
-.jy-d{position:absolute;right:-98px;top:-27px;width:min(110%,415px);aspect-ratio:1/.68;touch-action:pan-y;-webkit-mask:linear-gradient(98deg,transparent 9%,rgba(0,0,0,.5) 33%,#000 52%);mask:linear-gradient(98deg,transparent 9%,rgba(0,0,0,.5) 33%,#000 52%)}
+/* el diamante se asoma por la orilla, pero .jy-v lo corta justo donde termina la pantalla: si se pasa, el teléfono achica toda la app para que quepa */
+.joya{--br:min(98px,max(20px,calc(50vw - 300px)))}
+.jy-v{position:absolute;left:0;right:calc(-1*var(--br));top:-27px;height:290px;overflow:hidden}
+.jy-d{position:absolute;right:calc(var(--br) - 98px);top:0;width:min(calc(110% - 1.1*var(--br)),415px);aspect-ratio:1/.68;touch-action:pan-y;-webkit-mask:linear-gradient(98deg,transparent 9%,rgba(0,0,0,.5) 33%,#000 52%);mask:linear-gradient(98deg,transparent 9%,rgba(0,0,0,.5) 33%,#000 52%)}
 .jy-d svg,.jy-d .d3{position:absolute;inset:0;width:100%;height:100%;display:block}
 .jy-d.viva svg{visibility:hidden}
 .jy-t,.joya .num,.jy-s{position:relative;pointer-events:none}
@@ -419,7 +425,7 @@ details.ed .edad-l{padding-bottom:16px}.ed .hint{margin:0 0 14px!important}
 .juego-b{display:flex;gap:3px;height:6px;margin-top:18px}
 .juego-b i{display:block;min-width:5px;border-radius:2px}
 
-@media (max-height:760px){.joya{padding-top:112px}.jy-d{top:-40px;width:min(100%,372px)}}
+@media (max-height:760px){.joya{padding-top:112px}.jy-v{top:-40px}.jy-d{width:min(calc(100% - var(--br)),372px)}}
 .phoy-t{display:flex;align-items:center;justify-content:space-between;margin:32px 0 12px;min-height:32px}
 .phoy-t h3{font-size:22px;font-weight:700;letter-spacing:-.03em}
 .mazo{position:relative;padding-top:18px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -926,7 +932,7 @@ input.tec-on{border-color:var(--marca)}
 .lpv{width:100%;max-width:280px;display:block;margin:4px auto 14px;border-radius:16px;box-shadow:0 0 0 1px var(--linea)}
 
 /* ------- historia del año ------- */
-#anio{position:fixed;inset:0;z-index:80;background:#101315;color:#fff;display:flex;flex-direction:column;padding:calc(10px + var(--safe-t)) 0 calc(18px + var(--safe-b));touch-action:manipulation;user-select:none;-webkit-user-select:none;background-image:radial-gradient(110% 60% at 0% 0%,rgba(255,255,255,.30),transparent 62%),radial-gradient(120% 70% at 100% 100%,rgba(0,0,0,.5),transparent 70%)!important}
+#anio{position:fixed;inset:0;z-index:80;overflow:hidden;background:#101315;color:#fff;display:flex;flex-direction:column;padding:calc(10px + var(--safe-t)) 0 calc(18px + var(--safe-b));touch-action:manipulation;user-select:none;-webkit-user-select:none;background-image:radial-gradient(110% 60% at 0% 0%,rgba(255,255,255,.30),transparent 62%),radial-gradient(120% 70% at 100% 100%,rgba(0,0,0,.5),transparent 70%)!important}
 #anio .an-p{display:flex;gap:4px;padding:0 14px}
 #anio .an-p i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
 #anio .an-p i::after{content:"";display:block;height:100%;background:#fff;width:0}
@@ -1069,6 +1075,7 @@ html:active-view-transition-type(izq)::view-transition-new(root){animation:vtIzq
 .hoja>.card:nth-of-type(n+4){content-visibility:auto;contain-intrinsic-size:auto 320px}
 
 @media (max-width:374px){
+  .joya{--br:16px}
   .hero-in{padding-left:16px;padding-right:16px}.hoja{padding-left:16px;padding-right:16px}.fchips,.carril,.ctab{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.cta-r{margin:0 -16px}.cta{padding-left:16px;padding-right:16px}
   .acc3 .btn{font-size:15px;gap:5px}.mon3 b{font-size:14.5px}.dk-sub{gap:17px;padding-left:16px}.dk-sub button{font-size:16px}
   .grid3 .kpi .n{font-size:14.5px!important}.grid4.kp .kpi .n{font-size:20px!important}.tres b{font-size:16.5px}.wid b{font-size:22px}
@@ -7909,7 +7916,7 @@ function abreCtx(el){
   z.innerHTML='<div class="cx-c" aria-hidden="true" inert></div><div class="cx-m" role="menu" aria-label="Acciones">'+M.map(m=>m?'<button role="menuitem"'+(m[3]?' class="'+m[3]+'"':'')+' data-on="'+esc(m[2])+'">'+ic(m[0])+'<span class="ell">'+esc(m[1])+'</span></button>':'<hr>').join('')+'</div>';
   const c=z.firstChild,m=z.lastChild;c.appendChild(copia);_ctxAb=true;_ctxT0=Date.now();_ctxFoco=document.activeElement;z.hidden=false;
   const h=m.offsetHeight,sep=10,alto=Math.min(r.height,A*.4);let y=Math.max(12,Math.min(r.top,A-alto-sep-h-16));if(y<12)y=12;
-  const cx=Math.max(10,Math.min(r.left,W-r.width-10));c.style.cssText='left:'+cx+'px;top:'+y+'px;width:'+r.width+'px;height:'+alto+'px;';
+  const an=Math.min(r.width,W-20),cx=Math.max(10,Math.min(r.left,W-an-10));c.style.cssText='left:'+cx+'px;top:'+y+'px;width:'+an+'px;height:'+alto+'px;';
   const izq=r.left+r.width/2<W*.62;m.style.cssText=(izq?'left:'+Math.max(16,Math.min(W-280,r.left))+'px':'right:'+Math.max(16,W-r.right)+'px')+';top:'+(y+alto+sep)+'px;max-height:'+(A-y-alto-sep-12)+'px;transform-origin:'+(izq?'30px':'calc(100% - 30px)')+' 0;';
   try{navigator.vibrate&&navigator.vibrate(14);}catch(e){}
   try{m.querySelector('button').focus({preventScroll:true});}catch(e){}
@@ -8917,7 +8924,7 @@ function joyaHTML(mk,rM,dif,mAnt,mo,ref){
   const luz=ref>0?Math.min(1,rM.vend/ref):rM.vend>0?.6:.25,co=L.slice(0,4).map(([j,v])=>colorJuego(j,1)+':'+(v/tot).toFixed(2)).join(',');
   const cmp=dif===null||Math.abs(dif)>=1000||!dif?'':'<span class="jy-c'+(dif>0?'':' no')+'">'+ic(dif>0?'trend-up':'trend-down')+Math.abs(dif)+'% '+(dif>0?'más':'menos')+' que en '+MESES[mAnt-1]+'</span>';
   const nu=enMon(rM.vend,mo);
-  let h='<button class="joya" onclick="go(\'dinero\')"><span class="jy-d" data-gema data-luz="'+luz.toFixed(3)+'" data-co="'+co+'" aria-hidden="true">'+GEMA_SVG+'</span>'
+  let h='<button class="joya" onclick="go(\'dinero\')"><span class="jy-v" aria-hidden="true"><span class="jy-d" data-gema data-luz="'+luz.toFixed(3)+'" data-co="'+co+'">'+GEMA_SVG+'</span></span>'
     +'<span class="jy-t">Vendido en '+MESES_L[m-1]+'</span>'+cifT(nu).replace('class="num"','class="num'+(nu.length>11?' larga':'')+'"')
     +'<span class="jy-s">'+pl(rM.n,'venta')+(rM.n?', '+(rM.neta<-0.009?'vas perdiendo ':'ganaste ')+'<b>'+verU(Math.abs(rM.neta))+'</b>':'')+(cmp?'<br>'+cmp:'')+'</span></button>';
   if(L.length>1){const t=L.slice(0,4),ot=L.slice(4).reduce((a,x)=>a+x[1],0);if(ot>0)t.push(['Otros',ot,1]);const c=x=>x[2]?'var(--c2)':colorJuego(x[0]);
