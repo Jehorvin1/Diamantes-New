@@ -1,7 +1,7 @@
 /* MIS DIAMANTES PRO: hace que la app abra sin internet, avisa cuando subís una versión nueva
    y recibe los comprobantes que le compartís desde WhatsApp.
    Tus ventas, clientes y fotos NO pasan por aquí ni van a GitHub. */
-const SELLO = '20261224-v22';
+const SELLO = '20261224-v22b';
 const APP = 'diamantes-app', BUZON = 'diamantes-buzon';
 const RAIZ = new URL('./', self.location).href;
 const EXTRAS = ['manifest.json', 'icono-192.png', 'icono-512.png', 'icono-borde-512.png'];
