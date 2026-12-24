@@ -24,7 +24,7 @@ const E={
  avisos:w=>w.eval("ENL.av=[{id:1,cliente:String(DB.clientes[0].id),monto:250,moneda:'C$',metodo:'LAFISE',ref:'558120',nota:'Lo del Free Fire',creado:new Date().toISOString()}];go('inicio')"),
  pin:w=>w.eval("fPin('nuevo')"),toast:w=>w.eval("toast('Venta guardada')")};
 function baja(w,y){setTimeout(()=>{(w.document.scrollingElement||w.document.documentElement).scrollTo(0,y);const m=w.document.getElementById('marco');if(m)m.scrollTop=y;},350);}
-const antes=t=>`<script>(function(){
+const antes=t=>`<script>document.documentElement.setAttribute('aria-hidden','true');(function(){
  function M(){const m=new Map();return{getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v));},removeItem:k=>{m.delete(String(k));},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size;}};}
  const L=M(),S=M();Object.defineProperty(window,'localStorage',{value:L,configurable:true});Object.defineProperty(window,'sessionStorage',{value:S,configurable:true});
  const o=indexedDB.open.bind(indexedDB);IDBFactory.prototype.open=function(n,v){return o('prueba_'+n+'_'+Math.random(),v);};
