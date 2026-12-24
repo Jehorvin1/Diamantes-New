@@ -1,0 +1,104 @@
+{
+ "name": "Mis Diamantes PRO",
+ "short_name": "Diamantes",
+ "description": "Ventas de recargas, cobros y el historial de cada cliente.",
+ "lang": "es",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#000000",
+ "theme_color": "#000000",
+ "categories": [
+  "business",
+  "finance"
+ ],
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-borde-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Nueva venta",
+   "short_name": "Venta",
+   "url": "./?a=venta",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Cobros",
+   "short_name": "Cobros",
+   "url": "./?a=cobros",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Buscar",
+   "short_name": "Buscar",
+   "url": "./?a=buscar",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tarjeta",
+   "short_name": "Tarjeta",
+   "url": "./?a=tarjeta",
+   "icons": [
+    {
+     "src": "icono-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "recibir",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "files": [
+    {
+     "name": "archivos",
+     "accept": [
+      "image/*",
+      "application/json",
+      ".json"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -11,8 +11,8 @@
 <title>Mis Diamantes PRO</title>
 <link rel="icon" type="image/png" href="icono-192.png">
 <meta name="app-id" content="mis-diamantes-pro">
-<meta name="app-sello" content="20261223-v20">
-<meta name="description" content="Ventas de recargas, cobros y clientes. Los datos viven solo en tu teléfono.">
+<meta name="app-sello" content="20261224-v21">
+<meta name="description" content="Ventas de recargas, cobros y clientes. Los datos viven en tu teléfono y, si querés, también en línea con tu clave.">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icono-apple.png">
@@ -21,7 +21,7 @@
 (function(){var o=true;try{var p=localStorage.getItem('diamTema');o=p==='oscuro'||(p!=='claro'&&!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));}catch(e){}document.documentElement.setAttribute('data-tema',o?'oscuro':'claro');if(o)document.querySelector('meta[name="theme-color"]').content='#000000';})();
 </script>
 <!--
-  Mis Diamantes PRO · versión 20
+  Mis Diamantes PRO · versión 21
   Tipografía: Inter, de Rasmus Andersson (SIL Open Font License 1.1). Íconos: Solar, de 480 Design (CC BY 4.0), y el logo de WhatsApp de Phosphor Icons (MIT).
   Lector de comprobantes: Tesseract.js / Tesseract OCR (Apache 2.0).
 -->
@@ -1140,7 +1140,7 @@ function normalizar(){
 }
 function fotoIdOk(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(id);}
 normalizar();
-function save(){_rvS++;_tjCache=null;_monCache=null;try{bitRegistrar();}catch(e){}guardarDatos(JSON.stringify(DB));}
+function save(){const x=_bitCtx;_rvS++;_tjCache=null;_monCache=null;try{bitRegistrar();}catch(e){}try{nubeMarca(x);}catch(e){}guardarDatos(JSON.stringify(DB));}
 
 /* ============ UTILIDADES ============ */
 const $=id=>document.getElementById(id);
@@ -1335,7 +1335,7 @@ function copiarTxt(t){
 /* ============ 🎨 INTERFAZ (íconos, tema, gema) ============
    Solo cambia cómo se ve la app. Los datos se guardan igual que antes (misma llave «diamDB»,
    mismas fotos, mismo PIN), así que los respaldos de versiones anteriores siguen sirviendo. */
-const APP_VER='20';
+const APP_VER='21';
 function ic(n,c){return '<svg class="ic'+(c?' '+c:'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
 /* La gema de la marca: 8 facetas (se usa en el encabezado, el candado y los recibos en imagen) */
 const GEMA=[[3,12,9,5,12,12,'#8FD3FF'],[9,5,16,5,12,12,'#5BB8FF'],[16,5,20,12,12,12,'#C9EAFF'],[16,5,23,5,20,12,'#4AA8F5'],[23,5,29,12,20,12,'#2F86E0'],[3,12,12,12,16,28,'#2B7FDB'],[12,12,20,12,16,28,'#58B1FA'],[20,12,29,12,16,28,'#1B5FBA']];
@@ -1821,6 +1821,7 @@ function bienvenidaHTML(){
     +'<h3>Empecemos</h3>'
     +'<p>Si ya usabas la app, en la vieja tocá Ajustes y Compartir, y aquí importá ese archivo. Vuelve todo: ventas, clientes, pagos, tarjeta y fotos.</p></div><!--hoja--><div class="bienv-b">'
     +'<button class="btn p full" onclick="$(\'impInicio\').click()">'+ic('upload-simple')+'Importar mi respaldo</button>'
+    +(nbCfg()?'':'<button class="btn g full" onclick="fNube(\'entrar\')">'+ic('cloud-check')+'Traer mis datos de internet</button>')
     +'<button class="btn g full" onclick="fVenta()">'+ic('plus')+'Registrar mi primera venta</button>'
     +'<button class="btn g full" onclick="demo()">'+ic('flask')+'Verla con datos de ejemplo</button></div>';
 }
@@ -4380,7 +4381,7 @@ function csvTarjeta(){
 }
 function borrarTodo(){if(!confirm('⚠️ Esto borra TODO. ¿Seguro?'))return;if(!confirm('Última confirmación: ¿borrar todo?'))return;snap('borrar todo');DB=JSON.parse(JSON.stringify(DB_DEF));normalizar();_bitCtx='borrar';save();go('inicio');toast('🧹 Todo borrado',true);}
 function demo(){
-  if(DB.ventas.length&&!confirm('Esto agrega datos de ejemplo encima de los tuyos. ¿Continuar?'))return;
+  if(DB.ventas.length&&!confirm('Esto agrega datos de ejemplo encima de los tuyos'+(nbCfg()?', aquí y en línea':'')+'. ¿Continuar?'))return;
   snap('cargar los datos de ejemplo');
   const H=hoy();
   const cs=[{nombre:'María López',tel:'8811 2233',nota:'Paga puntual'},{nombre:'Carlos Ruiz',tel:'8899 4455',nota:''},{nombre:'Josué Martínez',tel:'8712 9010',nota:'Crédito corto'},{nombre:'El Chele',tel:'',nota:'Solo contado'}].map((c,i)=>Object.assign({id:uid()+i},c));
@@ -4745,7 +4746,7 @@ function respAjustesHTML(){
 
 /* ============ 🔎 BUSCADOR DE TODA LA APP ============ */
 let _bq='',_bIdx=null;
-const SECCIONES=[['inicio','house','Hoy','inicio pendientes resumen'],['cobros','users','Cuentas: quién te debe','cobros deben deuda fiado cobrar'],['agenda','calendar-check','Cuentas por día','agenda semana vence promesa'],['clientes','users','Todos los clientes','contactos'],['ventas','sketch-logo','Ventas','movimientos lista'],['pagos','coins','Pagos','abonos comprobantes movimientos'],['gastos','hand-coins','Gastos','internet comisiones movimientos'],['dinero','numeros2','Resumen del mes','numeros es tuyo ganancia vuelta plata meta'],['tarjeta','credit-card','Tarjeta de crédito','corte banco deuda'],['analisis','chart-bar','Análisis','estadisticas graficos horas ganancia'],['cierre','calculator','Cierre de mes','resultado utilidad'],['revision','list-checks','Revisión','errores repetidas raro unir'],['catalogo','package','Catálogo de recargas','paquetes precios'],['mensajes','chat-circle-text','Mensajes de WhatsApp','plantillas firma recordatorio donde te pagan'],['cambios','clock-counter-clockwise','Historial de cambios','bitacora edite borre'],['ajustes','gear-six','Ajustes','respaldo pin excel tipo cambio instalar']];
+const SECCIONES=[['inicio','house','Hoy','inicio pendientes resumen'],['cobros','users','Cuentas: quién te debe','cobros deben deuda fiado cobrar'],['agenda','calendar-check','Cuentas por día','agenda semana vence promesa'],['clientes','users','Todos los clientes','contactos'],['ventas','sketch-logo','Ventas','movimientos lista'],['pagos','coins','Pagos','abonos comprobantes movimientos'],['gastos','hand-coins','Gastos','internet comisiones movimientos'],['dinero','numeros2','Resumen del mes','numeros es tuyo ganancia vuelta plata meta'],['tarjeta','credit-card','Tarjeta de crédito','corte banco deuda'],['analisis','chart-bar','Análisis','estadisticas graficos horas ganancia'],['cierre','calculator','Cierre de mes','resultado utilidad'],['revision','list-checks','Revisión','errores repetidas raro unir'],['catalogo','package','Catálogo de recargas','paquetes precios'],['mensajes','chat-circle-text','Mensajes de WhatsApp','plantillas firma recordatorio donde te pagan'],['cambios','clock-counter-clockwise','Historial de cambios','bitacora edite borre'],['ajustes','gear-six','Ajustes','respaldo pin excel tipo cambio instalar nube en linea internet clave acceso supabase']];
 function sinTilde(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 
 /* ============ 🛟 COPIAS AUTOMÁTICAS ============
@@ -4793,6 +4794,7 @@ function guardarDatos(s){
   if(!ok&&!_sinEspacio)setTimeout(()=>alert('Este navegador ya no tiene espacio para tus datos. No cerrés la app: andá a Ajustes y sacá un respaldo ahora mismo.'),50);
   _sinEspacio=!ok;espejar(s);
   if(!ok)espejarYa();
+  try{nubeAviso();}catch(e){}
 }
 /* Al abrir: guarda la copia del día, bota las más viejas y revisa si hace falta rescatar algo */
 async function copInicio(){
@@ -4937,9 +4939,9 @@ function instalarCardHTML(){
   return '<div class="card"><h3>'+ic('device-mobile')+'La app en este teléfono</h3><div id="pwaInfo">'+pwaHTML()+'</div>'
     +(window.esAppAndroid?'':'<details><summary>Cómo subir una versión nueva a GitHub</summary><ol class="pasos"><li>Descomprimí el zip que te mandé.</li><li>'
       +(g?'Abrí <a href="'+g.url+'/upload/main" target="_blank" rel="noopener">la página para subir archivos</a> de tu repositorio <b>'+esc(g.r)+'</b>.':'En tu repositorio tocá <b>Add file</b> y después <b>Upload files</b>.')
-      +'</li><li>Escogé todos los archivos que venían en el zip. Los viejos se reemplazan solos.</li><li>Tocá <b>Commit changes</b> (Confirmar cambios).</li><li>Esperá unos minutos y abrí la app: te avisa que hay versión nueva.</li></ol><p class="hint" style="margin-top:8px;">Tus ventas y clientes no están en GitHub: viven solo en este teléfono, así que subir una versión no los toca.</p></details>'
-      +'<details><summary>Volver a la versión 19</summary><p class="hint" style="margin-top:8px;line-height:1.6;">Si algo no te gustó, las versiones anteriores siguen guardadas y abren con tus mismos datos. Hace falta internet. Para volver a esta, cerrá la app y abrila otra vez.</p><div class="row" style="margin-top:10px;"><a class="btn g mini" href="version-19/">Abrir la versión 19</a><a class="btn g mini" href="version-16/">Abrir la 16</a></div></details>'
-      +'<details><summary>Pasar mis datos a otro teléfono</summary><p class="hint" style="margin-top:8px;line-height:1.7;">En el teléfono que tiene tus datos: Ajustes, <b>Compartir</b> el respaldo. En el nuevo: abrí la app y tocá <b>Importar</b>. Trae ventas, clientes, pagos, historial, tarjeta, catálogo y las fotos de comprobantes.</p></details>')+'</div>';
+      +'</li><li>Escogé todos los archivos que venían en el zip. Los viejos se reemplazan solos.</li><li>Tocá <b>Commit changes</b> (Confirmar cambios).</li><li>Esperá unos minutos y abrí la app: te avisa que hay versión nueva.</li></ol><p class="hint" style="margin-top:8px;">Tus ventas y clientes no están en GitHub, así que subir una versión no los toca.</p></details>'
+      +'<details><summary>Volver a la versión 20</summary><p class="hint" style="margin-top:8px;line-height:1.6;">Si algo no te gustó, las versiones anteriores siguen guardadas y abren con tus mismos datos. Hace falta internet. Para volver a esta, cerrá la app y abrila otra vez. Lo que anotés en una anterior se guarda en línea cuando volvás a esta.</p><div class="row" style="margin-top:10px;"><a class="btn g mini" href="version-20/">Abrir la versión 20</a><a class="btn g mini" href="version-19/">Abrir la 19</a><a class="btn g mini" href="version-16/">Abrir la 16</a></div></details>'
+      +'<details><summary>Pasar mis datos a otro teléfono</summary><p class="hint" style="margin-top:8px;line-height:1.7;">Si tenés tu acceso en línea, en el nuevo tocá <b>Traer mis datos de internet</b> y entrá con tu clave. Si no, en el teléfono que tiene tus datos: Ajustes, <b>Compartir</b> el respaldo. En el nuevo: abrí la app y tocá <b>Importar</b>. Trae ventas, clientes, pagos, historial, tarjeta, catálogo y las fotos de comprobantes.</p></details>')+'</div>';
 }
 async function buscarVersion(){
   if(navigator.onLine===false)return toast('Conectate a internet para buscar la versión nueva');
@@ -5813,7 +5815,7 @@ function pendHoy(){
       b1:['Ofrecérsela','whatsapp-logo','ofrecer('+t.c.id+')'],b2:['Vender','','ventaSiempreDe('+t.c.id+')'],nom:t.c.nombre});
   });
   {const n=typeof revisar==='function'?revisar().length:0;if(n&&!P.rev)L.push({key:'rev',o:7,p:0,z:'gris',ic:'list-checks',kick:'Para que todo te cuadre',tit:n===1?'Hay una cosa rara en tus cuentas':'Hay '+n+' cosas raras en tus cuentas',cifra:'<span class="num">'+n+' por revisar</span>',sub:'Ventas repetidas, precios que no cuadran o clientes duplicados.',on:"go('revision')",b1:['Revisar','check',"go('revision')"],b2:null,nom:'La revisión'});}
-  {const r=respEstado();if(r.toca&&!respPospuesto()&&!P.resp)L.push({key:'resp',o:7.5,p:0,z:'resp',ic:'lifebuoy',kick:'Respaldo',tit:r.d===null?'Todavía no tenés respaldo':'Tu último respaldo',cifra:'<span class="num">'+(r.d===null?'Ninguno':'Hace '+nDias(r.d))+'</span>',sub:'Tus datos viven solo en este teléfono. Mandalo a tu WhatsApp o a Drive.',on:'shareJSON()',b1:['Mandar respaldo','share-network','shareJSON()'],b2:null,nom:'El respaldo'});}
+  {const r=respEstado();if(r.toca&&!respPospuesto()&&!P.resp)L.push({key:'resp',o:7.5,p:0,z:'resp',ic:'lifebuoy',kick:'Respaldo',tit:r.d===null?'Todavía no tenés respaldo':'Tu último respaldo',cifra:'<span class="num">'+(r.d===null?'Ninguno':'Hace '+nDias(r.d))+'</span>',sub:nbCfg()?'Ya se guardan en línea. Un archivo tuyo es otra copia más.':'Tus datos viven solo en este teléfono. Mandalo a tu WhatsApp o a Drive.',on:'shareJSON()',b1:['Mandar respaldo','share-network','shareJSON()'],b2:null,nom:'El respaldo'});}
   {const y=anioListo();if(y&&!P['anio:'+y])L.push({key:'anio:'+y,o:4.5,p:0,z:'anio',ic:'estrella',kick:'Tu año en diamantes',tit:'Ya está listo tu resumen',cifra:'<span class="num">'+y+'</span>',sub:'Tu mejor mes, tu juego del año y quién más te compró.',on:'verAnio('+y+')',b1:['Verlo','','verAnio('+y+')'],b2:null,nom:'Tu año'});}
   clientesEnFuga().filter(f=>!P['fuga:'+f.c.id]).sort((a,b)=>a.sinComprar/a.prom-b.sinComprar/b.prom).slice(0,2).forEach(f=>{
     L.push({key:'fuga:'+f.c.id,o:8,p:-f.sinComprar,z:'gris',ic:'trend-down',kick:'Dejó de comprarte',tit:esc(f.c.nombre),cifra:'<span class="num">'+nDias(f.sinComprar)+'</span>',sub:'sin comprar. Antes venía cada '+nDias(Math.max(1,f.prom))+'.',on:'dCliente('+f.c.id+')',b1:['Escribirle','whatsapp-logo','escribirFuga('+f.c.id+')'],b2:['Ver cuenta','','dCliente('+f.c.id+')'],nom:f.c.nombre});
@@ -6441,6 +6443,7 @@ function vMas(){
     +fila("go('catalogo')",'package','Catálogo de recargas',DB.catalogo.length?pl(DB.catalogo.length,'paquete')+' con su precio':'Guardá tus paquetes con su precio')
     +fila("go('mensajes')",'chat-circle-text','Mensajes','Recibos, cobros y dónde te pagan')+'</div>'
     +'<p class="grupo-t">Tus datos</p><div class="grupo">'
+    +fila("_ajAb.add('nube');go('ajustes')",'cloud-check','Tus datos en línea','<span id="nubeFila">'+esc(nbEstado().t)+'</span>',/^(sesion|pausa|mal)$/.test(nbEstado().k)?'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">ver</span>':'')
     +fila('shareJSON()','lifebuoy','Mandar respaldo',r.d===null?'Todavía no tenés ninguno':'El último fue '+(r.d===0?'hoy':r.d===1?'ayer':'hace '+nDias(r.d)),r.toca?'<span class="chip" style="background:var(--bad-bg);color:var(--bad);">toca</span>':'')
     +fila("go('revision')",'list-checks','Revisión',nR?pl(nR,'cosa rara','cosas raras')+' por revisar':'Busca ventas repetidas y precios raros',nR?'<span class="chip" style="background:var(--warn-bg);color:var(--warn);">'+nR+'</span>':'')
     +fila("go('cambios')",'clock-counter-clockwise','Historial de cambios',_bit.length?'Qué se agregó, editó o borró, y cuándo':'Queda anotado cada cambio, con fecha y hora')
@@ -6455,7 +6458,7 @@ function vMas(){
     +(PWA.nueva?'<button class="btn p full" style="margin-top:18px;" onclick="location.reload()">'+ic('arrows-clockwise')+'Hay una versión nueva: actualizar</button>':'')
     +'<p class="pie-v">Mis Diamantes PRO · versión '+APP_VER+'</p>';
 }
-const IC_K={'package':'#EE7A12','chat-circle-text':'#22A049','lifebuoy':'#0E8FB0','list-checks':'#D98A00','clock-counter-clockwise':'#5B5BD6','trash':'#8E8E93','download-simple':'#1D8348','gear-six':'#7A7A84','estrella':'#A24BE0','sliders-horizontal':'#0A78F0','sparkle':'#E0457B','storefront':'#0A78F0','sun':'#EE7A12','lock-simple':'#D0021B','receipt':'#22A049','escanear':'#5B5BD6','device-mobile':'#3A3A42','toolbox':'#8E8E93'};
+const IC_K={'cloud-check':'#0A78F0','package':'#EE7A12','chat-circle-text':'#22A049','lifebuoy':'#0E8FB0','list-checks':'#D98A00','clock-counter-clockwise':'#5B5BD6','trash':'#8E8E93','download-simple':'#1D8348','gear-six':'#7A7A84','estrella':'#A24BE0','sliders-horizontal':'#0A78F0','sparkle':'#E0457B','storefront':'#0A78F0','sun':'#EE7A12','lock-simple':'#D0021B','receipt':'#22A049','escanear':'#5B5BD6','device-mobile':'#3A3A42','toolbox':'#8E8E93'};
 const _ajAb=new Set();
 function ajS(k,i,t,d,cuerpo){return '<details class="aj"'+(_ajAb.has(k)?' open':'')+' ontoggle="_ajAb[this.open?\'add\':\'delete\'](\''+k+'\')"><summary><span class="fi co" style="--k:'+(IC_K[i]||'#8E8E93')+'">'+ic(i)+'</span><span class="ft"><b>'+t+'</b><small>'+d+'</small></span></summary><div class="aj-c">'+cuerpo+'</div></details>';}
 function vAjustes(){
@@ -6472,8 +6475,9 @@ function vAjustes(){
     +'<p class="hint" style="margin-top:6px;">El límite vale para todos, menos para los que tengan uno propio en su cuenta.</p>'
     +'<button class="btn p full" style="margin-top:14px;" onclick="gConfig()">Guardar</button>')
   +ajS('tema','sun','Apariencia',t,temaSegHTML())
+  +ajS('nube','cloud-check','Tus datos en línea','<span id="nubeFila">'+esc(nbEstado().t)+'</span>','<div id="nubeInfo">'+nubeHTML()+'</div>')
   +ajS('resp','lifebuoy','Respaldo',r.d===null?'Todavía no tenés ninguno':'El último fue '+(r.d===0?'hoy':r.d===1?'ayer':'hace '+nDias(r.d)),
-     '<p class="hint" style="margin-bottom:12px;">Tus datos viven solo en este teléfono, no en GitHub. Mandate un respaldo cada semana. También entran los de versiones anteriores y los de Todo en Uno.</p>'+respAjustesHTML()
+     '<p class="hint" style="margin-bottom:12px;">'+(nbCfg()?'Ya se guardan en línea. El respaldo es otra copia, en un archivo tuyo.':'Tus datos viven solo en este teléfono, no en GitHub. Mandate un respaldo cada semana.')+' También entran los de versiones anteriores y los de Todo en Uno.</p>'+respAjustesHTML()
     +'<div class="grid2"><button class="btn p" onclick="shareJSON()">'+ic('share-network')+'Compartir</button><button class="btn g" onclick="expJSON()">'+ic('download-simple')+'Guardar archivo</button></div><button class="btn g full" style="margin-top:10px;" onclick="$(\'impfile\').click()">'+ic('upload-simple')+'Importar un respaldo</button>'
     +'<p class="hint" id="fotoInfo" style="margin-top:10px;"></p><details><summary>Copias automáticas de los últimos días</summary><p class="hint">La app guarda una sola cada día que la abrís. Sirven si borraste algo por error; si se pierde el teléfono, lo que te salva es el respaldo.</p><div id="copInfo">'+copiasHTML()+'</div></details><input type="file" id="impfile" style="display:none;" onchange="impJSON(this)">')
   +ajS('pin','lock-simple','PIN de entrada',p?'Activo':'Apagado',pinCardHTML())
@@ -6484,7 +6488,7 @@ function vAjustes(){
     +'<details><summary>CSV sueltos</summary><div class="grid2" style="margin-top:6px;"><button class="btn g mini" onclick="csvVentas()">Ventas</button><button class="btn g mini" onclick="csvAbonos()">Pagos</button><button class="btn g mini" onclick="csvClientes()">Clientes</button><button class="btn g mini" onclick="csvGastos()">Gastos</button><button class="btn g mini" onclick="csvTarjeta()">Tarjeta</button><button class="btn g mini" onclick="fTarjetaCfg()">Configurar tarjeta</button></div></details>')
   +ajS('app','device-mobile','La app en este teléfono',pwaInstalada()?'Instalada':PWA.sw==='lista'?'Abre sin internet':'Instalar y actualizar',instalarCardHTML())
   +ajS('otro','toolbox','Otras acciones','Papelera, ejemplo y borrar todo','<div class="grid2"><button class="btn g" onclick="vPapelera()">'+ic('trash')+'Papelera'+(DB.papelera.length?' ('+DB.papelera.length+')':'')+'</button><button class="btn g" onclick="demo()">'+ic('flask')+'Cargar ejemplo</button></div><button class="btn warn full" style="margin-top:10px;" onclick="borrarTodo()">Borrar todo</button><p class="hint" style="margin-top:8px;">Lo que borrás queda 30 días en la papelera.</p>')
-  +'<p class="pie-v">Mis Diamantes PRO · versión '+APP_VER+'<br>Tus datos se guardan solo en este teléfono.</p>';
+  +'<p class="pie-v">Mis Diamantes PRO · versión '+APP_VER+'<br>'+(nbCfg()?'Tus datos se guardan en este teléfono y en línea.':'Tus datos se guardan solo en este teléfono.')+'</p>';
 }
 function vPapelera(){
   const P=DB.papelera.slice().sort((a,b)=>b.borrado.localeCompare(a.borrado));
@@ -7809,18 +7813,18 @@ function hoyTecla(e,k){
 })();
 
 /* ---- Lo nuevo: sale una vez después de actualizar ---- */
-const NOVEDADES=[['target','Anillos del día','Vender, cobrar y ganar: tocalos para ver tu semana y ponerte una meta.','#0A7BF2'],['micro','Preguntale a la app','En la lupa: «¿cuánto vendí esta semana?», «¿quién me debe más?». Sin internet.','#6A4CE2'],['trend-up','Lo que viene','Cuánto debería entrar en 7 y 30 días, y si te alcanza para la tarjeta.','#22A85A'],['push-pin','Clientes fijados','Dejá presionado un cliente para fijarlo arriba o hacer cualquier cosa con él.','#EE6A26'],['monedas','Tu moneda en todo','Movimientos y Números también siguen la moneda que escogés.','#008A6B'],['sliders-horizontal','Hoy a tu gusto','Escogé qué sale en Hoy y en qué orden.','#5F5F66'],['key','Entrar con tu huella','Se prende en Ajustes, en PIN de entrada.','#D0021B']];
+const NOVEDADES=[['cloud-check','Tus datos también en línea','Con tu propia clave. Si perdés o cambiás el teléfono, vuelven completos. Es opcional.','#0A78F0'],['target','Anillos del día','Vender, cobrar y ganar: tocalos para ver tu semana y ponerte una meta.','#0A7BF2'],['micro','Preguntale a la app','En la lupa: «¿cuánto vendí esta semana?», «¿quién me debe más?». Sin internet.','#6A4CE2'],['trend-up','Lo que viene','Cuánto debería entrar en 7 y 30 días, y si te alcanza para la tarjeta.','#22A85A'],['push-pin','Clientes fijados','Dejá presionado un cliente para fijarlo arriba o hacer cualquier cosa con él.','#EE6A26'],['monedas','Tu moneda en todo','Movimientos y Números también siguen la moneda que escogés.','#008A6B'],['sliders-horizontal','Hoy a tu gusto','Escogé qué sale en Hoy y en qué orden.','#5F5F66'],['key','Entrar con tu huella','Se prende en Ajustes, en PIN de entrada.','#D0021B']];
 function novedadesHTML(){let v='';try{v=store.getItem('diamNov')||'';}catch(e){}return v===APP_VER?'':'<button class="card" id="novC" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 14px;" onclick="fNovedades()">'+GEMA_SVG.replace('class="gm"','class="gm" style="width:40px;height:40px;flex:none"')+'<span class="ft"><b>Tu app se renovó</b><small style="white-space:normal;">Mirá lo que ahora puede hacer</small></span>'+ic('caret-right','fc')+'</button>';}
 function fNovedades(){
   try{store.setItem('diamNov',APP_VER);}catch(e){}
-  modal(mh('Lo nuevo')+'<div class="grupo">'+NOVEDADES.map(n=>'<div class="fila"><span class="fi co" style="--k:'+n[3]+';width:38px;height:38px;border-radius:12px;">'+ic(n[0])+'</span><span class="ft"><b>'+n[1]+'</b><small style="white-space:normal;">'+n[2]+'</small></span></div>').join('')+'</div><p class="hint" style="margin:14px 0;">Tus ventas, clientes y pagos son los mismos de siempre.</p><div class="pega"><button class="btn p full alto" onclick="cerrar()">Listo</button></div>');
+  modal(mh('Lo nuevo')+'<div class="grupo">'+NOVEDADES.map(n=>'<div class="fila"><span class="fi co" style="--k:'+n[3]+';width:38px;height:38px;border-radius:12px;">'+ic(n[0])+'</span><span class="ft"><b>'+n[1]+'</b><small style="white-space:normal;">'+n[2]+'</small></span></div>').join('')+'</div><p class="hint" style="margin:14px 0;">Tus ventas, clientes y pagos son los mismos de siempre.</p>'+(nbCfg()?'':'<button class="btn g full" style="margin-bottom:10px;" onclick="fNube(\'crear\')">'+ic('cloud-check')+'Guardar mis datos en línea</button>')+'<div class="pega"><button class="btn p full alto" onclick="cerrar()">Listo</button></div>');
   if(vista==='inicio')render();
 }
 
 function vInicio(){
   _verD=null;const U=verU,Um=verUm,mo=verMon(),H=hoy(),mk=mesKey(H),[y,m,d]=H.split('-').map(Number),dm=ultDiaMes(y,m);
   const vacia=!DB.ventas.length&&!DB.clientes.length&&!DB.gastos.length&&!DB.tarjeta.movs.length,resc=rescateHTML();
-  if(vacia)return bienvenidaHTML().replace('<!--hoja-->',()=>'<!--hoja-->'+resc+'<div id="pwaAviso">'+pwaAvisoHTML()+'</div>');
+  if(vacia)return bienvenidaHTML().replace('<!--hoja-->',()=>'<!--hoja-->'+resc+'<div id="nubeAviso">'+nubeAvisoHTML()+'</div><div id="pwaAviso">'+pwaAvisoHTML()+'</div>');
   const rM=resumen(mk+'-01',mk+'-31');
   /* contra los mismos días del mes pasado, para que la comparación sea pareja */
   const y0=m===1?y-1:y,m0=m===1?12:m-1,mk0=y0+'-'+String(m0).padStart(2,'0'),rP=resumen(mk0+'-01',mk0+'-'+String(Math.min(d,ultDiaMes(y0,m0))).padStart(2,'0'));
@@ -7829,7 +7833,7 @@ function vInicio(){
   const meta=+DB.config.metaMes||0;
   if(meta>0){const p=Math.min(100,rM.vend/meta*100),q=dm-d+1;
     h+='<div class="meta-l"><div class="progreso"><div style="width:'+p.toFixed(1)+'%"></div></div><p>'+(rM.vend>=meta?'<b>Meta cumplida.</b> Ya podés subirla.':'<b>'+Math.round(p)+'%</b> de '+U(meta)+'. Te toca vender <b>'+U((meta-rM.vend)/q)+'</b> '+(q===1?'hoy':'por día')+'.')+'</p></div>';}
-  h+='<!--hoja-->'+resc+'<div id="pwaAviso">'+pwaAvisoHTML()+'</div>'+novedadesHTML();
+  h+='<!--hoja-->'+resc+'<div id="nubeAviso">'+nubeAvisoHTML()+'</div><div id="pwaAviso">'+pwaAvisoHTML()+'</div>'+novedadesHTML();
   const P={
     botones:()=>'<div class="acc3"><button class="btn g" onclick="fVenta()">'+ic('sketch-logo')+'Vendí</button><button class="btn g" onclick="fMePagaron()">'+ic('coins')+'Me pagaron</button><button class="btn g r" onclick="comprPedir()" aria-label="Leer un comprobante">'+ic('escanear')+'</button></div>',
     para:()=>mazoHTML(),
@@ -8197,6 +8201,567 @@ function pintaBuscar(){
   el.innerHTML=h||'<div class="vacio" style="padding:26px 12px;"><span class="e">'+ic('magnifying-glass')+'</span>Nada con «'+esc(_bq.trim())+'».'+(/^¿|\b(?:cuant|quien|cual|cuando)/.test(q)?'<br><span class="hint">Probá con «cuánto vendí», «quién me debe» o «cuánto gané», y el mes o el cliente.</span>':'')+'</div>';
 }
 
+/* ============ ☁️ TUS DATOS EN LÍNEA (versión 21) ============
+   Los datos siguen en el teléfono y la app funciona igual sin internet. Si abrís tu acceso, además se guarda una copia
+   en tu base privada de Supabase, a la que solo se entra con tu correo y tu clave.
+   · Se manda registro por registro (cada venta, cada cliente…), y solo lo que cambió.
+   · Se recuerda cómo quedó todo la última vez («la base»). Así se sabe quién cambió qué y se juntan los dos lados sin pisar nada.
+   · La llave de abajo es la pública: con ella sola no se ve ni se escribe nada. */
+const NB_URL='https://fryfkrqywzmnbfytutfz.supabase.co',NB_PUB='sb_publishable_IGTolCX8if8NtAS-AaBtKw_UDXU2Aja';
+const NB_K='diamNube',NB_LOTE=400;
+const NB={corre:false,otra:false,calla:false,av:'',t:null,rt:null,n:0,mostrada:'',comp:null,copias:null,fallo:'',fotos:0};
+class NbError extends Error{constructor(t,d){super(t);this.t=t;this.d=d;}}
+
+/* ---- Tu sesión en este teléfono (no va en los respaldos) ---- */
+function nbCfg(){try{const c=JSON.parse(store.getItem(NB_K)||'null');return c&&c.u?c:null;}catch(e){return null;}}
+function nbPonCfg(c){try{if(c)store.setItem(NB_K,JSON.stringify(c));else store.removeItem(NB_K);}catch(e){}}
+function nbCambia(o){const c=nbCfg();if(c)nbPonCfg(Object.assign(c,o));}
+function nbSesion(j,correo){
+  const a=nbCfg(),s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000};
+  if(a&&a.u===j.user.id)nbPonCfg(Object.assign(a,s,{c:j.user.email||correo||a.c}));
+  else nbPonCfg(Object.assign({u:j.user.id,c:j.user.email||correo||'',ult:0,pend:1},s));
+}
+
+/* ---- Hablar con el servidor ---- */
+async function nbPide(ruta,o){
+  o=o||{};const h={apikey:NB_PUB},ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),o.espera||60000);
+  if(o.token)h.Authorization='Bearer '+o.token;
+  if(o.txt!==undefined)h['Content-Type']='application/json';if(o.blob)h['Content-Type']=o.blob.type||'image/jpeg';
+  try{
+    const r=await fetch(NB_URL+ruta,{method:o.m||'POST',headers:h,body:o.txt!==undefined?o.txt:o.blob,signal:ctl.signal,cache:'no-store',credentials:'omit',redirect:'error'});
+    if(o.trae&&r.ok)return{s:r.status,b:await r.blob()};
+    const x=await r.text();let j=null;try{j=x?JSON.parse(x):null;}catch(e){}
+    return{s:r.status,j};
+  }catch(e){throw new NbError('red');}finally{clearTimeout(t);}
+}
+/* ¿No hay internet, o hay y el que no contesta es Supabase? (cuando duerme la base, a veces ni responde) */
+async function nbHayRed(){
+  if(navigator.onLine===false)return false;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+  try{return (await fetch('icono-192.png?r='+Date.now(),{method:'HEAD',cache:'no-store',signal:ctl.signal})).ok;}catch(e){return false;}finally{clearTimeout(t);}
+}
+async function nbToken(nuevo){
+  const c=nbCfg();if(!c||!c.rt)throw new NbError('sesion');
+  if(!nuevo&&c.at&&c.exp>Date.now()+60000)return c.at;
+  const r=await nbPide('/auth/v1/token?grant_type=refresh_token',{txt:JSON.stringify({refresh_token:c.rt})});
+  if(r.s===200&&r.j&&r.j.access_token){nbSesion(r.j);return r.j.access_token;}
+  if(r.s>=400&&r.s<500&&r.s!==429&&r.s!==408){nbCambia({rt:'',at:''});throw new NbError('sesion');}
+  throw new NbError(r.s===540?'pausa':'falla',r.s);
+}
+/* Con tu sesión: si se venció, se renueva sola una vez */
+async function nbCon(ruta,o){
+  let r=await nbPide(ruta,Object.assign({},o,{token:await nbToken()}));
+  if(r.s===401||(r.s===403&&r.j&&/jwt/i.test(r.j.message||r.j.msg||'')))r=await nbPide(ruta,Object.assign({},o,{token:await nbToken(true)}));
+  return r;
+}
+async function nbRpc(f,txt){
+  const r=await nbCon('/rest/v1/rpc/'+f,{txt});
+  if(r.s>=200&&r.s<300)return r.j;
+  throw new NbError(r.s===540?'pausa':r.s===401||r.s===403?'sesion':'falla',r.s+' '+((r.j&&r.j.message)||''));
+}
+
+/* ---- La base: cómo quedó todo la última vez que se guardó en línea (aparte, en IndexedDB) ---- */
+let _nbDb=null;
+function nbDb(){
+  if(_nbDb)return _nbDb;
+  const p=new Promise((res,rej)=>{try{
+    const r=indexedDB.open('diamNube',1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore('cosas',{keyPath:'k'});};
+    r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{try{d.close();}catch(e){}_nbDb=null;};d.onclose=()=>{_nbDb=null;};res(d);};
+    r.onerror=r.onblocked=()=>rej(new NbError('noidb'));}catch(e){rej(new NbError('noidb'));}});
+  _nbDb=p;p.catch(()=>{if(_nbDb===p)_nbDb=null;});return p;
+}
+function nbQ(modo,f){return nbDb().then(d=>new Promise((res,rej)=>{let tx,q;try{tx=d.transaction('cosas',modo);q=f(tx.objectStore('cosas'));}catch(e){_nbDb=null;rej(new NbError('noidb'));return;}
+  tx.oncomplete=()=>res(q&&q.result);tx.onerror=tx.onabort=()=>rej(new NbError('noidb'));}));}
+function nbLeeBase(){return nbQ('readonly',s=>s.get('base')).then(b=>b||null);}
+function nbPonBase(B){return nbQ('readwrite',s=>s.put(B));}
+function nbQuitaBase(){return nbQ('readwrite',s=>s.delete('base')).catch(()=>{});}
+function nbBaseNueva(u){return{k:'base',u,epoca:'',desde:0,m:{},fotos:{},ch:[]};}
+
+/* ---- Los datos, partidos en registros ---- */
+const NB_L=[['venta','ventas'],['cliente','clientes'],['gasto','gastos'],['retiro','retiros'],['paquete','catalogo'],['gestion','gestiones'],['papelera','papelera','pid']];
+const NB_SON=new Set(['config','tarjeta','bitacora','productos','_fotos'].concat(NB_L.map(x=>x[1])));
+const _nbS=s=>s.replace(/[\ud800-\udbff][\udc00-\udfff]|[\ud800-\udfff]|\u0000/g,m=>m.length===2?m:'');   /* medio emoji cortado: el servidor no lo acepta */
+/* El mismo registro siempre da el mismo texto, sin importar en qué orden vengan sus datos */
+function nbTxt(x){
+  if(x===null||x===undefined)return 'null';
+  switch(typeof x){
+    case 'number':return isFinite(x)?JSON.stringify(x):'null';
+    case 'boolean':return String(x);
+    case 'string':return JSON.stringify(_nbS(x));
+    case 'object':
+      if(Array.isArray(x))return '['+x.map(nbTxt).join(',')+']';
+      return '{'+Object.keys(x).filter(k=>x[k]!==undefined&&typeof x[k]!=='function').sort().map(k=>JSON.stringify(_nbS(k))+':'+nbTxt(x[k])).join(',')+'}';
+  }
+  return 'null';
+}
+function nbHu(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return (h>>>0).toString(36);}
+function nbTarj(D){const t=Object.assign({},D.tarjeta||{});delete t.movs;return t;}
+function nbAplana(D){
+  const M=new Map();let arr=false;
+  const pon=(t,id,x)=>M.set(t+' '+id,{t,i:String(id),s:nbTxt(x)});
+  const lista=(t,A,k)=>{const vis=new Set();(A||[]).forEach(x=>{
+    if(!x||typeof x!=='object')return;
+    if(x[k]===undefined||x[k]===null||x[k]===''||vis.has(String(x[k]))||String(x[k]).length>110){x[k]=uid();arr=true;}   /* sin código o repetido: se le da uno, para no perderlo */
+    vis.add(String(x[k]));pon(t,x[k],x);});};
+  NB_L.forEach(([t,n,k])=>lista(t,D[n],k||'id'));
+  lista('movtc',D.tarjeta&&D.tarjeta.movs,'id');
+  (D.bitacora||[]).forEach(e=>{if(e&&typeof e.d==='string')pon('bitacora',e.t+'-'+nbHu(_nbS(e.d)),e);});
+  pon('config','1',D.config||{});pon('tarjeta','1',nbTarj(D));
+  Object.keys(D).forEach(k=>{if(!NB_SON.has(k)&&D[k]!==undefined&&k.length<=110)pon('otro',k,D[k]);});
+  M.arreglo=arr;return M;
+}
+/* El lugar de cada cosa en su lista: lo ya guardado conserva el suyo y lo nuevo va después */
+function nbOrden(L,B){
+  const O=new Map(),por={};L.forEach((x,k)=>{(por[x.t]=por[x.t]||[]).push(k);});
+  Object.values(por).forEach(K=>{const sig=[];let s;for(let i=K.length-1;i>=0;i--){sig[i]=s;const b=B.m[K[i]];if(b&&b[0]!=='')s=b[2];}
+    let u=0;K.forEach((k,i)=>{const b=B.m[k];u=b&&b[0]!==''?b[2]:sig[i]===undefined||sig[i]<=u?u+1:(u+sig[i])/2;O.set(k,u);});});
+  return O;
+}
+/* Lo que cambió aquí desde la última vez */
+function nbDif(L,B){
+  const C=[];let O=null;
+  L.forEach((x,k)=>{const b=B.m[k];if(b&&b[0]===x.s)return;O=O||nbOrden(L,B);C.push({k,t:x.t,i:x.i,s:x.s,r:b?b[1]:0,o:O.get(k)});});
+  Object.keys(B.m).forEach(k=>{const b=B.m[k];if(b[0]===''||L.has(k))return;const p=k.indexOf(' ');C.push({k,t:k.slice(0,p),i:k.slice(p+1),s:'',r:b[1],o:b[2]});});
+  return C;
+}
+function nbCuerpo(desde,C){return '{"p_desde":'+desde+',"p_cambios":['+C.map(c=>'{"t":'+JSON.stringify(c.t)+',"i":'+nbTxt(c.i)+(c.s===''?',"x":true':',"d":'+c.s)+',"o":'+(+c.o||0)+',"r":'+(+c.r||0)+'}').join(',')+']}';}
+
+/* ---- Juntar dos versiones de lo mismo ----
+   a: como estaba la última vez (o nada), m: la de este teléfono, s: la de internet. Lo que cambió un solo lado se toma tal cual.
+   Si los dos cambiaron el mismo dato, queda una y la otra se apunta en «ch» para que la podás escoger. */
+const NB_MUDO=new Set(['ultExport','ultMetodo','ultTransf','ultPagoCompra','next']);
+const _nbO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function nbUneL(A,M,S){
+  const cu=L=>{const m=new Map();L.forEach(x=>{const k=nbTxt(x);m.set(k,(m.get(k)||0)+1);});return m;},a=cu(A),m=cu(M),s=cu(S),q=new Map();
+  new Set([...m.keys(),...s.keys()]).forEach(k=>{const x=a.get(k)||0,y=m.get(k)||0,z=s.get(k)||0;q.set(k,y===x?z:z===x?y:y>x&&z>x?Math.max(y,z):y<x&&z<x?Math.min(y,z):Math.max(0,y+z-x));});
+  const o=[],saca=x=>{const k=nbTxt(x),n=q.get(k)||0;if(n>0){q.set(k,n-1);o.push(x);}};
+  S.forEach(saca);M.forEach(saca);return o;
+}
+function nbUneO(a,m,s,ch,pre,pref){
+  const o={};
+  new Set([...Object.keys(s),...Object.keys(m)]).forEach(k=>{
+    const A=a?a[k]:undefined,M=m[k],S=s[k],ea=nbTxt(A),em=nbTxt(M),es=nbTxt(S);let v;
+    if(em===es)v=M===undefined?S:M;
+    else if(a&&em===ea)v=S;
+    else if(a&&es===ea)v=M;
+    else if(Array.isArray(M)&&Array.isArray(S))v=nbUneL(Array.isArray(A)?A:[],M,S);
+    else if(_nbO(M)&&_nbO(S))v=nbUneO(_nbO(A)?A:undefined,M,S,ch,pre+k+'.',pref);
+    else if(k==='next')v=Math.max(+M||0,+S||0);
+    else if(k==='ultExport')v=String(M||'')>String(S||'')?M:S;
+    else if(!a&&(M===undefined||S===undefined))v=M===undefined?S:M;
+    else{const l=pref==='linea';v=l?S:M;if(ch&&!NB_MUDO.has(k))ch.push([pre+k,v===undefined?null:v,(l?M:S)===undefined?null:(l?M:S)]);}
+    if(v!==undefined)o[k]=v;
+  });
+  return o;
+}
+const NB_DATO={cobro:'cobro',dolares:'recarga',monto:'monto',fecha:'fecha',venc:'vence',promesa:'promesa',nota:'nota',d:'texto',nombre:'nombre',tel:'teléfono',juego:'juego',paq:'paquete',clienteId:'cliente',ocas:'cliente',limite:'límite',pagoCompra:'recarga pagada con',num:'número',cat:'categoría',tc:'córdobas por dólar',tcCol:'colones por dólar',negocio:'nombre del negocio',firma:'firma',pagoInfo:'dónde te pagan',metaMes:'meta del mes',corte:'día de corte',pago:'día de pago',saldoIni:'saldo inicial',activo:'activo',fijo:'fijado arriba',nofiar:'no fiarle',pid:'ID de jugador',moneda:'moneda'};
+function nbValor(k,v){
+  if(v===null||v===undefined||v==='')return 'vacío';if(k==='clienteId')return (cliente(v)||{}).nombre||'otro cliente';
+  if(/^(cobro|dolares|limite|metaMes|saldoIni)$/.test(k)&&isFinite(+v))return U(+v);if(typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))return F(v);
+  if(v===true)return 'sí';if(v===false)return 'no';return typeof v==='object'?'otro':String(v).slice(0,80);
+}
+function nbNombre(t,x){
+  x=x||{};
+  if(t==='venta')return 'Venta '+(x.num||'')+' de '+nomCliente(x);if(t==='cliente')return 'Cliente '+(x.nombre||'');if(t==='gasto')return 'Gasto: '+(x.cat||'');if(t==='retiro')return 'Lo que sacaste el '+F(x.fecha);
+  if(t==='movtc')return 'Tarjeta, movimiento del '+F(x.fecha);if(t==='paquete')return 'Paquete de '+(x.juego||'')+(x.nombre?' '+x.nombre:'');if(t==='gestion')return 'Nota o cobro del '+F(bitDia(x.t));
+  return{config:'Ajustes de la app',tarjeta:'Datos de la tarjeta'}[t]||'Otro dato';
+}
+
+/* ---- Poner aquí lo que llegó de internet ---- */
+const nbLugar=(a,b)=>a[0]-b[0]||(+a[1]-+b[1])||(a[1]<b[1]?-1:a[1]>b[1]?1:0);   /* mismo lugar en dos teléfonos: decide el código, para que quede igual en todos */
+const _nbNom=t=>(NB_L.find(x=>x[0]===t)||[])[1];
+function nbSet(P,B){   /* P: [{t,i,s,o}] ya decididos; s vacío es borrar */
+  const por={};P.forEach(p=>{(por[p.t]=por[p.t]||[]).push(p);});
+  Object.keys(por).forEach(t=>{
+    const Q=por[t],de=p=>p.s===''?null:JSON.parse(p.s);
+    if(t==='config'){const x=de(Q[0]);if(x)DB.config=x;return;}
+    if(t==='tarjeta'){const x=de(Q[0]);if(x){const mv=(DB.tarjeta&&DB.tarjeta.movs)||[];DB.tarjeta=x;x.movs=mv;}return;}
+    if(t==='otro'){Q.forEach(p=>{const x=de(p);if(p.s===''||NB_SON.has(p.i))delete DB[p.i];else DB[p.i]=x;});return;}
+    if(t==='bitacora'){const vis=new Set(_bit.map(e=>e.t+'-'+nbHu(_nbS(e.d))));_bitLimpia(Q.map(de)).forEach(e=>{const k=e.t+'-'+nbHu(e.d);if(!vis.has(k)){vis.add(k);_bit.push(e);}});
+      _bit.sort((x,y)=>x.t-y.t);if(_bit.length>BIT_MAX)_bit.splice(0,_bit.length-BIT_MAX);DB.bitacora=_bit;return;}
+    const n=_nbNom(t),k=t==='papelera'?'pid':'id';let A=t==='movtc'?DB.tarjeta.movs:DB[n]||(DB[n]=[]);
+    const ix=new Map(A.map((x,i)=>[x?String(x[k]):'',i])),nue=[];let quita=false;
+    Q.forEach(p=>{const x=de(p),i=ix.get(p.i);if(!x){if(i!==undefined){A[i]=null;quita=true;}}else if(i!==undefined)A[i]=x;else nue.push([p.o,x,p.i]);});
+    if(quita)A=A.filter(Boolean);
+    if(nue.length){let u=0;const J=A.map((x,i)=>{const b=B.m[t+' '+x[k]];u=b&&b[0]!==''?b[2]:u+1e-7;return[u,String(x[k]),x];});nue.forEach(x=>J.push([x[0],x[2],x[1]]));J.sort(nbLugar);A=J.map(x=>x[2]);}
+    if(t==='movtc')DB.tarjeta.movs=A;else DB[n]=A;
+  });
+}
+/* Después de poner algo de afuera: se revisa, se guarda en el teléfono y no se anota como si lo hubieras hecho vos */
+function nbGuarda(){
+  normalizar();if(!Array.isArray(DB.bitacora)||DB.bitacora!==_bit){_bit=_bitLimpia(DB.bitacora);if(_bit.length)DB.bitacora=_bit;}
+  _bitIdx=_bitFoto();_rvS++;_tjCache=null;
+  undoStack=[];{const t=$('toast');if(t&&t.querySelector('button[onclick="deshacer()"]'))t.classList.remove('show');}   /* deshacer borraría lo que acaba de llegar */
+  NB.calla=true;try{guardarDatos(JSON.stringify(DB));}finally{NB.calla=false;}
+  if(_sinEspacio)throw new NbError('espacio');
+}
+/* R: lo que mandó el servidor. Primero se guarda en el teléfono y después en la base: si se corta a medias, la próxima vez se vuelve a comparar y no se pierde nada */
+function nbAplica(R,B,pref){
+  if(!R.length)return 0;
+  const L=nbAplana(DB),P=[],ch=[],nums=new Map();let datos=0;
+  R.forEach(f=>{
+    const k=f.t+' '+f.i,b=B.m[k],l=L.get(k),su=f.x?'':nbTxt(f.d),mi=l?l.s:'',ba=b?b[0]:undefined;let fin=su;
+    if(mi===su||mi===ba)fin=su;
+    else if(ba===undefined&&!l)fin=su;
+    else if(su===ba)fin=mi;
+    else if(mi===''||su===''){
+      /* uno lo borró y el otro lo cambió: se queda. Lo que es solo registro se deja ir */
+      const simple=/^(papelera|bitacora|gestion|otro)$/.test(f.t);
+      if(simple&&ba!==undefined)fin='';else{fin=mi||su;if(ba!==undefined)ch.push({k,t:f.t,b:1,x:fin});}
+    }else{const c=[],m=JSON.parse(mi),s=f.d;
+      if(_nbO(m)&&_nbO(s)){let a;try{a=ba?JSON.parse(ba):undefined;}catch(e){}fin=nbTxt(nbUneO(_nbO(a)?a:undefined,m,s,c,'',pref));}else fin=pref==='linea'?su:mi;
+      if(c.length&&f.t!=='bitacora')ch.push({k,t:f.t,l:c,x:fin});}
+    B.m[k]=[su,f.r,+f.o||0];
+    if(fin!==mi){P.push({t:f.t,i:f.i,s:fin,o:+f.o||0});if(f.t!=='bitacora')datos++;if(f.t==='venta'&&!l&&f.d&&f.d.num)nums.set(f.d.num,[f.i,f.r]);}
+  });
+  if(P.length){
+    nbSet(P,B);
+    /* dos ventas distintas con el mismo número, anotadas en dos teléfonos sin internet: la que subió después toma el siguiente */
+    let mx=0;DB.ventas.forEach(v=>{const m=/^V-(\d+)$/.exec(v.num||'');if(m)mx=Math.max(mx,+m[1]);});
+    if(DB.config&&mx>=(+DB.config.next||0))DB.config.next=mx+1;
+    if(nums.size)DB.ventas.forEach(v=>{const q=nums.get(v.num),y=B.m['venta '+v.id];if(q&&String(v.id)!==q[0]&&(!y||y[1]>q[1])){const de=v.num;v.num=numSiguiente();DB.config.next++;ch.push({k:'venta '+v.id,t:'venta',n:[de,v.num]});}});
+  }
+  if(P.length||L.arreglo)nbGuarda();
+  ch.forEach(c=>{let x={};try{x=c.n?DB.ventas.find(v=>'venta '+v.id===c.k):JSON.parse(c.x);}catch(e){}B.ch.unshift({id:nbHu(c.k+Date.now()+Math.random()),t:Date.now(),k:c.k,tit:nbNombre(c.t,x),l:c.l||null,b:c.b||0,n:c.n||null});});
+  if(B.ch.length>40)B.ch.length=40;
+  return datos;
+}
+/* Todo desde cero con lo que hay en línea (teléfono nuevo, o una copia) */
+function nbArma(R){
+  const D=JSON.parse(JSON.stringify(DB_DEF));delete D.config;
+  DB=D;DB.config={};_bit=[];
+  nbSet(R.filter(f=>!f.x&&f.d).sort((a,b)=>nbLugar([+a.o||0,a.i],[+b.o||0,b.i])).map(f=>({t:f.t,i:f.i,s:nbTxt(f.d),o:+f.o||0})),{m:{}});
+  nbGuarda();
+}
+function nbBaseDe(R,B){R.cambios.forEach(f=>{B.m[f.t+' '+f.i]=[f.x?'':nbTxt(f.d),f.r,+f.o||0];});B.desde=R.rev;B.epoca=R.epoca;return B;}
+/* Antes de cambiar mucho de un golpe, se guarda en el teléfono cómo estaba */
+async function nbCopiaAqui(){
+  if(_rescate){const r=_rescate;_rescate=null;try{await copPoner({k:'a'+r.t,f:bitDia(r.t),t:r.t,v:r.v,c:r.c,s:r.s});_copias.unshift({k:'a'+r.t,f:bitDia(r.t),t:r.t,v:r.v,c:r.c,n:r.s.length});}catch(e){}}   /* la copia que se ofrecía rescatar queda entre las automáticas */
+  if(!DB.ventas.length&&!DB.clientes.length)return;const H=hoy(),t=Date.now();try{await copPoner({k:'a'+t,f:H,t,v:DB.ventas.length,c:DB.clientes.length,s:JSON.stringify(DB)});_copias.unshift({k:'a'+t,f:H,t,v:DB.ventas.length,c:DB.clientes.length,n:0});}catch(e){throw new NbError('noidb');}}
+
+/* ---- Guardar en línea ---- */
+const NB_CUENTA=/^(venta|cliente|gasto|retiro|movtc|paquete) /;
+function nbVacio(){return !DB.ventas.length&&!DB.clientes.length&&!DB.gastos.length&&!DB.tarjeta.movs.length&&!(DB.retiros||[]).length;}
+/* Muchos borrados de un golpe no son del día a día: se pregunta antes de llevarlos a internet */
+function nbMucho(C,B){
+  const bo=C.filter(c=>c.s===''&&NB_CUENTA.test(c.k)).length;if(!bo)return false;
+  const hay=Object.keys(B.m).filter(k=>B.m[k][0]!==''&&NB_CUENTA.test(k)).length;
+  return nbVacio()||bo>=10||(bo>=3&&bo/hay>.25);
+}
+function nbRes(L){let v=0,c=0,u='';L.forEach(([t,x])=>{if(t==='venta'){v++;if(x.fecha>u)u=x.fecha;(x.abonos||[]).forEach(a=>{if(a&&a.fecha>u)u=a.fecha;});}else if(t==='cliente')c++;else if(t==='gasto'&&x.fecha>u)u=x.fecha;});return{v,c,u};}
+function nbQuieto(){return new Promise(res=>{const f=()=>{if(!$('overlay').classList.contains('show')&&$('conf').hidden&&!_ctxAb)res();else setTimeout(f,350);};f();});}
+function nbPinta(){
+  const e=$('nubeInfo');if(e){const ab=[...e.querySelectorAll('details')].map(d=>d.open);e.innerHTML=nubeHTML();e.querySelectorAll('details').forEach((d,i)=>{if(ab[i])d.open=true;});}const c=$('nubeAviso');if(c)c.innerHTML=nubeAvisoHTML();
+  const m=$('nubeFila');if(m)m.textContent=nbEstado().t;
+}
+function nbRepinta(){
+  const a=document.activeElement;
+  if(bloqueado||$('overlay').classList.contains('show')||(a&&$('app').contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){NB.falta=true;return;}
+  NB.falta=false;const y=window.scrollY;render();window.scrollTo(0,y);
+}
+/* Se llama cada vez que la app guarda algo */
+function nubeAviso(){
+  if(NB.calla)return;const c=nbCfg();if(!c)return;
+  if(!c.pend)nbCambia({pend:1});
+  if(NB.corre)NB.otra=true;
+  clearTimeout(NB.t);NB.t=setTimeout(()=>nubeSync(),2500);
+}
+/* Importar, volver a una copia o borrar todo: se deja anotado para preguntar qué hacer con lo de internet */
+function nubeMarca(ctx){if(!NB.calla&&(ctx==='importar'||ctx==='copia'||ctx==='borrar')&&nbCfg())nbCambia({pausa:ctx,permiso:0});}
+async function nubeSync(modo){
+  if(!nbCfg())return;
+  if(NB.corre){NB.otra=true;return;}
+  NB.corre=true;NB.otra=false;NB.av='';NB.n=0;clearTimeout(NB.t);clearTimeout(NB.rt);nbPinta();let rep=0;
+  try{
+    const f=()=>nbTrabaja(modo);
+    rep=navigator.locks&&navigator.locks.request?await navigator.locks.request('diamNube',f):await f();
+    NB.fallo='';NB.fallas=0;nbCambia({mal:0});
+  }catch(e){
+    let t=e instanceof NbError?e.t:'falla';if(t==='red'&&await nbHayRed())t='lejos';if(!(e instanceof NbError))console.error(e);else if(e.d)console.warn('en línea:',e.t,e.d);
+    NB.fallo=t;NB.fallas=(NB.fallas||0)+1;const c=nbCfg();if(c&&!c.mal)nbCambia({mal:Date.now()});
+    if(t!=='sesion'&&t!=='noidb'&&t!=='espacio')NB.rt=setTimeout(()=>{if(!document.hidden)nubeSync();},Math.min(6e5,2e4*Math.pow(2,Math.min(5,NB.fallas-1))));
+  }
+  NB.corre=false;NB.av='';
+  if(rep)nbRepinta();nbPinta();
+  if(NB.otra&&!NB.fallo){NB.otra=false;clearTimeout(NB.t);NB.t=setTimeout(()=>nubeSync(),1200);}
+  const c=nbCfg();if(c&&c.pausa&&NB.comp&&NB.mostrada!==c.pausa&&!bloqueado&&!document.hidden&&!$('overlay').classList.contains('show')){NB.mostrada=c.pausa;fNubeEscoge();}
+}
+async function nbTrabaja(modo){
+  let c=nbCfg(),B=await nbLeeBase(),rep=0,permiso=!!(c&&c.permiso);if(!c)return 0;
+  if(B&&B.u!==c.u)B=null;
+  if(modo||!B||c.pausa==='primera'){
+    /* primera vez en este teléfono, o ya escogiste qué hacer */
+    const viejas=B?{fotos:B.fotos,ch:B.ch}:{};
+    NB.av='Revisando lo que hay en línea';nbPinta();
+    const R=await nbRpc('sincronizar','{"p_desde":0}');
+    if(!modo)await nbQuieto();
+    B=Object.assign(nbBaseNueva(c.u),viejas);
+    const vivos=R.cambios.filter(f=>!f.x&&NB_CUENTA.test(f.t+' ')),elegido=!!modo;
+    if(!modo){
+      const L=nbAplana(DB);let di=0,al=0,aq=0;const en=new Set();
+      vivos.forEach(f=>{const k=f.t+' '+f.i,l=L.get(k);en.add(k);if(!l)al++;else if(l.s!==nbTxt(f.d))di++;});L.forEach((x,k)=>{if(NB_CUENTA.test(k)&&!en.has(k))aq++;});
+      if(!vivos.length)modo='sube';else if(nbVacio())modo='linea';else if(!di&&(!al||!aq))modo='juntar';
+      else{NB.comp={de:'primera',tel:nbRes([...L].filter(([k])=>NB_CUENTA.test(k)).map(([,x])=>[x.t,JSON.parse(x.s)])),lin:nbRes(vivos.map(f=>[f.t,f.d])),di,al,aq};nbCambia({pausa:'primera'});return 0;}
+    }
+    if(modo==='linea'){await nbCopiaAqui();nbArma(R.cambios);nbBaseDe(R,B);B.ch=[];rep=1;}
+    else if(modo==='telefono'){await nbRpc('guardar_copia','{"p_motivo":"cambio"}');nbBaseDe(R,B);permiso=true;nbCambia({permiso:1});}   /* si se corta a medias, sigue sin volver a preguntar */
+    else if(modo==='sube'){const u=R.cambios.filter(f=>f.t==='bitacora');nbAplica(u,B);nbBaseDe(R,B);}
+    else{
+      const de=c.pausa&&c.pausa!=='primera'?'linea':nbRes(vivos.map(f=>[f.t,f.d])).u>=nbRes(nbSueltos()).u?'linea':'telefono';
+      await nbCopiaAqui();if(elegido)await nbRpc('guardar_copia','{"p_motivo":"cambio"}');rep=nbAplica(R.cambios,B,de);B.desde=R.rev;B.epoca=R.epoca;
+    }
+    await nbPonBase(B);nbCambia({pausa:'',mal:0});NB.comp=null;NB.mostrada='';
+    if(modo==='linea')toast('Listo, volvieron tus datos: '+pl(DB.ventas.length,'venta')+' y '+pl(DB.clientes.length,'cliente'));
+    if(modo==='linea'&&vista==='inicio')rep=1;
+  }
+  for(let vu=0;vu<60;vu++){
+    const L=nbAplana(DB);if(L.arreglo)nbGuarda();
+    const C=nbDif(L,B);c=nbCfg();if(!c)return rep;
+    if(!permiso){
+      const toca=C.some(x=>NB_CUENTA.test(x.k)&&(x.s===''||x.r));
+      if(c.pausa&&!toca){nbCambia({pausa:''});c.pausa='';NB.comp=null;NB.mostrada='';}
+      if(c.pausa||nbMucho(C,B)){
+        const V=Object.keys(B.m).filter(k=>B.m[k][0]!==''&&NB_CUENTA.test(k)).map(k=>[k.slice(0,k.indexOf(' ')),JSON.parse(B.m[k][0])]);
+        NB.comp={de:c.pausa||'muchos',tel:nbRes(nbSueltos()),lin:nbRes(V)};if(!c.pausa)nbCambia({pausa:'muchos'});return rep;
+      }
+    }
+    const Q=C.slice(0,NB_LOTE);
+    if(C.length>NB_LOTE||vu){NB.tot=Math.max(NB.tot||0,C.length);NB.av=C.length?'Faltan '+C.length:'';nbPinta();}
+    const R=await nbRpc('sincronizar',nbCuerpo(B.desde,Q));
+    if((B.epoca&&R.epoca!==B.epoca)||R.rev<B.desde){await nbQuitaBase();NB.otra=true;return rep;}   /* la base de internet se reinició: se compara todo otra vez */
+    B.epoca=R.epoca;
+    const vino=new Set(R.cambios.map(f=>f.t+' '+f.i));
+    Q.forEach(x=>{if(vino.has(x.k))return;if(x.t==='bitacora'&&x.s==='')delete B.m[x.k];else B.m[x.k]=[x.s,R.rev,x.o];});
+    if(R.cambios.some(f=>f.t!=='bitacora'))await nbQuieto();
+    rep+=nbAplica(R.cambios,B);B.desde=R.rev;
+    await nbPonBase(B);
+    if(!R.cambios.length&&C.length<=NB_LOTE&&!NB.otra)break;
+    if(NB.otra&&C.length<=NB_LOTE)NB.otra=false;
+  }
+  NB.tot=0;nbCambia({ult:Date.now(),permiso:0,pend:nbDif(nbAplana(DB),B).length?1:0});
+  rep+=await nbFotos(B);
+  return rep;
+}
+function nbSueltos(){const o=[];nbAplana(DB).forEach((x,k)=>{if(NB_CUENTA.test(k))o.push([x.t,JSON.parse(x.s)]);});return o;}
+/* ---- Fotos de comprobantes: suben las que faltan en línea y bajan las que faltan aquí ---- */
+async function nbFotos(B){
+  const u=nbCfg().u,us=[...fotosUsadas(false)].filter(fotoIdOk),aqui=new Set((await fotoKeys().catch(()=>[])).map(String));
+  const sube=us.filter(i=>aqui.has(i)&&!B.fotos[i]),baja=us.filter(i=>!aqui.has(i)&&B.fotos[i]!==-1);let q=sube.length+baja.length,nue=0,n=0;NB.fotos=q;
+  const ruta=i=>'comprobantes/'+u+'/'+encodeURIComponent(i);
+  for(const i of sube){
+    if(NB.otra)break;NB.fotos=q--;NB.av='Subiendo fotos, faltan '+NB.fotos;nbPinta();
+    const f=await fotoGet(i);if(!f||!f.blob)continue;
+    const b=/^image\/(jpeg|png|webp)$/.test(f.blob.type)?f.blob:new Blob([f.blob],{type:'image/jpeg'});
+    const r=await nbCon('/storage/v1/object/'+ruta(i),{blob:b,espera:120000});
+    const ya=r.j&&(String(r.j.statusCode)==='409'||/duplicate|exists/i.test(r.j.error||''));
+    if(r.s<300||ya)B.fotos[i]=1;else if(r.s===413||r.s===415||(r.s===400&&/size|mime/i.test(JSON.stringify(r.j||''))))B.fotos[i]=2;else if(r.s===429||r.s>=500)throw new NbError('falla','foto '+r.s);else throw new NbError('falla','foto '+r.s+' '+JSON.stringify(r.j));
+    if(++n%5===0)await nbPonBase(B);
+  }
+  for(const i of baja){
+    if(NB.otra)break;NB.fotos=q--;NB.av='Trayendo fotos, faltan '+NB.fotos;nbPinta();
+    const r=await nbCon('/storage/v1/object/authenticated/'+ruta(i),{m:'GET',trae:1,espera:120000});
+    if(r.b&&/^image\//.test(r.b.type)){let w=0,h=0;try{const im=await _leerImagen(r.b);w=im.w;h=im.h;im.fin();}catch(e){}
+      try{await fotoPut({id:i,blob:r.b,thumb:'',w,h,size:r.b.size,tipo:r.b.type});}catch(e){throw new NbError('espacio');}
+      fotoCache.delete(i);B.fotos[i]=1;nue++;}
+    else if(r.s===400||r.s===404)B.fotos[i]=-1;   /* nunca llegó a subirse: no se vuelve a pedir */
+    else throw new NbError('falla','foto '+r.s);
+    if(++n%5===0)await nbPonBase(B);
+  }
+  NB.fotos=NB.otra?q:0;if(n)await nbPonBase(B);
+  return nue;
+}
+
+/* ---- Entrar ---- */
+const NB_MSG={codigo:'Ese código no es, o ya se usó. Revisalo letra por letra.',correo:'Ese correo no está bien escrito.',clave:'La clave tiene que ser de 8 o más, con letras y números, y sin tu correo adentro.',existe:'Ya hay un acceso con ese correo. Tocá «Ya tengo acceso».',actual:'Tu clave de ahora no es esa.',sesion:'Se cerró tu sesión. Entrá otra vez.',red:'No hay internet, o la señal está muy mala. Probá otra vez.',mala:'El correo o la clave no son. Revisalos.',muchos:'Muchos intentos seguidos. Esperá unos minutos.',falla:'El servidor no respondió bien. Probá en un rato.',noidb:'Este navegador no deja guardar datos aparte. Abrí la app instalada, o en Chrome normal.'};
+const NB_F={
+  crear:['Crear tu acceso','Así tus datos quedan también en línea, y solo entrás vos.',['cod','correo','nueva'],'Crear mi acceso','El código de activación te lo dio Claude y sirve una sola vez.'],
+  entrar:['Entrar a tus datos en línea','Con el correo y la clave que pusiste cuando creaste tu acceso.',['correo','actual'],'Entrar',''],
+  olvido:['Poner una clave nueva','Con el código de recuperación que guardaste cuando creaste tu acceso.',['rec','nueva'],'Cambiar la clave y entrar','La clave vieja deja de servir en todos tus teléfonos.'],
+  clave:['Cambiar tu clave','',['actual','nueva'],'Cambiar la clave','En los otros teléfonos vas a tener que entrar otra vez.'],
+  codigo:['Código de recuperación nuevo','El código anterior deja de servir.',['actual'],'Darme el código','']
+};
+function nbCampo(k,m){
+  const pw=(id,et,au,ph)=>'<label for="'+id+'">'+et+'</label><div style="position:relative;"><input type="password" id="'+id+'" name="'+id+'" autocomplete="'+au+'" required maxlength="72" spellcheck="false" autocapitalize="none" enterkeyhint="done" placeholder="'+ph+'" style="padding-right:58px;"><button type="button" class="ibtn" style="position:absolute;right:5px;top:5px;width:42px;height:40px;" aria-label="Ver u ocultar la clave" onclick="nbVe(\''+id+'\',this)">'+ic('eye')+'</button></div>';
+  const cod=(id,et,ph)=>'<label for="'+id+'">'+et+'</label><input id="'+id+'" name="'+id+'" required autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="60" placeholder="'+ph+'" style="letter-spacing:.06em;text-transform:uppercase;">';
+  if(k==='cod')return cod('nb_cod','Código de activación','XXXX-XXXX-XXXX');
+  if(k==='rec')return cod('nb_cod','Código de recuperación','XXXX-XXXX-XXXX-XXXX-XXXX');
+  if(k==='correo')return '<label for="nb_correo">Tu correo</label><input type="email" id="nb_correo" name="email" inputmode="email" autocomplete="username" required maxlength="200" spellcheck="false" autocapitalize="none" enterkeyhint="next" placeholder="vos@correo.com" value="'+esc((nbCfg()||{}).c||'')+'">';
+  if(k==='actual')return pw('nb_actual',m==='entrar'?'Tu clave':'Tu clave de ahora','current-password','');
+  return pw('nb_nueva',m==='crear'?'Inventá una clave':'Clave nueva','new-password','8 o más, con letras y números');
+}
+function nbVe(id,b){const i=$(id);if(!i)return;const v=i.type==='password';i.type=v?'text':'password';b.innerHTML=ic(v?'eye-slash':'eye');}
+function fNube(m){
+  const f=NB_F[m];if(!f)return;
+  modal(mh(f[0])+(f[1]?'<p class="hint">'+f[1]+'</p>':'')+'<form id="nb_f" onsubmit="nbEnvia(event,\''+m+'\')" novalidate>'
+    +(m==='clave'||m==='codigo'?'<input type="email" name="email" autocomplete="username" value="'+esc((nbCfg()||{}).c||'')+'" hidden>':'')
+    +f[2].map(k=>nbCampo(k,m)).join('')
+    +'<div class="alerta a-ambar ic-ini" id="nb_e" role="alert" style="margin-top:14px;" hidden></div>'
+    +'<button class="btn p full alto" id="nb_b" style="margin-top:16px;">'+f[3]+'</button>'+(f[4]?'<p class="hint" style="margin-top:10px;">'+f[4]+'</p>':'')+'</form>'
+    +(m==='entrar'?'<div class="grid2" style="margin-top:12px;"><button class="btn g" onclick="fNube(\'olvido\')">Olvidé mi clave</button><button class="btn g" onclick="fNube(\'crear\')">Crear acceso</button></div>':m==='crear'?'<button class="btn g full" style="margin-top:12px;" onclick="fNube(\'entrar\')">Ya tengo acceso</button>':''));
+}
+function nbMal(t){const e=$('nb_e');if(e){e.innerHTML=ic('warning')+esc(NB_MSG[t]||NB_MSG.falla);e.hidden=false;try{e.scrollIntoView({block:'nearest'});}catch(x){}}else toast(esc(NB_MSG[t]||NB_MSG.falla),false,true);}
+async function nbAcceso(o,con){const p='/functions/v1/acceso',q={txt:JSON.stringify(o),espera:40000},r=con?await nbCon(p,q):await nbPide(p,q);
+  if(r.s===200&&r.j&&r.j.ok)return r.j;throw new NbError(r.s===429?'muchos':(r.j&&NB_MSG[r.j.error]?r.j.error:'falla'),r.s);}
+async function nbEntra(correo,clave){
+  const r=await nbPide('/auth/v1/token?grant_type=password',{txt:JSON.stringify({email:correo,password:clave})});
+  if(r.s===200&&r.j&&r.j.access_token){const a=nbCfg();if(!a||a.u!==r.j.user.id){await nbQuitaBase();if(a)nbPonCfg(null);}nbSesion(r.j,correo);return;}
+  throw new NbError(r.s===429?'muchos':r.s===400||r.s===422?'mala':'falla',r.s);
+}
+async function nbEnvia(ev,m){
+  ev.preventDefault();const f=ev.target,b=$('nb_b');if(!b||b.disabled)return;
+  const correo=val('nb_correo').toLowerCase(),cod=val('nb_cod'),ac=($('nb_actual')||{}).value||'',nu=($('nb_nueva')||{}).value||'';
+  if($('nb_cod')&&cod.replace(/[^A-Za-z0-9]/g,'').length<12)return nbMal('codigo');
+  if($('nb_correo')&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo))return nbMal('correo');
+  if($('nb_nueva')&&(nu.length<8||!/\p{L}/u.test(nu)||!/\d/.test(nu)))return nbMal('clave');
+  if($('nb_actual')&&!ac)return nbMal(m==='entrar'?'mala':'actual');
+  const et=b.innerHTML;b.disabled=true;b.textContent='Un momento…';$('nb_e').hidden=true;
+  try{
+    await nbDb();let j=null;
+    if(m==='crear'){j=await nbAcceso({accion:'crear',codigo:cod,correo,clave:nu});await nbEntra(correo,nu);}
+    else if(m==='entrar')await nbEntra(correo,ac);
+    else if(m==='olvido'){j=await nbAcceso({accion:'recuperar',codigo:cod,clave:nu});await nbEntra(j.correo,nu);}
+    else if(m==='clave'){await nbAcceso({accion:'cambiar',clave:ac,nueva:nu},1);await nbEntra(nbCfg().c,nu);}
+    else if(m==='codigo')j=await nbAcceso({accion:'codigo',clave:ac},1);
+    NB.fallo='';_ajAb.add('nube');
+    if(!f.isConnected){}
+    if(j&&j.recuperacion){nbCambia({rec:1});nbVerCodigo(j.recuperacion);}
+    else{cerrar();toast(m==='clave'?'Clave cambiada':'Entraste. Reviso lo que hay en línea…');}
+    if(vista==='ajustes')render();
+    if(m!=='codigo')nubeSync();
+  }catch(e){if(!(e instanceof NbError))console.error(e);if(b.isConnected){b.disabled=false;b.innerHTML=et;}nbMal(e instanceof NbError?e.t:'falla');}
+}
+function nbVerCodigo(cod){
+  modal(mh('Guardá este código')+'<p class="hint">Si se te olvida la clave, con él ponés otra. <b style="color:var(--txt);">Guardalo fuera de este teléfono</b>, porque no se vuelve a mostrar.</p>'
+    +'<div class="display" id="nb_rec" style="font-size:25px;line-height:1.45;font-weight:750;letter-spacing:.06em;text-align:center;margin:20px 0;overflow-wrap:anywhere;">'+esc(cod)+'</div>'
+    +'<div class="grid2">'+(navigator.share?'<button class="btn g" onclick="nbMandaCod()">'+ic('share-network')+'Mandármelo</button>':'')+'<button class="btn g"'+(navigator.share?'':' style="grid-column:1/-1;"')+' onclick="copiarTxt($(\'nb_rec\').textContent)">'+ic('copiar')+'Copiar</button></div>'
+    +'<button class="btn p full alto" style="margin-top:12px;" onclick="nbCambia({rec:0});cerrar();nbPinta()">Ya lo guardé</button>');
+}
+function nbMandaCod(){const e=$('nb_rec');if(!e)return;sinBloqueo(120000);navigator.share({text:'Mis Diamantes PRO, código para cambiar mi clave: '+e.textContent}).catch(()=>{});}
+function nubeSalir(){
+  const c=nbCfg();if(!c)return;
+  if(!confirm((c.pend&&c.rt?'Hay cambios que todavía no han subido. ':'')+'Tus datos se quedan en este teléfono, y lo que ya subió se queda en línea. ¿Dejar de guardar en línea desde aquí?'))return;
+  if(c.at)nbPide('/auth/v1/logout?scope=local',{token:c.at,txt:''}).catch(()=>{});
+  clearTimeout(NB.t);clearTimeout(NB.rt);nbPonCfg(null);nbQuitaBase();NB.fallo='';NB.comp=null;NB.copias=null;NB.mostrada='';render();toast('Este teléfono ya no guarda en línea');
+}
+
+/* ---- Lo que se ve ---- */
+function nbCuando(t){if(!t)return '';const f=bitDia(t);return (f===hoy()?'hoy':f===addD(hoy(),-1)?'ayer':'el '+F(f))+' a las '+fHora(t);}
+function nbEstado(){
+  const c=nbCfg();
+  if(!c)return{t:'Apagado: solo en este teléfono',k:'no'};
+  if(!c.rt||NB.fallo==='sesion')return{t:'Volvé a entrar',k:'sesion',m:'Tu sesión se cerró. Entrá otra vez para seguir guardando en línea. Lo de este teléfono está completo.'};
+  if(NB.corre)return{t:NB.av||'Guardando…',k:'corre',m:(NB.av||'Guardando')+'…'};
+  if(c.pausa)return{t:'Falta que escojás',k:'pausa',m:'Lo de este teléfono y lo de internet no son iguales. Escogé qué hacer; mientras tanto no se cambia nada en línea.'};
+  if(NB.fallo==='pausa')return{t:'Supabase está en pausa',k:'mal',m:'Tu base se durmió por falta de uso. No se borró nada: entrá a supabase.com con tu cuenta, abrí el proyecto mis-diamantes-pro y tocá Resume project. Aquí podés seguir anotando.'};
+  if(NB.fallo==='lejos')return{t:'Supabase no contesta',k:'mal',m:'Hay internet, pero tu base no responde. Lo vuelvo a intentar solo. Si sigue así un día entero, puede estar en pausa por falta de uso: entrá a supabase.com, abrí mis-diamantes-pro y tocá Resume project. Aquí podés seguir anotando.'};
+  if(NB.fallo==='noidb')return{t:'Este navegador no deja',k:'mal',m:NB_MSG.noidb};
+  if(NB.fallo==='espacio')return{t:'Falta espacio en el teléfono',k:'mal',m:'El teléfono ya no tiene espacio para guardar lo que viene de internet. Liberá un poco y volvé a intentar.'};
+  if(navigator.onLine===false||NB.fallo==='red')return{t:c.pend?'Sin internet, falta subir lo último':'Sin internet por ahora',k:'red',m:(c.pend?'Falta subir lo último que anotaste. ':'')+'Sigue solo cuando haya señal.'};
+  if(NB.fallo)return{t:'No se pudo guardar en línea',k:'mal',m:'El servidor no respondió bien. Lo vuelvo a intentar solo; aquí no se perdió nada.'};
+  if(NB.fotos)return{t:'Faltan '+pl(NB.fotos,'foto'),k:'red',m:'Tus ventas ya están en línea. Faltan '+pl(NB.fotos,'foto')+' de comprobantes.'};
+  if(c.pend)return{t:'Falta subir lo último',k:'red',m:'Falta subir lo último que anotaste. Sale solo en unos segundos.'};
+  return{t:'Al día, '+nbCuando(c.ult),k:'ok',m:('Lo último se guardó '+nbCuando(c.ult)+'.').replace(/\.\.$/,'.')};
+}
+function nubeHTML(){
+  const c=nbCfg(),e=nbEstado();
+  if(!c)return '<p class="hint" style="margin-bottom:14px;">Hoy tus datos viven solo en este teléfono. Si también los guardás en línea, con tu propia clave, vuelven completos aunque lo perdás o lo cambiés. La app sigue abriendo y anotando sin internet.</p>'
+    +'<button class="btn p full" onclick="fNube(\'crear\')">Crear mi acceso</button><button class="btn g full" style="margin-top:10px;" onclick="fNube(\'entrar\')">Ya tengo acceso</button>'
+    +'<p class="hint" style="margin-top:12px;">Es opcional. Si no lo querés, la app sigue igual que siempre.</p>';
+  const col={ok:'a-verde',corre:'a-azul',no:'a-azul'}[e.k]||'a-ambar',i={ok:'check-circle',corre:'arrows-clockwise',red:'wifi-slash'}[e.k]||'warning',tit={ok:'Todo está en línea.',corre:'',red:''}[e.k];
+  let h='<div class="alerta '+col+' ic-ini" role="status">'+ic(i)+(tit===undefined?'<b>'+esc(e.t)+'.</b> ':tit?'<b>'+tit+'</b> ':'')+esc(e.m||'')+'</div><p class="hint" style="margin:0 2px 12px;overflow-wrap:anywhere;">Entraste como '+esc(c.c)+'</p>';
+  if(e.k==='sesion')h+='<button class="btn p full" onclick="fNube(\'entrar\')">Entrar otra vez</button>';
+  else if(e.k==='pausa')h+='<button class="btn p full" onclick="fNubeEscoge()">Escoger ahora</button>';
+  else h+='<button class="btn p full" onclick="nubeSync()"'+(NB.corre?' disabled':'')+'>'+ic('arrows-clockwise')+'Guardar ahora</button>';
+  if(c.rec)h+='<div class="alerta a-ambar ic-ini" style="margin-top:12px;">'+ic('key')+'<b>Falta guardar tu código de recuperación.</b> Sin él no podés cambiar la clave si se te olvida.<br><button class="lk" onclick="fNube(\'codigo\')">Sacar uno nuevo'+ic('caret-right')+'</button></div>';
+  h+='<div id="nbCh"></div>';
+  h+='<details ontoggle="if(this.open)nbCopias()"><summary>Copias de otros días, en línea</summary><p class="hint">Se guarda una por día, y otra antes de cada cambio grande. Sirven si un error ya quedó guardado en línea.</p><div id="nbCop">'+nbCopiasHTML()+'</div></details>'
+    +'<details><summary>Clave y acceso</summary><div class="grid2" style="margin-top:6px;"><button class="btn g" onclick="fNube(\'clave\')">Cambiar clave</button><button class="btn g" onclick="fNube(\'codigo\')">Código nuevo</button></div><button class="btn warn full" style="margin-top:10px;" onclick="nubeSalir()">Dejar de guardar en línea aquí</button><p class="hint" style="margin-top:8px;">Tus datos se quedan en el teléfono y también en línea.</p></details>';
+  nbLeeBase().then(B=>{const x=$('nbCh');if(x)x.innerHTML=B&&B.ch&&B.ch.length?'<button class="btn g full" style="margin-top:10px;" onclick="fNubeChoques()">'+ic('list-checks')+pl(B.ch.length,'cosa')+' por revisar</button>':'';}).catch(()=>{});
+  return h;
+}
+/* En Hoy: solo sale si hace falta algo de tu parte */
+function nubeAvisoHTML(){
+  const c=nbCfg();if(!c)return '';const e=nbEstado(),d=c.mal?Math.floor((Date.now()-c.mal)/864e5):0;
+  const T=(t,s,b,on)=>'<div class="card"><div class="row" style="align-items:flex-start;gap:12px;flex-wrap:nowrap;"><span class="avi" style="background:var(--warn-bg);color:var(--warn);">'+ic('cloud-check')+'</span><div style="flex:1;min-width:0;"><b style="font-size:16px;">'+t+'</b><p class="hint" style="margin-top:2px;">'+s+'</p></div></div><button class="btn p full" style="margin-top:12px;" onclick="'+on+'">'+b+'</button></div>';
+  if(e.k==='pausa')return T('Falta que escojás qué datos dejar','Lo de este teléfono y lo de internet no son iguales.','Escoger','fNubeEscoge()');
+  if(e.k==='sesion')return T('Se cerró tu acceso en línea','Entrá otra vez para que se siga guardando.','Entrar','fNube(\'entrar\')');
+  if(d>=3&&c.pend)return T('Hace '+nDias(d)+' que no se guarda en línea',esc(e.m||''),'Ver qué pasa','_ajAb.add(\'nube\');go(\'ajustes\')');
+  return '';
+}
+/* Teléfono y línea distintos: escogés vos */
+function fNubeEscoge(){
+  const C=NB.comp;if(!C){nubeSync();toast('Reviso qué hay en cada lado…');return;}
+  const l=x=>pl(x.v,'venta')+' y '+pl(x.c,'cliente')+(x.u?'. Lo último es del '+Fy(x.u):'');
+  const de={primera:'Hay datos en los dos lados y no son iguales.',importar:'Acabás de importar un respaldo, y en línea sigue lo de antes.',copia:'Volviste a una copia, y en línea sigue lo de antes.',borrar:'Borraste lo de este teléfono, y en línea sigue guardado.',muchos:'En este teléfono faltan varias cosas que en línea sí están.'}[C.de];
+  const op=(m,i,t,d)=>'<button class="fila" onclick="nubeEscoge(\''+m+'\')"><span class="fi co" style="--k:'+i[1]+'">'+ic(i[0])+'</span><span class="ft"><b>'+t+'</b><small style="white-space:normal;">'+d+'</small></span>'+ic('caret-right','fc')+'</button>';
+  const jun=op('juntar',['unir','#22A049'],'Juntar los dos','No se borra nada de ningún lado.'),lin=op('linea',['cloud-check','#0A78F0'],'Dejar lo que está en línea','Este teléfono queda igual que en línea.'),tel=op('telefono',['device-mobile','#5B5BD6'],'Dejar lo de este teléfono','En línea queda igual que el teléfono.');
+  modal(mh('¿Qué datos dejamos?')+'<p class="hint">'+de+'</p><div class="ped" style="margin:14px 0;"><div><span style="white-space:nowrap;">Este teléfono</span><b style="text-align:right;">'+l(C.tel)+'</b></div><div><span style="white-space:nowrap;">En línea</span><b style="text-align:right;">'+l(C.lin)+'</b></div></div>'
+    +'<div class="grupo">'+(C.de==='borrar'?lin+tel:jun+lin+tel)+'</div><p class="hint" style="margin-top:12px;">Escojás lo que escojás, antes se guarda una copia de lo que se va a cambiar.</p>');
+}
+function nubeEscoge(m){cerrar();NB.mostrada='';toast({juntar:'Juntando los dos…',linea:'Trayendo lo que está en línea…',telefono:'Llevando lo de este teléfono a internet…'}[m]);
+  const f=()=>NB.corre?setTimeout(f,300):nubeSync(m);f();}
+/* Los datos que cambiaron en dos teléfonos a la vez */
+async function fNubeChoques(){
+  const B=await nbLeeBase().catch(()=>null),L=(B&&B.ch)||[];
+  modal(mh('Cosas por revisar')+'<p class="hint">Esto cambió en dos teléfonos a la vez. Quedó una versión, y aquí está la otra por si era la buena.</p>'
+    +(L.length?L.map(x=>'<div class="act" style="align-items:flex-start;"><span class="at"><b>'+esc(x.tit)+'</b><span style="white-space:normal;">'+(x.n?'Pasó de '+esc(x.n[0])+' a '+esc(x.n[1])+', porque otro teléfono ya había usado ese número.':x.b?'En un teléfono se borró y en otro se cambió. Se quedó.':x.l.map(([k,q,o])=>{const p=k.split('.').pop();return mayus(NB_DATO[p]||p)+': quedó '+esc(nbValor(p,q))+', y la otra decía '+esc(nbValor(p,o))+'.';}).join(' '))+'</span></span>'
+      +'<span style="display:flex;flex-direction:column;gap:6px;flex:none;">'+(x.l?'<button class="btn g mini" onclick="nubeChoque(\''+x.id+'\',1)">Usar la otra</button>':'')+'<button class="btn g mini" onclick="nubeChoque(\''+x.id+'\')">Está bien</button></span></div>').join(''):'<div class="vacio">Nada por revisar.</div>'));
+}
+async function nubeChoque(id,otra){
+  if(NB.corre)return toast('Esperá un momento, estoy guardando');
+  const B=await nbLeeBase().catch(()=>null);if(!B)return;const x=B.ch.find(y=>y.id===id);B.ch=B.ch.filter(y=>y.id!==id);await nbPonBase(B);
+  if(otra&&x&&x.l){
+    const p=x.k.indexOf(' '),t=x.k.slice(0,p),i=x.k.slice(p+1),A=t==='movtc'?DB.tarjeta.movs:DB[_nbNom(t)]||[];
+    const o=t==='config'?DB.config:t==='tarjeta'?DB.tarjeta:A.find(y=>y&&String(y[t==='papelera'?'pid':'id'])===i);
+    if(!o)toast('Eso ya no está en tus datos');
+    else{snap('usar la otra versión');x.l.forEach(([k,,v])=>{const c=k.split('.'),u=c.pop();let q=o;c.forEach(z=>{q=q[z]&&typeof q[z]==='object'?q[z]:(q[z]={});});if(v===null)delete q[u];else q[u]=v;});normalizar();save();render();toast('Listo, quedó la otra versión',true);}
+  }
+  fNubeChoques();nbPinta();
+}
+/* Copias de otros días que están en línea */
+function nbCopiasHTML(){
+  const L=NB.copias;if(L===null)return '<p class="hint">Buscando…</p>';if(L==='mal')return '<p class="hint">No se pudieron ver. Hace falta internet.</p>';
+  if(!L.length)return '<p class="hint">Todavía no hay ninguna. La primera se guarda el próximo día que anotés algo.</p>';
+  return L.map(x=>{const t=+new Date(x.creado);return '<div class="act"><span class="at"><b>'+mayus(diaSem(bitDia(t)))+' '+F(bitDia(t))+', '+fHora(t)+'</b><span>'+pl(x.ventas,'venta')+', '+pl(x.clientes,'cliente')+(x.motivo==='cambio'?', antes de un cambio grande':'')+'</span></span><button class="btn g mini" onclick="nubeVolver('+(+x.id)+')">Volver a esta</button></div>';}).join('');
+}
+async function nbCopias(ya){
+  if(!ya&&Array.isArray(NB.copias)&&Date.now()-(NB.copT||0)<6e4)return;
+  NB.copT=Date.now();
+  try{const r=await nbCon('/rest/v1/copias?select=id,motivo,creado,ventas,clientes&order=creado.desc',{m:'GET'});NB.copias=r.s===200&&Array.isArray(r.j)?r.j:'mal';}catch(e){NB.copias='mal';}
+  const e=$('nbCop');if(e)e.innerHTML=nbCopiasHTML();
+}
+async function nubeVolver(id){
+  const x=(Array.isArray(NB.copias)?NB.copias:[]).find(y=>+y.id===id);if(!x)return;
+  if(NB.corre)return toast('Esperá un momento, estoy guardando');
+  if(!confirm('Quedan los datos de esa copia, con '+x.ventas+' ventas, en este teléfono y en línea. Antes se guarda una copia de lo de ahora. ¿Volver a esa copia?'))return;
+  toast('Trayendo la copia…');
+  try{
+    const r=await nbCon('/rest/v1/copias?select=datos&id=eq.'+id,{m:'GET'});if(r.s!==200||!r.j[0]||!Array.isArray(r.j[0].datos))throw new NbError('falla',r.s);
+    await nbCopiaAqui();const bi=_bit.slice();nbArma(r.j[0].datos);_bit=bi;_bit.push({t:Date.now(),k:'datos',a:'~',d:'Volviste a una copia guardada en línea'});DB.bitacora=_bit;nbGuarda();render();
+    await nubeSync('telefono');NB.copias=null;toast(NB.fallo?'La copia ya está en este teléfono. En línea se cambia cuando haya internet':'Listo, volviste a esa copia');
+    if(NB.fallo)nbCambia({pausa:'copia'});
+  }catch(e){nbMal(e instanceof NbError?e.t:'falla');}
+}
+
+/* ---- Cuándo se guarda solo ---- */
+window.addEventListener('online',()=>{NB.fallas=0;if(nbCfg())setTimeout(()=>nubeSync(),1500);});
+window.addEventListener('offline',()=>nbPinta());
+document.addEventListener('visibilitychange',()=>{
+  const c=nbCfg();if(!c)return;
+  if(document.hidden){if(c.pend&&!NB.corre&&!c.pausa&&c.rt)nubeSync();return;}
+  if(NB.falta)nbRepinta();
+  if(c.rt&&(c.pend||Date.now()-(c.ult||0)>6e4))setTimeout(()=>nubeSync(),700);
+});
+setInterval(()=>{const c=nbCfg();if(c&&c.rt&&!document.hidden&&!NB.corre&&navigator.onLine!==false&&Date.now()-(c.ult||0)>3e5)nubeSync();},6e4);
+/* Dos pestañas de la app abiertas: la que no se está usando toma lo que guardó la otra, en vez de pisarlo después */
+window.addEventListener('storage',e=>{
+  if(e.key==='diamDB'&&e.newValue){let d=null;try{d=JSON.parse(e.newValue);}catch(x){}if(!d||!Array.isArray(d.ventas))return;
+    DB=d;normalizar();_bit=_bitLimpia(DB.bitacora);if(_bit.length)DB.bitacora=_bit;_bitIdx=_bitFoto();undoStack=[];_rvS++;_tjCache=null;_monCache=null;nbRepinta();}
+  else if(e.key===NB_K)nbPinta();
+});
+function nubeInicio(){const c=nbCfg();if(c&&c.rt)setTimeout(()=>nubeSync(),1800);}
+
 /* ⚡ Atajos del ícono + arranque directo */
 try{
   const pr=new URLSearchParams(location.search),acc=pr.get('a');
@@ -8219,6 +8784,8 @@ if(pinActivo())bloquear();
 else if(accionPend){const f=accionPend;accionPend=null;setTimeout(()=>{try{f();}catch(e){}},200);}
 /* 🛟 Copia del día y revisión de que no falte nada */
 copInicio();
+/* ☁️ Si guardás en línea, revisa si hay algo por subir o por bajar */
+nubeInicio();
 /* 📎 Limpieza de fotos de comprobantes que ya nadie usa */
 setTimeout(()=>{limpiarFotos();},6000);
 </script>
