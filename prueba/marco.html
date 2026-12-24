@@ -1,6 +1,7 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Prueba</title>
-<style>body{margin:0;background:#8a8f92;font:14px system-ui}#m{display:flex;gap:10px;padding:6px;align-items:flex-start}iframe{border:0;width:390px;height:844px;background:#fff;flex:none}</style><div id="m" aria-hidden="true"></div>
+<style>body{margin:0;background:#8a8f92}</style><div id="m"></div>
 <script>
+const SR=document.getElementById("m").attachShadow({mode:"closed"});SR.innerHTML='<style>body{margin:0;background:#8a8f92;font:14px system-ui}.m{display:flex;gap:10px;padding:6px;align-items:flex-start}iframe{border:0;width:390px;height:844px;background:#fff;flex:none}</style>'+'<div class="m"></div>';const MM=SR.querySelector(".m");
 /* Vista de prueba con datos inventados. No usa ni toca lo guardado en el teléfono: todo queda en la memoria de esta pestaña. */
 const P=new URLSearchParams(location.search),T=P.get('t')||'claro',An=+P.get('an')||390,Al=+P.get('al')||844;
 const E={
@@ -33,7 +34,7 @@ const antes=t=>`<script>document.documentElement.setAttribute('aria-hidden','tru
  window.addEventListener('error',e=>{(window.parent.__er=window.parent.__er||[]).push(e.message+' '+e.lineno);window.parent.document.title='ERROR '+e.message;});
 })();<\/script>`;
 (async()=>{const h=await (await fetch('app.html',{cache:'no-store'})).text();
- (P.get('e')||'hoy').split(',').forEach((n,i)=>{const f=document.createElement('iframe');f.style.width=An+'px';f.style.height=Al+'px';f.title=n;f.srcdoc=h.replace(/<head>/i,x=>x+antes(T));document.getElementById('m').append(f);
+ (P.get('e')||'hoy').split(',').forEach((n,i)=>{const f=document.createElement('iframe');f.style.width=An+'px';f.style.height=Al+'px';f.title=n;f.srcdoc=h.replace(/<head>/i,x=>x+antes(T));MM.append(f);
   f.onload=()=>setTimeout(()=>{const w=f.contentWindow;try{if(!P.get('vacia')){w.eval('demo()');w.eval("cerrar()");}if(E[n])setTimeout(()=>{try{E[n](w);}catch(e){document.title='ERROR '+n+': '+e.message;}},500);}catch(e){document.title='ERROR '+n+': '+e.message;}},700+i*150);});
 })();
 </script></html>
