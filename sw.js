@@ -1,7 +1,7 @@
 /* MIS DIAMANTES PRO: hace que la app abra sin internet, avisa cuando subís una versión nueva
    y recibe los comprobantes que le compartís desde WhatsApp.
    Tus ventas, clientes y fotos NO pasan por aquí ni van a GitHub. */
-const SELLO = '20261224-v22d';
+const SELLO = '20261226-v23a';
 const APP = 'diamantes-app', BUZON = 'diamantes-buzon';
 const RAIZ = new URL('./', self.location).href;
 const EXTRAS = ['manifest.json', 'icono-192.png', 'icono-512.png', 'icono-borde-512.png'];
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (ev) => {
   const nombre = q.url.slice(RAIZ.length).split(/[?#]/)[0];
   if (q.method === 'POST' && nombre === 'recibir') { ev.respondWith(recibir(q)); return; }
   if (q.method !== 'GET') return;
-  /* solo la app se abre desde el teléfono: las otras carpetas (como version-21/) se piden a internet */
+  /* solo la app se abre desde el teléfono: las otras carpetas (como version-22/) se piden a internet */
   if (q.mode === 'navigate') { if (nombre === '' || nombre === 'index.html') ev.respondWith(abrir(ev)); return; }
   if (EXTRAS.includes(nombre)) ev.respondWith(guardado(q.url));
 });
